@@ -177,6 +177,174 @@
     {
       "width": 1242,
       "height": 2688,
+      "sha256": "1f7f226fa1c09ae5e03126a265f45ae37250de971aa694f6a0eece254419a019",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-1f7f226fa1c09ae5e03126a265f45ae37250de971aa694f6a0eece254419a019.png",
+      "path": "native-review-1f7f226fa1c09ae5e03126a265f45ae37250de971aa694f6a0eece254419a019.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1101407,
+      "screenshotIndex": 1,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "4269eba7d10a9f42063f82bc9c45a236c513c71a088d98fcb445a60b8aabd8ca",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-4269eba7d10a9f42063f82bc9c45a236c513c71a088d98fcb445a60b8aabd8ca.png",
+      "path": "native-review-4269eba7d10a9f42063f82bc9c45a236c513c71a088d98fcb445a60b8aabd8ca.png",
+      "nativeLanguage": "bn",
+      "fileSize": 974032,
+      "screenshotIndex": 2,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "83e8d069e620778dba16d9ff7e7af548340f4b9587fa404411fda08ce5f86d54",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-83e8d069e620778dba16d9ff7e7af548340f4b9587fa404411fda08ce5f86d54.png",
+      "path": "native-review-83e8d069e620778dba16d9ff7e7af548340f4b9587fa404411fda08ce5f86d54.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1192150,
+      "screenshotIndex": 3,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "a4cf2ba132238d3c23d0ac3fdaed03c434d33bcff71d5d1b945adbd94ff91071",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-a4cf2ba132238d3c23d0ac3fdaed03c434d33bcff71d5d1b945adbd94ff91071.png",
+      "path": "native-review-a4cf2ba132238d3c23d0ac3fdaed03c434d33bcff71d5d1b945adbd94ff91071.png",
+      "nativeLanguage": "bn",
+      "fileSize": 872261,
+      "screenshotIndex": 4,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "6b32e38748d40a9155592a33519cd562be29857cc3fb7b8e0b2fd88d56ef9d9b",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-6b32e38748d40a9155592a33519cd562be29857cc3fb7b8e0b2fd88d56ef9d9b.png",
+      "path": "native-review-6b32e38748d40a9155592a33519cd562be29857cc3fb7b8e0b2fd88d56ef9d9b.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1159588,
+      "screenshotIndex": 1,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "d5a0d580b2555dbd215782fc25b29752af92798bf62023b89dd860af05fafc9b",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-d5a0d580b2555dbd215782fc25b29752af92798bf62023b89dd860af05fafc9b.png",
+      "path": "native-review-d5a0d580b2555dbd215782fc25b29752af92798bf62023b89dd860af05fafc9b.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1028086,
+      "screenshotIndex": 2,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "43dfc96155836a6035526440902f2e2e9ae6cc306115cc0e26e6f51d452cbcce",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-43dfc96155836a6035526440902f2e2e9ae6cc306115cc0e26e6f51d452cbcce.png",
+      "path": "native-review-43dfc96155836a6035526440902f2e2e9ae6cc306115cc0e26e6f51d452cbcce.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1267466,
+      "screenshotIndex": 3,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "447663430105f25b6908ac610e61ec90ec33ebe36939009858c74e5073b53f46",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-447663430105f25b6908ac610e61ec90ec33ebe36939009858c74e5073b53f46.png",
+      "path": "native-review-447663430105f25b6908ac610e61ec90ec33ebe36939009858c74e5073b53f46.png",
+      "nativeLanguage": "bn",
+      "fileSize": 923253,
+      "screenshotIndex": 4,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "1bd61c7d5081e2cd9c546f0d5589000c1b5bb8db278d0a273202a58aefe50037",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-1bd61c7d5081e2cd9c546f0d5589000c1b5bb8db278d0a273202a58aefe50037.png",
+      "path": "native-review-1bd61c7d5081e2cd9c546f0d5589000c1b5bb8db278d0a273202a58aefe50037.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1549300,
+      "screenshotIndex": 1,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "3cec1f6d3cc7ed78ee1bfaa4217ae4d04bd26b9d89d7585ae6e1e1cf864d3f69",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-3cec1f6d3cc7ed78ee1bfaa4217ae4d04bd26b9d89d7585ae6e1e1cf864d3f69.png",
+      "path": "native-review-3cec1f6d3cc7ed78ee1bfaa4217ae4d04bd26b9d89d7585ae6e1e1cf864d3f69.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1273342,
+      "screenshotIndex": 2,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "a9ef9a8eae8899b82464c85dd7622bf39cd68bcd4473bbd94a79606c8fff5ba5",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-a9ef9a8eae8899b82464c85dd7622bf39cd68bcd4473bbd94a79606c8fff5ba5.png",
+      "path": "native-review-a9ef9a8eae8899b82464c85dd7622bf39cd68bcd4473bbd94a79606c8fff5ba5.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1371486,
+      "screenshotIndex": 3,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "7cb3a353a93819d40ae2c903ac22fa108471325984a046344fd17405874f9c31",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-7cb3a353a93819d40ae2c903ac22fa108471325984a046344fd17405874f9c31.png",
+      "path": "native-review-7cb3a353a93819d40ae2c903ac22fa108471325984a046344fd17405874f9c31.png",
+      "nativeLanguage": "bn",
+      "fileSize": 1164773,
+      "screenshotIndex": 4,
+      "locales": [
+        "bn-BD"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
       "sha256": "6144c6025ec8d49e6b0c9c0104c769df7899af96d049b7097f1a03a142b65809",
       "displayType": "APP_IPHONE_65",
       "fileName": "native-review-6144c6025ec8d49e6b0c9c0104c769df7899af96d049b7097f1a03a142b65809.png",
@@ -2020,6 +2188,174 @@
       "screenshotIndex": 4,
       "locales": [
         "ja"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "807d0877ab70e96861a89b3af4a71f20734e09dac4c042eca025ea52e600a6e6",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-807d0877ab70e96861a89b3af4a71f20734e09dac4c042eca025ea52e600a6e6.png",
+      "path": "native-review-807d0877ab70e96861a89b3af4a71f20734e09dac4c042eca025ea52e600a6e6.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1163414,
+      "screenshotIndex": 1,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "ae294f70d51152c80fd64ce7a4cb5d6ebb549ceb0ac3856779bd46251c250532",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-ae294f70d51152c80fd64ce7a4cb5d6ebb549ceb0ac3856779bd46251c250532.png",
+      "path": "native-review-ae294f70d51152c80fd64ce7a4cb5d6ebb549ceb0ac3856779bd46251c250532.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1027317,
+      "screenshotIndex": 2,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "5bc523b0731949deaff43f65bca0d96e106f3a4c1110d970decf947726051688",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-5bc523b0731949deaff43f65bca0d96e106f3a4c1110d970decf947726051688.png",
+      "path": "native-review-5bc523b0731949deaff43f65bca0d96e106f3a4c1110d970decf947726051688.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1320934,
+      "screenshotIndex": 3,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "d9e94b7f66d1ef92a3a8df98475047caf3ec29d65eab2e3c266bc9f7c1c8f9b1",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "native-review-d9e94b7f66d1ef92a3a8df98475047caf3ec29d65eab2e3c266bc9f7c1c8f9b1.png",
+      "path": "native-review-d9e94b7f66d1ef92a3a8df98475047caf3ec29d65eab2e3c266bc9f7c1c8f9b1.png",
+      "nativeLanguage": "kn",
+      "fileSize": 924539,
+      "screenshotIndex": 4,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "ed3f201bd3068827f56f542b02b5be755646849380d9fa976badb48d4aea9270",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-ed3f201bd3068827f56f542b02b5be755646849380d9fa976badb48d4aea9270.png",
+      "path": "native-review-ed3f201bd3068827f56f542b02b5be755646849380d9fa976badb48d4aea9270.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1228560,
+      "screenshotIndex": 1,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "c5a470e4de2da1ddf89031e67cf367a3e4e0e1b38028b83923940a202ec44830",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-c5a470e4de2da1ddf89031e67cf367a3e4e0e1b38028b83923940a202ec44830.png",
+      "path": "native-review-c5a470e4de2da1ddf89031e67cf367a3e4e0e1b38028b83923940a202ec44830.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1089082,
+      "screenshotIndex": 2,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "16a1fcf243fc376add69f8b46b737772ffecfe1ad0e0449e4c4e063c4f264808",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-16a1fcf243fc376add69f8b46b737772ffecfe1ad0e0449e4c4e063c4f264808.png",
+      "path": "native-review-16a1fcf243fc376add69f8b46b737772ffecfe1ad0e0449e4c4e063c4f264808.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1400196,
+      "screenshotIndex": 3,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "68662dbf574ee3b1c25d21c596e84e458aad0fc0da3c65680506d85b805d6a43",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "native-review-68662dbf574ee3b1c25d21c596e84e458aad0fc0da3c65680506d85b805d6a43.png",
+      "path": "native-review-68662dbf574ee3b1c25d21c596e84e458aad0fc0da3c65680506d85b805d6a43.png",
+      "nativeLanguage": "kn",
+      "fileSize": 977385,
+      "screenshotIndex": 4,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "d3e6601cb327dcd02e48d0b60818f0ba2ff3997215ffc107522a99503500e1b5",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-d3e6601cb327dcd02e48d0b60818f0ba2ff3997215ffc107522a99503500e1b5.png",
+      "path": "native-review-d3e6601cb327dcd02e48d0b60818f0ba2ff3997215ffc107522a99503500e1b5.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1618067,
+      "screenshotIndex": 1,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "0e106dd15733767d6436bcf4216da8e905054330e1e62985533ea2ddd4591554",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-0e106dd15733767d6436bcf4216da8e905054330e1e62985533ea2ddd4591554.png",
+      "path": "native-review-0e106dd15733767d6436bcf4216da8e905054330e1e62985533ea2ddd4591554.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1309165,
+      "screenshotIndex": 2,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "19aa4b5739b9f7bbab50924c0c3aa482a1420166beab5aaf8d5c14a19c2c8865",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-19aa4b5739b9f7bbab50924c0c3aa482a1420166beab5aaf8d5c14a19c2c8865.png",
+      "path": "native-review-19aa4b5739b9f7bbab50924c0c3aa482a1420166beab5aaf8d5c14a19c2c8865.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1488394,
+      "screenshotIndex": 3,
+      "locales": [
+        "kn-IN"
+      ]
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "a338baefd4a1510eaa0c6eb0374bc2586f7640725215025398793cfb38283983",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "native-review-a338baefd4a1510eaa0c6eb0374bc2586f7640725215025398793cfb38283983.png",
+      "path": "native-review-a338baefd4a1510eaa0c6eb0374bc2586f7640725215025398793cfb38283983.png",
+      "nativeLanguage": "kn",
+      "fileSize": 1202323,
+      "screenshotIndex": 4,
+      "locales": [
+        "kn-IN"
       ]
     },
     {
@@ -4002,6 +4338,7 @@
   ],
   "locales": [
     "ar-SA",
+    "bn-BD",
     "zh-Hans",
     "zh-Hant",
     "cs",
@@ -4013,6 +4350,7 @@
     "id",
     "it",
     "ja",
+    "kn-IN",
     "ko",
     "pl",
     "pt-BR",
@@ -4036,6 +4374,7 @@
       ],
       "promotionalTextByLocale": {
         "ar-SA": "\u062a\u0639\u0644\u0651\u0645 \u0627\u0644\u0633\u0628\u0627\u0643\u0629 \u0628\u0627\u0644\u0644\u0639\u0628. \u062a\u062f\u0631\u0651\u0628 \u0639\u0644\u0649 \u0627\u0644\u062a\u0633\u0631\u0628\u0627\u062a \u0648\u0627\u0646\u0633\u062f\u0627\u062f \u0627\u0644\u0645\u0635\u0627\u0631\u0641 \u0648\u0623\u0639\u0637\u0627\u0644 \u0636\u063a\u0637 \u0627\u0644\u0645\u064a\u0627\u0647. \u0645\u062d\u0627\u0643\u0627\u0629 \u062a\u0639\u0644\u064a\u0645\u064a\u0629. \u062a\u0639\u0631\u0636 \u0646\u0633\u062e\u0629 Pro\u061b \u064a\u0644\u0632\u0645 \u0627\u0634\u062a\u0631\u0627\u0643.",
+        "bn-BD": "\u0996\u09c7\u09b2\u09c7 \u09aa\u09cd\u09b2\u09be\u09ae\u09cd\u09ac\u09bf\u0982 \u09b6\u09bf\u0996\u09c1\u09a8. \u09b2\u09bf\u0995, \u09ac\u09a8\u09cd\u09a7 \u09a1\u09cd\u09b0\u09c7\u09a8 \u0993 \u09aa\u09be\u09a8\u09bf\u09b0 \u099a\u09be\u09aa\u09c7\u09b0 \u09b8\u09ae\u09b8\u09cd\u09af\u09be \u09a8\u09bf\u09af\u09bc\u09c7 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u0995\u09b0\u09c1\u09a8\u0964 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ae\u09c2\u09b2\u0995 \u09b8\u09bf\u09ae\u09c1\u09b2\u09c7\u09b6\u09a8\u0964 Pro \u09b8\u09be\u09ac\u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u09a6\u09c7\u0996\u09be\u09a8\u09cb \u09b9\u09df\u09c7\u099b\u09c7\u0964 \u09b8\u09be\u09ac\u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u0986\u09ac\u09b6\u09cd\u09af\u0995\u0964",
         "zh-Hans": "\u5728\u6e38\u620f\u4e2d\u5b66\u4e60\u6c34\u6696\u6280\u80fd. \u7ec3\u4e60\u5904\u7406\u6f0f\u6c34\u3001\u6392\u6c34\u5835\u585e\u548c\u6c34\u538b\u6545\u969c\u3002 \u6559\u5b66\u6a21\u62df\u3002\u5c55\u793a Pro \u7248\u672c\uff0c\u9700\u8ba2\u9605\u3002",
         "zh-Hant": "\u5728\u904a\u6232\u4e2d\u5b78\u7fd2\u6c34\u7ba1\u7dad\u4fee. \u7df4\u7fd2\u8655\u7406\u6f0f\u6c34\u3001\u6392\u6c34\u5835\u585e\u548c\u6c34\u58d3\u6545\u969c\u3002 \u6559\u5b78\u6a21\u64ec\u3002\u5c55\u793a Pro \u7248\u672c\uff0c\u9700\u8a02\u95b1\u3002",
         "cs": "U\u010dte se instalat\u00e9rstv\u00ed. Procvi\u010dujte \u00faniky vody, ucpan\u00e9 odpady a poruchy tlaku. V\u00fdukov\u00e1 simulace. Zobrazeno Pro; vy\u017eaduje p\u0159edplatn\u00e9.",
@@ -4047,6 +4386,7 @@
         "id": "Belajar perpipaan lewat game. Latih kebocoran, saluran tersumbat dan masalah tekanan air. Simulasi pendidikan. Pro ditampilkan; perlu berlangganan.",
         "it": "Impara l\u2019idraulica giocando. Esercitati su perdite, scarichi ostruiti e problemi di pressione. Simulazione educativa. Pro in uso; abbonamento richiesto.",
         "ja": "\u30b2\u30fc\u30e0\u3067\u914d\u7ba1\u3092\u5b66\u307c\u3046. \u6c34\u6f0f\u308c\u3001\u6392\u6c34\u306e\u8a70\u307e\u308a\u3001\u6c34\u5727\u306e\u554f\u984c\u306b\u53d6\u308a\u7d44\u3082\u3046\u3002 \u5b66\u7fd2\u7528\u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3\u3002Pro\u7248\u3092\u8868\u793a\u3002\u30b5\u30d6\u30b9\u30af\u30ea\u30d7\u30b7\u30e7\u30f3\u304c\u5fc5\u8981\u3067\u3059\u3002",
+        "kn-IN": "\u0c86\u0c9f\u0ca6 \u0cae\u0cc2\u0cb2\u0c95 \u0caa\u0ccd\u0cb2\u0c82\u0cac\u0cbf\u0c82\u0c97\u0ccd \u0c95\u0cb2\u0cbf\u0caf\u0cbf\u0cb0\u0cbf. \u0cb8\u0ccb\u0cb0\u0cbf\u0c95\u0cc6, \u0cae\u0cc1\u0c9a\u0ccd\u0c9a\u0cbf\u0ca6 \u0c9a\u0cb0\u0c82\u0ca1\u0cbf \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0ca8\u0cc0\u0cb0\u0cbf\u0ca8 \u0c92\u0ca4\u0ccd\u0ca4\u0ca1\u0ca6 \u0ca6\u0ccb\u0cb7\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0c85\u0cad\u0ccd\u0caf\u0cbe\u0cb8 \u0cae\u0cbe\u0ca1\u0cbf. \u0cb6\u0cc8\u0c95\u0ccd\u0cb7\u0ca3\u0cbf\u0c95 \u0cb8\u0cbf\u0cae\u0ccd\u0caf\u0cc1\u0cb2\u0cc7\u0cb6\u0ca8\u0ccd. Pro \u0c86\u0cb5\u0cc3\u0ca4\u0ccd\u0ca4\u0cbf \u0ca4\u0ccb\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0ca6\u0cc6; \u0c9a\u0c82\u0ca6\u0cbe\u0ca6\u0cbe\u0cb0\u0cbf\u0c95\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf.",
         "ko": "\uac8c\uc784\uc73c\ub85c \ubc30\uad00 \ubc30\uc6b0\uae30. \ub204\uc218, \ubc30\uc218\uad6c \ub9c9\ud798, \uc218\uc555 \ubb38\uc81c\ub97c \uc5f0\uc2b5\ud558\uc138\uc694. \uad50\uc721\uc6a9 \uc2dc\ubbac\ub808\uc774\uc158. Pro \ubc84\uc804 \ud654\uba74\uc774\uba70 \uad6c\ub3c5\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.",
         "pl": "Ucz si\u0119 hydrauliki w grze. \u0106wicz wycieki, zatkane odp\u0142ywy i problemy z ci\u015bnieniem. Symulacja edukacyjna. Pokazano Pro; wymagana subskrypcja.",
         "pt-BR": "Aprenda hidr\u00e1ulica jogando. Pratique vazamentos, ralos entupidos e problemas de press\u00e3o. Simula\u00e7\u00e3o educativa. Pro exibido; requer assinatura.",
@@ -4070,6 +4410,7 @@
       ],
       "promotionalTextByLocale": {
         "ar-SA": "\u062a\u062f\u0631\u0651\u0628 \u0639\u0644\u0649 \u062a\u0634\u062e\u064a\u0635 \u0627\u0644\u0623\u0639\u0637\u0627\u0644. \u0627\u0642\u0631\u0623 \u0627\u0644\u0623\u0639\u0631\u0627\u0636 \u0648\u0627\u062e\u062a\u0631 \u062a\u0634\u062e\u064a\u0635 \u0639\u0637\u0644 \u0627\u0644\u0633\u0628\u0627\u0643\u0629. \u0645\u062d\u0627\u0643\u0627\u0629 \u062a\u0639\u0644\u064a\u0645\u064a\u0629. \u062a\u0639\u0631\u0636 \u0646\u0633\u062e\u0629 Pro\u061b \u064a\u0644\u0632\u0645 \u0627\u0634\u062a\u0631\u0627\u0643.",
+        "bn-BD": "\u09a4\u09cd\u09b0\u09c1\u099f\u09bf \u09a8\u09bf\u09b0\u09cd\u09a3\u09af\u09bc\u09c7\u09b0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8. \u09b2\u0995\u09cd\u09b7\u09a3 \u09aa\u09a1\u09bc\u09c7 \u09aa\u09cd\u09b2\u09be\u09ae\u09cd\u09ac\u09bf\u0982 \u09b8\u09ae\u09b8\u09cd\u09af\u09be\u09b0 \u0995\u09be\u09b0\u09a3 \u09ac\u09c7\u099b\u09c7 \u09a8\u09bf\u09a8\u0964 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ae\u09c2\u09b2\u0995 \u09b8\u09bf\u09ae\u09c1\u09b2\u09c7\u09b6\u09a8\u0964 Pro \u09b8\u09be\u09ac\u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u09a6\u09c7\u0996\u09be\u09a8\u09cb \u09b9\u09df\u09c7\u099b\u09c7\u0964 \u09b8\u09be\u09ac\u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u0986\u09ac\u09b6\u09cd\u09af\u0995\u0964",
         "zh-Hans": "\u7ec3\u4e60\u6545\u969c\u8bca\u65ad. \u9605\u8bfb\u75c7\u72b6\u5e76\u9009\u62e9\u6c34\u6696\u6545\u969c\u8bca\u65ad\u3002 \u6559\u5b66\u6a21\u62df\u3002\u5c55\u793a Pro \u7248\u672c\uff0c\u9700\u8ba2\u9605\u3002",
         "zh-Hant": "\u7df4\u7fd2\u6545\u969c\u8a3a\u65b7. \u95b1\u8b80\u75c7\u72c0\u4e26\u5224\u65b7\u6c34\u7ba1\u6545\u969c\u539f\u56e0\u3002 \u6559\u5b78\u6a21\u64ec\u3002\u5c55\u793a Pro \u7248\u672c\uff0c\u9700\u8a02\u95b1\u3002",
         "cs": "Procvi\u010dte diagnostiku. P\u0159e\u010dt\u011bte p\u0159\u00edznaky a vyberte p\u0159\u00ed\u010dinu z\u00e1vady. V\u00fdukov\u00e1 simulace. Zobrazeno Pro; vy\u017eaduje p\u0159edplatn\u00e9.",
@@ -4081,6 +4422,7 @@
         "id": "Latih diagnosis kerusakan. Baca gejala dan pilih diagnosis masalah perpipaan. Simulasi pendidikan. Pro ditampilkan; perlu berlangganan.",
         "it": "Esercita la diagnosi. Leggi i sintomi e scegli una diagnosi idraulica. Simulazione educativa. Pro in uso; abbonamento richiesto.",
         "ja": "\u6545\u969c\u8a3a\u65ad\u3092\u7df4\u7fd2. \u75c7\u72b6\u3092\u8aad\u3093\u3067\u914d\u7ba1\u306e\u6545\u969c\u539f\u56e0\u3092\u9078\u307c\u3046\u3002 \u5b66\u7fd2\u7528\u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3\u3002Pro\u7248\u3092\u8868\u793a\u3002\u30b5\u30d6\u30b9\u30af\u30ea\u30d7\u30b7\u30e7\u30f3\u304c\u5fc5\u8981\u3067\u3059\u3002",
+        "kn-IN": "\u0ca6\u0ccb\u0cb7 \u0caa\u0ca4\u0ccd\u0ca4\u0cc6 \u0c85\u0cad\u0ccd\u0caf\u0cbe\u0cb8. \u0cb2\u0c95\u0ccd\u0cb7\u0ca3\u0c97\u0cb3\u0ca8\u0ccd\u0ca8\u0cc1 \u0c93\u0ca6\u0cbf \u0caa\u0ccd\u0cb2\u0c82\u0cac\u0cbf\u0c82\u0c97\u0ccd \u0ca6\u0ccb\u0cb7\u0ca6 \u0c95\u0cbe\u0cb0\u0ca3 \u0c86\u0cb0\u0cbf\u0cb8\u0cbf. \u0cb6\u0cc8\u0c95\u0ccd\u0cb7\u0ca3\u0cbf\u0c95 \u0cb8\u0cbf\u0cae\u0ccd\u0caf\u0cc1\u0cb2\u0cc7\u0cb6\u0ca8\u0ccd. Pro \u0c86\u0cb5\u0cc3\u0ca4\u0ccd\u0ca4\u0cbf \u0ca4\u0ccb\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0ca6\u0cc6; \u0c9a\u0c82\u0ca6\u0cbe\u0ca6\u0cbe\u0cb0\u0cbf\u0c95\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf.",
         "ko": "\uace0\uc7a5 \uc9c4\ub2e8 \uc5f0\uc2b5. \uc99d\uc0c1\uc744 \uc77d\uace0 \ubc30\uad00 \uace0\uc7a5 \uc9c4\ub2e8\uc744 \uc120\ud0dd\ud558\uc138\uc694. \uad50\uc721\uc6a9 \uc2dc\ubbac\ub808\uc774\uc158. Pro \ubc84\uc804 \ud654\uba74\uc774\uba70 \uad6c\ub3c5\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.",
         "pl": "\u0106wicz diagnozowanie usterek. Przeczytaj objawy i wybierz diagnoz\u0119. Symulacja edukacyjna. Pokazano Pro; wymagana subskrypcja.",
         "pt-BR": "Pratique o diagn\u00f3stico. Leia os sintomas e escolha um diagn\u00f3stico hidr\u00e1ulico. Simula\u00e7\u00e3o educativa. Pro exibido; requer assinatura.",
@@ -4104,6 +4446,7 @@
       ],
       "promotionalTextByLocale": {
         "ar-SA": "\u062a\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 \u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0633\u0628\u0627\u0643\u0629. \u062c\u0647\u0651\u0632 \u0623\u062f\u0648\u0627\u062a\u0643 \u0644\u0645\u0647\u0627\u0645 \u0627\u0644\u0623\u0646\u0627\u0628\u064a\u0628 \u0648\u0627\u0644\u0635\u0631\u0641 \u0648\u0627\u0644\u062a\u062f\u0641\u0626\u0629. \u0645\u062d\u0627\u0643\u0627\u0629 \u062a\u0639\u0644\u064a\u0645\u064a\u0629. \u062a\u0639\u0631\u0636 \u0646\u0633\u062e\u0629 Pro\u061b \u064a\u0644\u0632\u0645 \u0627\u0634\u062a\u0631\u0627\u0643.",
+        "bn-BD": "\u09aa\u09cd\u09b2\u09be\u09ae\u09cd\u09ac\u09bf\u0982\u09af\u09bc\u09c7\u09b0 \u09b8\u09b0\u099e\u09cd\u099c\u09be\u09ae \u09b6\u09bf\u0996\u09c1\u09a8. \u09aa\u09be\u0987\u09aa, \u09a1\u09cd\u09b0\u09c7\u09a8 \u0993 \u09b9\u09bf\u099f\u09bf\u0982\u09af\u09bc\u09c7\u09b0 \u0995\u09be\u099c\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09b8\u09b0\u099e\u09cd\u099c\u09be\u09ae \u09b8\u0982\u0997\u09cd\u09b0\u09b9 \u0995\u09b0\u09c1\u09a8\u0964 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ae\u09c2\u09b2\u0995 \u09b8\u09bf\u09ae\u09c1\u09b2\u09c7\u09b6\u09a8\u0964 Pro \u09b8\u09be\u09ac\u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u09a6\u09c7\u0996\u09be\u09a8\u09cb \u09b9\u09df\u09c7\u099b\u09c7\u0964 \u09b8\u09be\u09ac\u09b8\u09cd\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u0986\u09ac\u09b6\u09cd\u09af\u0995\u0964",
         "zh-Hans": "\u8ba4\u8bc6\u6c34\u6696\u5de5\u5177. \u4e3a\u7ba1\u9053\u3001\u6392\u6c34\u548c\u4f9b\u6696\u4efb\u52a1\u51c6\u5907\u5de5\u5177\u3002 \u6559\u5b66\u6a21\u62df\u3002\u5c55\u793a Pro \u7248\u672c\uff0c\u9700\u8ba2\u9605\u3002",
         "zh-Hant": "\u8a8d\u8b58\u6c34\u7ba1\u7dad\u4fee\u5de5\u5177. \u70ba\u7ba1\u7dda\u3001\u6392\u6c34\u548c\u4f9b\u6696\u4efb\u52d9\u6e96\u5099\u5de5\u5177\u3002 \u6559\u5b78\u6a21\u64ec\u3002\u5c55\u793a Pro \u7248\u672c\uff0c\u9700\u8a02\u95b1\u3002",
         "cs": "Poznejte instalat\u00e9rsk\u00e9 n\u00e1\u0159ad\u00ed. Sestavte v\u00fdbavu pro potrub\u00ed, odpady a topen\u00ed. V\u00fdukov\u00e1 simulace. Zobrazeno Pro; vy\u017eaduje p\u0159edplatn\u00e9.",
@@ -4115,6 +4458,7 @@
         "id": "Kenali alat perpipaan. Siapkan alat untuk pipa, saluran air dan pemanas. Simulasi pendidikan. Pro ditampilkan; perlu berlangganan.",
         "it": "Scopri gli attrezzi idraulici. Prepara il kit per tubi, scarichi e riscaldamento. Simulazione educativa. Pro in uso; abbonamento richiesto.",
         "ja": "\u914d\u7ba1\u5de5\u5177\u3092\u5b66\u307c\u3046. \u914d\u7ba1\u30fb\u6392\u6c34\u30fb\u6696\u623f\u306e\u8ab2\u984c\u306b\u4f7f\u3046\u5de5\u5177\u3092\u63c3\u3048\u3088\u3046\u3002 \u5b66\u7fd2\u7528\u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3\u3002Pro\u7248\u3092\u8868\u793a\u3002\u30b5\u30d6\u30b9\u30af\u30ea\u30d7\u30b7\u30e7\u30f3\u304c\u5fc5\u8981\u3067\u3059\u3002",
+        "kn-IN": "\u0caa\u0ccd\u0cb2\u0c82\u0cac\u0cbf\u0c82\u0c97\u0ccd \u0c89\u0caa\u0c95\u0cb0\u0ca3 \u0ca4\u0cbf\u0cb3\u0cbf\u0caf\u0cbf\u0cb0\u0cbf. \u0caa\u0cc8\u0caa\u0ccd, \u0c9a\u0cb0\u0c82\u0ca1\u0cbf \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0ca4\u0cbe\u0caa\u0ca8 \u0c95\u0cbe\u0cb0\u0ccd\u0caf\u0c97\u0cb3\u0cbf\u0c97\u0cc6 \u0c89\u0caa\u0c95\u0cb0\u0ca3 \u0cb8\u0c82\u0c97\u0ccd\u0cb0\u0cb9\u0cbf\u0cb8\u0cbf. \u0cb6\u0cc8\u0c95\u0ccd\u0cb7\u0ca3\u0cbf\u0c95 \u0cb8\u0cbf\u0cae\u0ccd\u0caf\u0cc1\u0cb2\u0cc7\u0cb6\u0ca8\u0ccd. Pro \u0c86\u0cb5\u0cc3\u0ca4\u0ccd\u0ca4\u0cbf \u0ca4\u0ccb\u0cb0\u0cbf\u0cb8\u0cb2\u0cbe\u0c97\u0cbf\u0ca6\u0cc6; \u0c9a\u0c82\u0ca6\u0cbe\u0ca6\u0cbe\u0cb0\u0cbf\u0c95\u0cc6 \u0c85\u0c97\u0ca4\u0ccd\u0caf.",
         "ko": "\ubc30\uad00 \uacf5\uad6c \ubc30\uc6b0\uae30. \ubc30\uad00, \ubc30\uc218, \ub09c\ubc29 \uc791\uc5c5\uc5d0 \ud544\uc694\ud55c \uacf5\uad6c\ub97c \ubaa8\uc73c\uc138\uc694. \uad50\uc721\uc6a9 \uc2dc\ubbac\ub808\uc774\uc158. Pro \ubc84\uc804 \ud654\uba74\uc774\uba70 \uad6c\ub3c5\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.",
         "pl": "Poznaj narz\u0119dzia hydrauliczne. Zbierz narz\u0119dzia do rur, odp\u0142yw\u00f3w i ogrzewania. Symulacja edukacyjna. Pokazano Pro; wymagana subskrypcja.",
         "pt-BR": "Conhe\u00e7a as ferramentas. Monte seu kit para tubos, drenagem e aquecimento. Simula\u00e7\u00e3o educativa. Pro exibido; requer assinatura.",
