@@ -85,6 +85,25 @@ class CaptureCollectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'separate output directory'):
             self.invoke()
 
+    def test_language_subset_checks_other_batch_proofs_before_omitting_them(self):
+        image = self.cache / '0/LocalizedReview/ca/iPhone/tools.png'
+        image.parent.mkdir(parents=True)
+        image.write_bytes(b'\x89PNG\r\n\x1a\nexample')
+        proof = {'locale': 'ca', 'screen': 'tools', 'nonce': str(uuid.uuid4()),
+                 'localizedSkillsTitle': 'Habilitats'}
+        image.with_suffix('.json').write_text(json.dumps(proof))
+        state = {'status': 'completed', 'conclusion': 'failure', 'headSha': 'source', 'jobs': [
+            {'name': 'review (iPhone, fr ca)', 'databaseId': 42, 'conclusion': 'success'}]}
+        def subset():
+            with patch('collect_localized_captures.gh_json', side_effect=[state, {'artifacts': self.artifacts}]):
+                return collect('123', self.output, self.cache, True, ['fr'], ['tools'], [0], ['fr ca'])
+        self.assertEqual(subset()['nativeCaptures'], 1)
+        self.assertFalse((self.output / 'ca').exists())
+        proof['locale'] = 'en'
+        image.with_suffix('.json').write_text(json.dumps(proof))
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            subset()
+
     def test_successful_selected_job_can_be_collected_without_hiding_other_workflow_failure(self):
         state = {'status': 'completed', 'conclusion': 'failure', 'headSha': 'source', 'jobs': [
             {'name': 'review (iPhone, en fr es de it pt-BR)', 'databaseId': 42, 'conclusion': 'success'}]}

@@ -38,11 +38,13 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
     state = gh_json('run', 'view', run, '--repo', REPO, '--json', 'status,conclusion,headSha,jobs')
     selected_jobs = []
     expected_paths = None
+    selected_paths = None
     indices = set(job_indices) if job_indices is not None else None
     if indices is not None:
         if not indices or not indices <= set(range(len(batches) * len(devices))):
             raise ValueError('Unknown capture matrix job index')
         expected_paths = set()
+        selected_paths = set()
         for index in sorted(indices):
             device = devices[index // len(batches)]
             batch = batches[index % len(batches)]
@@ -51,6 +53,8 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
             if not job or job['conclusion'] != 'success':
                 raise ValueError(f'Selected capture job has not passed: {name}')
             selected_jobs.append({'id': job.get('databaseId'), 'name': name, 'conclusion': job['conclusion']})
+            selected_paths.update(f'{language}/{device}/{screen}.png'
+                                  for language in batch.split() for screen in requested_screens)
             expected_paths.update(f'{language}/{device}/{screen}.png'
                                   for language in batch.split() if language in requested
                                   for screen in requested_screens)
@@ -81,8 +85,12 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
     records = {}
     for image in (image for directory in directories for image in directory.glob('LocalizedReview/*/*/*.png')):
         language, device, screen = image.parts[-3], image.parts[-2], image.stem
-        if language not in requested or device not in devices or screen not in requested_screens:
+        relative = Path(language) / device / image.name
+        if (language not in LANGUAGES or device not in devices or screen not in requested_screens
+                or selected_paths is None and language not in requested):
             raise ValueError(f'Unexpected capture location: {image}')
+        if selected_paths is not None and relative.as_posix() not in selected_paths:
+            raise ValueError('Image lies outside selected successful capture jobs')
         proof_path = image.with_suffix('.json')
         proof = json.loads(proof_path.read_text(encoding='utf-8'))
         if proof['locale'] != language or proof['screen'] != screen:
@@ -93,9 +101,8 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
         data = image.read_bytes()
         if data[:8] != b'\x89PNG\r\n\x1a\n':
             raise ValueError('Capture is not a PNG')
-        relative = Path(language) / device / image.name
-        if expected_paths is not None and relative.as_posix() not in expected_paths:
-            raise ValueError('Image lies outside selected successful capture jobs')
+        if language not in requested:
+            continue
         digest = hashlib.sha256(data).hexdigest()
         if str(relative) in records and records[str(relative)]['sha256'] != digest:
             raise ValueError('Conflicting capture images in one run')
