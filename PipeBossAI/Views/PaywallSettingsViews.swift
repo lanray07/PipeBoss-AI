@@ -312,6 +312,8 @@ struct SettingsPrivacyView: View {
     @ObservedObject var game: GameViewModel
     @EnvironmentObject private var localization: LocalizationPreferences
     @State private var showResetConfirmation = false
+    @AppStorage(Narration.preferenceKey) private var readAloudEnabled = true
+    @EnvironmentObject private var narration: Narration
 
     var body: some View {
         ZStack {
@@ -333,6 +335,19 @@ struct SettingsPrivacyView: View {
                     .pickerStyle(.menu)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .pipeCard()
+
+                    VStack(alignment: .leading, spacing: 10) {
+                        Toggle(isOn: $readAloudEnabled) {
+                            LText(AppContent.copy.narration.enabled)
+                        }
+                        LText(AppContent.copy.narration.privacy)
+                            .font(.caption)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .pipeCard()
+                    .onChange(of: readAloudEnabled) { _, enabled in
+                        if !enabled { narration.stop() }
+                    }
 
                     VStack(alignment: .leading, spacing: 14) {
                         SectionTitle(title: AppContent.copy.settings.privacy)

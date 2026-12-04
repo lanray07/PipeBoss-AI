@@ -13,6 +13,7 @@ struct AppRootView: View {
     @StateObject private var game = GameViewModel()
     @StateObject private var purchaseManager = PurchaseManager()
     @StateObject private var localization = LocalizationPreferences()
+    @StateObject private var narration = Narration()
 
     var body: some View {
         Group {
@@ -28,6 +29,7 @@ struct AppRootView: View {
             #endif
         }
         .onChange(of: scenePhase) { _, phase in
+            if phase != .active { narration.stop() }
             if phase == .active {
                 game.refreshDailyEnergy()
                 Task { await purchaseManager.refreshPurchasedProducts() }
@@ -57,6 +59,7 @@ struct AppRootView: View {
             LText(game.alertMessage ?? "")
         }
         .environmentObject(localization)
+        .environmentObject(narration)
         .environment(\.locale, localization.locale)
     }
 

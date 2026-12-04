@@ -101,6 +101,7 @@ struct JobSimulationView: View {
 
             symptomList
             safetyWarning
+            ReadAloudButton(sources: [viewModel.job.customerComplaint] + viewModel.job.symptoms + [viewModel.job.safetyWarning])
             hintBox
 
             Button {
@@ -226,6 +227,7 @@ struct JobSimulationView: View {
             ResultCard(outcome: outcome) {
                 dismiss()
             }
+            ReadAloudButton(sources: [outcome.message, outcome.learningTip, outcome.safetyWarning])
             NavigationLink { SkillsView(game: game) } label: {
                 LLabel(AppContent.copy.training.title, systemImage: "chart.bar.fill")
             }.buttonStyle(SecondaryActionButtonStyle())

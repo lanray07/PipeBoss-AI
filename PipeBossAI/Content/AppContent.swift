@@ -424,6 +424,7 @@ struct AppCopy {
     let feedback = FeedbackCopy()
     let training = TrainingCopy()
     let packs = PackCopy()
+    let narration = NarrationCopy()
     let careerTitles = ["Apprentice Plumber", "Improver Plumber", "Qualified Plumber", "Lead Engineer", "Master Plumber"]
     let unlimited = "Unlimited"
 
@@ -611,6 +612,15 @@ struct PaywallCopy {
     let active = "Current plan"
     let switchPlan = "Change plan in subscription settings"
     let priceUnavailable = "Connect to the App Store to see your local price."
+}
+
+struct NarrationCopy {
+    let listen = "Read aloud"
+    let stop = "Stop reading"
+    let enabled = "Read-aloud controls"
+    let privacy = "Listen to training briefs and learning cards using an available system voice. Reading starts only when you tap Read aloud. No microphone is used."
+    let unavailable = "A voice for this language is unavailable on this device. You can still read the text."
+    let failed = "Audio could not start. Try again, or continue reading the text."
 }
 
 struct SettingsCopy {

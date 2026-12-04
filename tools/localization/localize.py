@@ -16,7 +16,12 @@ MANIFEST = ROOT / "tools/localization/source.json"
 CATALOG = ROOT / "PipeBossAI/Content/Localizable.xcstrings"
 TOKEN = re.compile(r"\{[a-zA-Z][a-zA-Z0-9_]*\}")
 PROTECTED = re.compile(r"\{[a-zA-Z][a-zA-Z0-9_]*\}|PipeBoss AI|PipeBoss Pro|https?://[^\s]+")
-TARGETS = {"es": "ES", "fr": "FR", "de": "DE", "pt-BR": "PT-BR"}
+TARGETS = {
+    "fr": "FR", "es": "ES", "de": "DE", "it": "IT", "pt-BR": "PT-BR",
+    "nl": "NL", "pl": "PL", "ar": "AR", "hi": "HI", "ja": "JA",
+    "ko": "KO", "zh-Hans": "ZH-HANS", "zh-Hant": "ZH-HANT", "tr": "TR",
+    "id": "ID", "sv": "SV",
+}
 
 
 def read(path):

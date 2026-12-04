@@ -300,6 +300,12 @@
       ],
       "requiresSafetyReview" : true
     },
+    "A voice for this language is unavailable on this device. You can still read the text." : {
+      "contexts" : [
+        "copy.narration.unavailable"
+      ],
+      "requiresSafetyReview" : false
+    },
     "A warm bottom and cold top is the classic sign of trapped air." : {
       "contexts" : [
         "jobs.3.diagnosisQuestion.explanation"
@@ -490,6 +496,12 @@
     "Assessment complete" : {
       "contexts" : [
         "copy.training.assessmentResult"
+      ],
+      "requiresSafetyReview" : false
+    },
+    "Audio could not start. Try again, or continue reading the text." : {
+      "contexts" : [
+        "copy.narration.failed"
       ],
       "requiresSafetyReview" : false
     },
@@ -2643,6 +2655,12 @@
       ],
       "requiresSafetyReview" : false
     },
+    "Listen to training briefs and learning cards using an available system voice. Reading starts only when you tap Read aloud. No microphone is used." : {
+      "contexts" : [
+        "copy.narration.privacy"
+      ],
+      "requiresSafetyReview" : false
+    },
     "Listen to where the sound starts and compare it with pressure readings." : {
       "contexts" : [
         "jobs.19.mentorHint"
@@ -3798,6 +3816,18 @@
       ],
       "requiresSafetyReview" : true
     },
+    "Read aloud" : {
+      "contexts" : [
+        "copy.narration.listen"
+      ],
+      "requiresSafetyReview" : false
+    },
+    "Read-aloud controls" : {
+      "contexts" : [
+        "copy.narration.enabled"
+      ],
+      "requiresSafetyReview" : false
+    },
     "Recent decisions" : {
       "contexts" : [
         "copy.training.history"
@@ -4462,6 +4492,12 @@
     "Static pressure reads high." : {
       "contexts" : [
         "jobs.11.symptoms.2"
+      ],
+      "requiresSafetyReview" : false
+    },
+    "Stop reading" : {
+      "contexts" : [
+        "copy.narration.stop"
       ],
       "requiresSafetyReview" : false
     },

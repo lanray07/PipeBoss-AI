@@ -1,0 +1,27 @@
+name: Check global release translation capacity
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/global-release-readiness]
+    paths: [tools/localization/release_preflight.py, .github/workflows/release-localization-preflight.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read Free quota and language capabilities
+        env:
+          DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
+        run: python tools/localization/release_preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: translation-capacity
+          path: AppStoreAssets/ReleaseProof/translation-preflight.json
+          retention-days: 14

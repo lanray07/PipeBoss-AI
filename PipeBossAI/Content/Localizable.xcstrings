@@ -511,6 +511,18 @@
         }
       }
     },
+    "A voice for this language is unavailable on this device. You can still read the text.": {
+      "comment": "copy.narration.unavailable",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A voice for this language is unavailable on this device. You can still read the text."
+          }
+        }
+      }
+    },
     "A warm bottom and cold top is the classic sign of trapped air.": {
       "comment": "jobs.3.diagnosisQuestion.explanation",
       "extractionState": "manual",
@@ -951,6 +963,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Assessment complete"
+          }
+        }
+      }
+    },
+    "Audio could not start. Try again, or continue reading the text.": {
+      "comment": "copy.narration.failed",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio could not start. Try again, or continue reading the text."
           }
         }
       }
@@ -5815,6 +5839,18 @@
         }
       }
     },
+    "Listen to training briefs and learning cards using an available system voice. Reading starts only when you tap Read aloud. No microphone is used.": {
+      "comment": "copy.narration.privacy",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to training briefs and learning cards using an available system voice. Reading starts only when you tap Read aloud. No microphone is used."
+          }
+        }
+      }
+    },
     "Listen to where the sound starts and compare it with pressure readings.": {
       "comment": "jobs.19.mentorHint",
       "extractionState": "manual",
@@ -8443,6 +8479,30 @@
         }
       }
     },
+    "Read aloud": {
+      "comment": "copy.narration.listen",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read aloud"
+          }
+        }
+      }
+    },
+    "Read-aloud controls": {
+      "comment": "copy.narration.enabled",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read-aloud controls"
+          }
+        }
+      }
+    },
     "Recent decisions": {
       "comment": "copy.training.history",
       "extractionState": "manual",
@@ -9963,6 +10023,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Static pressure reads high."
+          }
+        }
+      }
+    },
+    "Stop reading": {
+      "comment": "copy.narration.stop",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop reading"
           }
         }
       }

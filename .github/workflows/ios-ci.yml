@@ -77,7 +77,7 @@ jobs:
           node --test tools/test_ci_screenshots.mjs
           python3 -m unittest discover -s tools/localization -p 'test_*.py'
           python3 -m unittest discover -s tools -p 'test_*.py'
-          swiftc PipeBossAI/Core/Models.swift PipeBossAI/Core/TrainingProgress.swift PipeBossAI/Content/AppContent.swift PipeBossAI/Services/Localization.swift tools/localization/tests/main.swift -o /tmp/test-localization
+          swiftc PipeBossAI/Core/Models.swift PipeBossAI/Core/TrainingProgress.swift PipeBossAI/Content/AppContent.swift PipeBossAI/Services/Localization.swift PipeBossAI/Services/Narration.swift tools/localization/tests/main.swift -o /tmp/test-localization
           /tmp/test-localization
           swiftc -parse-as-library PipeBossAI/Core/*.swift PipeBossAI/Content/AppContent.swift PipeBossAI/Services/Localization.swift PipeBossAI/Services/ProgressStore.swift PipeBossAI/Services/Haptics.swift PipeBossAI/ViewModels/*.swift tools/training-tests/main.swift -o /tmp/test-training
           /tmp/test-training

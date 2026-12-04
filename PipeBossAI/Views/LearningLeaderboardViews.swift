@@ -71,6 +71,7 @@ private struct LearningCardRow: View {
             }
 
             if unlocked {
+                ReadAloudButton(sources: [card.title, card.summary] + card.bulletPoints)
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(card.bulletPoints, id: \.self) { bullet in
                         LLabel(bullet, systemImage: "checkmark.circle.fill")

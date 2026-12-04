@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        B1B2C3000000000000000019 /* Narration.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B2C3000000000000000019; };
         F1B2C3000000000000000001 /* PurchaseIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B2C3000000000000000002; };
         F1B2C3000000000000000003 /* PipeBossAI.storekit in Resources */ = {isa = PBXBuildFile; fileRef = E1B2C3000000000000000103; };
         B1B2C3000000000000000018 /* ScreenshotPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B2C3000000000000000018; };
@@ -49,6 +50,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+        E1B2C3000000000000000019 /* Narration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Narration.swift; sourceTree = "<group>"; };
         F1B2C3000000000000000002 /* PurchaseIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseIntegrationTests.swift; sourceTree = "<group>"; };
         F1B2C3000000000000000005 /* PipeBossAITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PipeBossAITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
         E1B2C3000000000000000018 /* ScreenshotPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotPreview.swift; sourceTree = "<group>"; };
@@ -178,6 +180,7 @@
 				E1B2C3000000000000000005 /* Haptics.swift */,
 				E1B2C3000000000000000006 /* PurchaseManager.swift */,
 				E1B2C3000000000000000013 /* Localization.swift */,
+                E1B2C3000000000000000019 /* Narration.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -348,6 +351,7 @@
 				B1B2C3000000000000000011 /* LearningLeaderboardViews.swift in Sources */,
 				B1B2C3000000000000000012 /* PaywallSettingsViews.swift in Sources */,
 				B1B2C3000000000000000013 /* Localization.swift in Sources */,
+                B1B2C3000000000000000019 /* Narration.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

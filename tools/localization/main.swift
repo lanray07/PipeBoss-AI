@@ -61,5 +61,11 @@ let data = try JSONSerialization.data(
 guard CommandLine.arguments.count == 2 else {
     fatalError("Usage: export-content path/to/source.json")
 }
-try (data + Data("\n".utf8)).write(to: URL(fileURLWithPath: CommandLine.arguments[1]), options: .atomic)
+let destination = URL(fileURLWithPath: CommandLine.arguments[1])
+#if os(Windows)
+// Foundation's atomic replacement is unsupported on some Windows workspace volumes.
+try (data + Data("\n".utf8)).write(to: destination)
+#else
+try (data + Data("\n".utf8)).write(to: destination, options: .atomic)
+#endif
 print("Exported \(entries.count) unique strings from the real app content.")
