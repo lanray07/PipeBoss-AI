@@ -100,7 +100,7 @@
     {
       "locale": "ml",
       "entries": 968,
-      "sha256": "392f51b59e622c0cee0f980d3518960ec01d539c1b39194de5303526eef4b37d",
+      "sha256": "f8d479d3c4313cdb4eba6355e515cb13ec325379ceb511b0b99119384e920e4f",
       "primaryEngine": "Google Translate free web interface",
       "editorialCorrectionsUnreviewed": true
     },
@@ -174,5 +174,8 @@
       "primaryEngine": "MADLAD-400-3B-MT-int8",
       "editorialCorrectionsUnreviewed": true
     }
-  ]
+  ],
+  "malayalamPlumbingTerminologyCorrectionEntries": 36,
+  "malayalamCorrectedCaptureRun": "47432351486",
+  "priorPartialEntriesReused": 375
 }
