@@ -40,7 +40,7 @@ PipeBoss AI - Native localized screenshot review package
 $($completed.Count) of $($pagePlan.summary.requestedStoreLocales) requested App Store locales have native screenshot review sets.
 Open index.html to compare page intent, locale and display size.
 
-These are review assets. Translated interfaces still require full language and plumbing-safety review and inclusion in the shipping app before upload. Pro is shown and requires a subscription. Duo layouts are compositions from iPhone/iPad captures; they do not establish native Duo testing. No app or product page was submitted by this packaging process.
+These are review assets. At the user's request, technically verified non-Duo assets may be staged in existing unsubmitted custom-page drafts for review. Translated interfaces still require full language and plumbing-safety review and inclusion in the shipping app before submission. Pro is shown and requires a subscription. Duo layouts are compositions from iPhone/iPad captures; they do not establish native Duo testing. No app or product page was submitted by this packaging process.
 
 See custom-product-pages-plan.json and packaging-status.json for the prepared and pending locales.
 "@ | Set-Content -LiteralPath (Join-Path $ReviewOutputRoot 'README.txt') -Encoding UTF8

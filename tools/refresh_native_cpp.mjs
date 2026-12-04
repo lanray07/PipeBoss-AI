@@ -18,6 +18,12 @@ const relation = (type,id) => ({data:{type,id}});
 const report = {draftOnly:true, submitted:false, apply, nativeLanguage:pkg.nativeLanguage,
   translationReviewRequired:localizedDrafts, releaseEligible:false, duoUpdated:false, images:[], pages:[]};
 let libraryImages;
+function reviewImage(row) {
+  const matches=libraryImages.filter(image=>image.attributes.fileName===row.fileName && image.attributes.fileSize===row.fileSize);
+  return matches.find(image=>['PREPARE_FOR_SUBMISSION','APPROVED'].includes(image.attributes.state))
+    ?? matches.find(image=>image.attributes.state==='COMPLETE' && image.attributes.specId && image.attributes.imageAsset)
+    ?? matches.find(image=>image.attributes.state!=='FAILED') ?? matches[0];
+}
 const out = 'AppStoreAssets/CustomProductPages/native-refresh-report.json';
 const save = () => fs.writeFile(out,JSON.stringify(report,null,2));
 function token() {
@@ -47,6 +53,7 @@ async function list(url) {
 async function ready(image) {
   for(let attempt=0;attempt<30;attempt++) {
     if (['PREPARE_FOR_SUBMISSION','APPROVED'].includes(image.attributes.state)) return image;
+    if (image.attributes.state==='COMPLETE' && image.attributes.specId && image.attributes.imageAsset) return image;
     if (image.attributes.state==='FAILED') throw Error(`Image processing failed: ${image.id}`);
     await new Promise(resolve=>setTimeout(resolve,2000));
     image=(await api(`/v1/appAssetLibraryImages/${image.id}`)).data;
@@ -55,7 +62,7 @@ async function ready(image) {
 }
 async function upload(row, library) {
   if (localizedDrafts) {
-    const image=libraryImages.find(image=>image.attributes.fileName===row.fileName && image.attributes.fileSize===row.fileSize && image.attributes.state!=='FAILED');
+    const image=reviewImage(row);
     if(!image) throw Error(`Verified review image has not finished uploading: ${row.fileName}`);
     return ready(image);
   }
@@ -95,7 +102,9 @@ try {
   const library=(await api(`/v1/apps/${appId}/assetLibrary`)).data.id;
   if(localizedDrafts) libraryImages=await list(`/v1/appAssetLibraries/${library}/images?filter[category]=APP_SCREENSHOTS_AND_PREVIEWS&limit=200`);
   if(localizedDrafts) report.assetAvailability=pkg.assets.map(row=>({fileName:row.fileName,
-    state:libraryImages.find(image=>image.attributes.fileName===row.fileName&&image.attributes.fileSize===row.fileSize)?.attributes.state??'NOT_UPLOADED'}));
+    state:reviewImage(row)?.attributes.state??'NOT_UPLOADED', stateDetails:reviewImage(row)?.attributes.stateDetails??null,
+    id:reviewImage(row)?.id, specId:reviewImage(row)?.attributes.specId,
+    dimensions:reviewImage(row)?.attributes.imageAsset?{width:reviewImage(row).attributes.imageAsset.width,height:reviewImage(row).attributes.imageAsset.height}:null}));
   const reference=await api('/v1/appAssetLibraryRefData');
   await fs.writeFile('AppStoreAssets/CustomProductPages/native-ref-data.json',JSON.stringify(reference,null,2));
   const pages=await list(`/v1/apps/${appId}/appCustomProductPages?limit=200`);

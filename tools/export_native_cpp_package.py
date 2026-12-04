@@ -25,7 +25,9 @@ def export(source, destination, translated_drafts=False, upload_directory=None):
             relative = Path('native-review-' + row['sha256'] + '.png') if translated_drafts else Path('images') / (row['sha256'] + '.png')
             target = (upload_directory if translated_drafts else destination) / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(row['path'], target)
+            # File inputs may still be uploading an earlier export; keep hash-named files immutable.
+            if not target.exists():
+                shutil.copy2(row['path'], target)
             if hashlib.sha256(target.read_bytes()).hexdigest() != row['sha256']:
                 raise ValueError('Export changed an approved image')
             selected.setdefault(row['sha256'], {key: row[key] for key in ('width', 'height', 'sha256', 'displayType', 'fileName')}
