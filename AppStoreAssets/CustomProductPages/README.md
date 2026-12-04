@@ -1,5 +1,20 @@
 # Localized custom product pages
 
+## Native localized screenshot refresh — 4 December 2026
+
+Live inventory reconfirmed three editable pages with 50 localizations each. This check does not certify that the older screenshots satisfy the native localized UI requirement below.
+
+The replacement workflow uses the application's real SwiftUI screens with a complete review-only translation catalog. It captures English and 16 priority languages on iPhone and iPad. A fresh process is launched for every locale/screen; the prior warm URL navigation left the first fixture active in CI. Capture proof must match the requested language, screen and unique nonce before a PNG is accepted. Jobs are split by language batch and device family.
+
+`tools/create_optimized_screenshots.ps1` composes four keyword-informed messages around those native captures, with a localized educational-simulation footer. `tools/prepare_localized_product_pages.py` validates dimensions, checksums, native proof and complete display sequences, then selects three images in a different intent-specific order for each page. It fails on an English source substituted for another language. This produces a local review plan and cannot write to Apple.
+
+```powershell
+python tools/prepare_localized_product_pages.py --assets DerivedData/GlobalRelease/OptimizedReview --output DerivedData/GlobalRelease/OptimizedReview/custom-product-pages-plan.json
+python -m unittest discover -s tools -p test_localized_product_pages.py
+```
+
+The native translation candidates have not shipped and still require language and plumbing-safety review. Their screenshot sets therefore remain review assets. Existing Apple draft screenshots continue to disclose their English interface. Do not upload the translated UI candidates until the corresponding app interface is actually included in the release. Store locales without a complete native language candidate remain explicitly pending; translated marketing captions alone do not count as completion. Duo compositions reuse iPhone/iPad native captures and do not establish native Duo device testing.
+
 Verified on 8 October 2026: all three pages have 50 localizations, 15 screenshot placements per localization (2,250 total), and no verification errors. All remain drafts. See `report.json` for the complete verification record.
 
 - [Apprentice Plumbing Training in App Store Connect](https://appstoreconnect.apple.com/apps/6767889535/distribution/productpages/ea555748-77dc-4c6d-8e10-d0286807795e)
