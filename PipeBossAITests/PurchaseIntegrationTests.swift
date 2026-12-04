@@ -3,6 +3,32 @@ import StoreKitTest
 import XCTest
 @testable import PipeBossAI
 
+final class NarrationTests: XCTestCase {
+    @MainActor
+    func testNarrationDoesNotStartOnInitialization() {
+        let narration = Narration()
+        XCTAssertNil(narration.activeID)
+        XCTAssertNil(narration.errorMessage)
+    }
+
+    @MainActor
+    func testUnavailableLanguageKeepsTextOnlyFallback() {
+        let narration = Narration()
+        narration.toggle(id: UUID(), text: "A training brief", language: "zz-ZZ")
+        XCTAssertNil(narration.activeID)
+        XCTAssertEqual(narration.errorMessage, AppContent.copy.narration.unavailable)
+    }
+
+    @MainActor
+    func testEmptyBriefDoesNotActivateAudio() {
+        let narration = Narration()
+        narration.toggle(id: UUID(), text: " \n ", language: "en")
+        XCTAssertNil(narration.activeID)
+        narration.stop()
+        XCTAssertNil(narration.activeID)
+    }
+}
+
 final class PurchaseIntegrationTests: XCTestCase {
     @MainActor
     private func makeSession() throws -> SKTestSession {

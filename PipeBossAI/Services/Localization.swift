@@ -11,7 +11,13 @@ enum L10n {
                 return exact
             }
             if let code = locale.languageCode,
-               let match = available.first(where: { Locale(identifier: $0).languageCode == code }) {
+               let match = available.first(where: {
+                   let candidate = Locale(identifier: $0)
+                   guard candidate.languageCode == code else { return false }
+                   guard code == "zh" else { return true }
+                   let script = locale.scriptCode ?? (["TW", "HK", "MO"].contains(locale.regionCode ?? "") ? "Hant" : "Hans")
+                   return candidate.scriptCode == script
+               }) {
                 return match
             }
         }

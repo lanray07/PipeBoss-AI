@@ -61,6 +61,7 @@ struct AppRootView: View {
         .environmentObject(localization)
         .environmentObject(narration)
         .environment(\.locale, localization.locale)
+        .environment(\.layoutDirection, Locale.characterDirection(forLanguage: localization.language) == .rightToLeft ? .rightToLeft : .leftToRight)
     }
 
     private var appContent: some View {
