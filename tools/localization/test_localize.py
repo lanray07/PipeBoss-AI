@@ -64,6 +64,28 @@ class TranslationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             estimate(['fr', 'fr'])
 
+    def test_candidate_audit_detects_missing_coverage_without_claiming_review(self):
+        from audit_review_candidates import audit
+        source = 'Level {level}'
+        directory = self.root / 'candidates'
+        localize.write(directory / 'fr.json', {'locale': 'fr', 'entries': {source: {
+            'translation': 'Niveau {level}', 'sourceHash': localize.signature(source),
+            'reviewed': False, 'safetyReviewed': False, 'requiresSafetyReview': False}}})
+        report = audit(directory)
+        self.assertFalse(report['qualifiedReviewCompleted'])
+        self.assertFalse(report['locales'][0]['complete'])
+        self.assertEqual(report['locales'][0]['coveredStrings'], 1)
+
+    def test_candidate_audit_rejects_relaxed_safety_requirement(self):
+        from audit_review_candidates import audit
+        source = 'Isolate before repair.'
+        directory = self.root / 'candidates'
+        localize.write(directory / 'fr.json', {'locale': 'fr', 'entries': {source: {
+            'translation': 'Isoler avant la réparation.', 'sourceHash': localize.signature(source),
+            'reviewed': False, 'safetyReviewed': False, 'requiresSafetyReview': False}}})
+        with self.assertRaisesRegex(ValueError, 'required safety review'):
+            audit(directory)
+
     def test_brand_and_links(self):
         with self.assertRaises(ValueError):
             localize.validate_translation("PipeBoss Pro", "Otro producto")

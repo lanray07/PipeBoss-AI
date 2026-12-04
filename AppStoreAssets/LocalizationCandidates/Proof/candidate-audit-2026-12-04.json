@@ -1,0 +1,226 @@
+{
+  "allCandidateIntegrityChecksPassed": true,
+  "identicalEnglishPhrasesAreReviewFlagsNotAutomaticDefects": true,
+  "locales": [
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "ar",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "cs",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "de",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 721,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "es",
+      "safetyEntriesAwaitingReview": 482,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Radiator Key"
+      ],
+      "locale": "fr",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "{correct} of {count} decisions correct"
+      ],
+      "locale": "hi",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Bonus XP",
+        "Diagnosis: {choice}",
+        "Level {level}",
+        "Water Hammer",
+        "{career} - Level {level}"
+      ],
+      "locale": "id",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "it",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Improver Plumber"
+      ],
+      "locale": "ja",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "ko",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Radiator Key"
+      ],
+      "locale": "nl",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Improver Plumber"
+      ],
+      "locale": "pl",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "pt-BR",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "pt-PT",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "ru",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Improver Plumber"
+      ],
+      "locale": "sv",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "th",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Bonus XP"
+      ],
+      "locale": "tr",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "uk",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "vi",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "zh-Hans",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "zh-Hant",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    }
+  ],
+  "qualifiedReviewCompleted": false,
+  "reviewOnly": true
+}
