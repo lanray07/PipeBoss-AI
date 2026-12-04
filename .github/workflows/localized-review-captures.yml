@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       translation_run:
-        description: Successful priority translation draft run ID
+        description: Use repository candidates, or a successful translation run ID
         type: string
-        default: '47309382200'
+        default: repository
       locales:
         description: Space-separated languages for capture, or all
         type: string
@@ -27,12 +27,17 @@ jobs:
       - name: Download drafts and construct a separate review-only catalog
         env:
           GH_TOKEN: ${{ github.token }}
-          DRAFT_RUN: ${{ inputs.translation_run || '47309382200' }}
+          DRAFT_RUN: ${{ inputs.translation_run || 'repository' }}
           CAPTURE_LOCALES: ${{ inputs.locales || 'all' }}
         run: |
           set -euo pipefail
-          [[ "$DRAFT_RUN" =~ ^[0-9]+$ ]]
-          gh run download "$DRAFT_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'translation-draft-*' --dir /tmp/translation-drafts
+          if [ "$DRAFT_RUN" = repository ]; then
+            mkdir -p /tmp/translation-drafts
+            cp AppStoreAssets/LocalizationCandidates/2026-12-04/*.json /tmp/translation-drafts/
+          else
+            [[ "$DRAFT_RUN" =~ ^[0-9]+$ ]]
+            gh run download "$DRAFT_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'translation-draft-*' --dir /tmp/translation-drafts
+          fi
           python3 tools/localization/review_catalog.py --drafts /tmp/translation-drafts --output /tmp/review-catalog/Localizable.xcstrings
           python3 - <<'PY'
           import json, os

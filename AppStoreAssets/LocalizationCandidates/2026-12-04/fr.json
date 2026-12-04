@@ -3246,7 +3246,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "fd10a146e9625bfd3f69639eeb5fbee0eae7e4633222f1ee3d3d36395844303e",
-      "translation": "Supports pédagogiques"
+      "translation": "Matériaux",
+      "reviewNotes": "AI-assisted correction after native UI inspection; final language and safety review is still pending."
     },
     "Measure before adjusting.": {
       "requiresSafetyReview": true,
@@ -3302,7 +3303,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "2d217ef3316fe2e96846890dc9219f393c1ac89e1e70ebdcfcb0b60b32cdbb68",
-      "translation": "Exercices d'erreurs"
+      "translation": "Révision des erreurs",
+      "reviewNotes": "AI-assisted correction after native UI inspection; final language and safety review is still pending."
     },
     "Moisture linked to shower use": {
       "requiresSafetyReview": true,
@@ -3428,7 +3430,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "2d1ce0eb0d7ec81089010a47b9ab10d98a5cce0f86b2ebf51d1a170f64250dff",
-      "translation": "Prochaine offre d'emploi recommandée"
+      "translation": "Prochaine intervention recommandée",
+      "reviewNotes": "AI-assisted correction after native UI inspection; final language and safety review is still pending."
     },
     "Next scenario": {
       "requiresSafetyReview": false,
@@ -4058,7 +4061,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "1b4a5d23532530b2f415465943ae18f9fc6614057742847729b145e48b5950f9",
-      "translation": "Entraînez-vous dès maintenant"
+      "translation": "S'entraîner",
+      "reviewNotes": "AI-assisted correction after native UI inspection; final language and safety review is still pending."
     },
     "Press Tool": {
       "requiresSafetyReview": false,
