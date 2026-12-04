@@ -5,22 +5,20 @@ output="$2"
 locales="$3"
 devices="$(python3 tools/select-simulators.py)"
 while read -r kind udid; do
+  if [ -n "${CAPTURE_DEVICE_KIND:-}" ] && [ "$kind" != "$CAPTURE_DEVICE_KIND" ]; then continue; fi
   xcrun simctl boot "$udid" || true
   xcrun simctl bootstatus "$udid" -b
   xcrun simctl status_bar "$udid" override --time '9:41' --batteryState charged --batteryLevel 100
   xcrun simctl ui "$udid" appearance light
   xcrun simctl install "$udid" "$app_path"
-  first=1
   for locale in $locales; do
     mkdir -p "$output/$locale/$kind"
     for screen in dashboard diagnosis result skills tools learning; do
       nonce="$(uuidgen)"
-      if [ "$first" -eq 1 ]; then
-        xcrun simctl launch "$udid" com.pipebossai.app --capture-screen "$screen" --capture-language "$locale" --capture-nonce "$nonce"
-        first=0
-      else
-        xcrun simctl openurl "$udid" "pipeboss-capture://screen?name=$screen&language=$locale&nonce=$nonce"
-      fi
+      # A fresh process reliably applies the requested fixture and locale.
+      # URL delivery left the previous screen active on the CI simulator.
+      xcrun simctl terminate "$udid" com.pipebossai.app >/dev/null 2>&1 || true
+      xcrun simctl launch "$udid" com.pipebossai.app --capture-screen "$screen" --capture-language "$locale" --capture-nonce "$nonce"
       container="$(xcrun simctl get_app_container "$udid" com.pipebossai.app data)"
       python3 - "$container/Documents/capture-proof.json" "$locale" "$screen" "$nonce" <<'PY'
 import json, sys, time

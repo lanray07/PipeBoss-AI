@@ -19,9 +19,19 @@ permissions:
 jobs:
   review:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+        batch:
+          - 'en fr es de it pt-BR'
+          - 'nl pl ar hi ja ko'
+          - 'zh-Hans zh-Hant tr id sv'
     env:
       PIPEBOSS_SIMULATOR_RUNTIME: '26.2'
+      CAPTURE_DEVICE_KIND: ${{ matrix.device }}
+      CAPTURE_BATCH: ${{ matrix.batch }}
     steps:
       - uses: actions/checkout@v4
       - name: Download drafts and construct a separate review-only catalog
@@ -48,6 +58,7 @@ jobs:
           requested = available if os.environ['CAPTURE_LOCALES'] == 'all' else os.environ['CAPTURE_LOCALES'].split()
           if not requested or any(locale not in available for locale in requested):
               raise ValueError('Unknown capture language')
+          requested = [locale for locale in requested if locale in os.environ['CAPTURE_BATCH'].split()]
           with open(os.environ['GITHUB_ENV'], 'a') as output:
               output.write('REVIEW_LANGUAGES=' + ' '.join(requested) + '\n')
           PY
@@ -56,16 +67,18 @@ jobs:
           python3 tools/localization/capture_info.py PipeBossAI/Info.plist /tmp/review-info.plist
           cp /tmp/review-info.plist PipeBossAI/Info.plist
       - name: Build unsigned Debug review application
+        if: env.REVIEW_LANGUAGES != ''
         run: |
           set -euo pipefail
           sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
           xcodebuild -project PipeBossAI.xcodeproj -scheme PipeBossAI -configuration Debug -derivedDataPath /tmp/ReviewBuild -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
       - name: Capture actual localized iPhone and iPad screens
+        if: env.REVIEW_LANGUAGES != ''
         run: bash tools/capture-localized-review.sh /tmp/ReviewBuild/Build/Products/Debug-iphonesimulator/PipeBossAI.app /tmp/LocalizedReview "$REVIEW_LANGUAGES"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: localized-native-review
+          name: localized-native-review-${{ matrix.device }}-${{ strategy.job-index }}
           path: |
             /tmp/LocalizedReview/
             /tmp/review-catalog/Localizable.review.json
