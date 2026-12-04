@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from prepare_localized_product_pages import build_plan
 
 
@@ -35,7 +36,8 @@ class ProductPagePlanTests(unittest.TestCase):
 
     def plan(self, items=None):
         (self.root / 'manifest-fr-FR.json').write_text(json.dumps(self.items if items is None else items))
-        return build_plan(self.captions, self.root)
+        with patch('prepare_localized_product_pages.ROOT', self.root):
+            return build_plan(self.captions, self.root)
 
     def test_distinct_intent_orders_and_explicit_unavailable_locale(self):
         plan = self.plan()
@@ -45,6 +47,15 @@ class ProductPagePlanTests(unittest.TestCase):
         self.assertEqual([page['leadHeadline'] for page in french['pages']], ['1', '2', '3'])
         self.assertEqual([int(x['fileName'][:2]) for x in french['pages'][1]['assets']['APP_IPHONE_65']], [2, 4, 3])
         self.assertEqual(plan['locales'][1]['status'], 'app-localization-not-yet-prepared')
+
+    def test_complete_translation_still_requires_native_captures(self):
+        draft = self.root / 'AppStoreAssets/LocalizationCandidates/2026-12-04/da.json'
+        draft.parent.mkdir(parents=True)
+        draft.write_text('{}')
+        pending = self.plan()['locales'][1]
+        self.assertEqual(pending['status'], 'native-captures-pending')
+        self.assertEqual(pending['pages'], [])
+        self.assertFalse(pending['uploadEligible'])
 
     def test_wrong_native_language_is_rejected(self):
         Path(self.items[0]['source']).with_suffix('.json').write_text(json.dumps({'locale': 'en', 'screen': 'dashboard'}))
