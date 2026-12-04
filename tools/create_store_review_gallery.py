@@ -30,6 +30,7 @@ figcaption{padding:12px;font-weight:650}img{display:block;width:100%;height:auto
 @media(max-width:720px){body{padding:16px}#screens{grid-template-columns:1fr}}
 </style><header><h1>PipeBoss AI</h1><p>Localized screenshots · custom product page review</p></header>
 <p class="notice">Review assets only. Translated interfaces require language and plumbing-safety review and inclusion in the app release before these images can be uploaded. This gallery does not submit or publish anything.</p>
+<p>__COVERAGE__</p>
 <div class="controls"><label>Store locale<select id="locale"></select></label><label>Page intent<select id="page"></select></label><label>Display<select id="display"></select></label></div>
 <p id="status" role="status"></p><main id="screens"></main>
 <script>
@@ -41,7 +42,7 @@ function populate(){const old=page.value;options(page,data[+locale.value].pages.
 function showDisplays(){const old=display.value;options(display,Object.keys(data[+locale.value].pages[+page.value].assets).map(x=>[x,labels[x]||x]));if(old)display.value=old;render();}
 function render(){const l=data[+locale.value],p=l.pages[+page.value];document.getElementById('status').textContent=l.locale+' · '+l.status.replaceAll('-',' ')+' · sequence '+p.screenshotOrder.join(' → ');const cards=p.assets[display.value].map((asset,i)=>{const f=document.createElement('figure'),c=document.createElement('figcaption'),a=document.createElement('a'),img=document.createElement('img');c.textContent=(i+1)+'. '+asset.fileName;img.src=asset.path;img.alt=p.name+' — '+l.locale+' — '+asset.fileName;img.loading='lazy';a.href=asset.path;a.target='_blank';a.rel='noopener';a.append(img);f.append(c,a);return f});document.getElementById('screens').replaceChildren(...cards);}
 options(locale,data.map((l,i)=>[String(i),l.locale]));locale.addEventListener('change',populate);page.addEventListener('change',showDisplays);display.addEventListener('change',render);if(data.length)populate();
-</script></html>'''.replace('__DATA__', payload)
+</script></html>'''.replace('__DATA__', payload).replace('__COVERAGE__', f'{len(prepared)} of {len(plan["locales"])} requested store locales have native screenshot review sets.')
     (root / 'index.html').write_text(document, encoding='utf-8')
     return len(prepared)
 

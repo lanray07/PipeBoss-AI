@@ -27,6 +27,8 @@ if ($LocalizedCaptureRoot) {
     $sourceRoot = Join-Path $LocalizedCaptureRoot $nativeLanguage
     $outputRoot = if ($ReviewOutputRoot) { $ReviewOutputRoot } else { Join-Path $root 'DerivedData/GlobalRelease/OptimizedReview' }
 }
+$sourceRoot = [IO.Path]::GetFullPath($sourceRoot)
+$outputRoot = [IO.Path]::GetFullPath($outputRoot)
 $screens = @('dashboard','diagnosis','tools','result')
 $names = @('01-plumbing-training','02-fault-diagnosis','03-plumbing-tools','04-repair-feedback')
 $displays = @(

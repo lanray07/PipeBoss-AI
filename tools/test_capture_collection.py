@@ -1,0 +1,70 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import uuid
+from collect_localized_captures import collect
+
+
+class CaptureCollectionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.cache = self.root / 'cache'
+        self.output = self.root / 'output'
+        self.artifacts = []
+        self.proofs = []
+        for index, device in enumerate(['iPhone', 'iPad']):
+            directory = self.cache / str(index)
+            image = directory / 'LocalizedReview/fr' / device / 'tools.png'
+            image.parent.mkdir(parents=True)
+            image.write_bytes(b'\x89PNG\r\n\x1a\nexample')
+            proof = image.with_suffix('.json')
+            proof.write_text(json.dumps({'locale': 'fr', 'screen': 'tools', 'nonce': str(uuid.uuid4()), 'localizedSkillsTitle': 'Vos compétences'}))
+            self.proofs.append(proof)
+            (directory / '.download-complete').touch()
+            self.artifacts.append({'id': index, 'name': f'localized-native-review-{device}-{index}', 'expired': False})
+
+    def invoke(self, complete=True):
+        with patch('collect_localized_captures.gh_json', side_effect=[
+                {'status': 'completed', 'conclusion': 'success', 'headSha': 'source'},
+                {'artifacts': self.artifacts}]):
+            return collect('123', self.output, self.cache, complete, ['fr'], ['tools'])
+
+    def test_complete_partial_screen_run_tracks_both_devices_and_ignores_other_cache(self):
+        other = self.cache / 'unlisted/LocalizedReview/en/iPhone'
+        other.mkdir(parents=True)
+        (other / 'tools.png').write_bytes(b'unrelated')
+        result = self.invoke()
+        self.assertEqual(result['nativeCaptures'], 2)
+        self.assertEqual(result['expectedCaptures'], 2)
+        self.assertFalse((self.output / 'en').exists())
+
+    def test_wrong_locale_and_english_fallback_are_rejected(self):
+        proof = json.loads(self.proofs[0].read_text())
+        proof['locale'] = 'en'
+        self.proofs[0].write_text(json.dumps(proof))
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            self.invoke()
+        proof['locale'] = 'fr'
+        proof['localizedSkillsTitle'] = 'Your Skills'
+        self.proofs[0].write_text(json.dumps(proof))
+        with self.assertRaisesRegex(ValueError, 'English fallback'):
+            self.invoke()
+
+    def test_missing_device_cannot_pass_complete_gate(self):
+        self.artifacts.pop()
+        with self.assertRaisesRegex(ValueError, 'has not passed'):
+            self.invoke()
+
+    def test_previous_output_cannot_be_reused_for_different_run(self):
+        self.output.mkdir()
+        (self.output / 'capture-provenance.json').write_text(json.dumps({'run': 'other'}))
+        with self.assertRaisesRegex(ValueError, 'separate output directory'):
+            self.invoke()
+
+
+if __name__ == '__main__':
+    unittest.main()

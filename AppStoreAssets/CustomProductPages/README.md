@@ -13,6 +13,17 @@ python tools/prepare_localized_product_pages.py --assets DerivedData/GlobalRelea
 python -m unittest discover -s tools -p test_localized_product_pages.py
 ```
 
+The reusable collection and assembly tools preserve per-image hashes, capture nonces, source commits and run IDs. Collection requires the matching requested language/screen filters for a partial correction run. `--require-complete` rejects incomplete or failed runs. Assembly verifies every input and replaces only matching captures in the complete base:
+
+```powershell
+python tools/collect_localized_captures.py --run BASE_RUN --output DerivedData/BaseCaptures --cache DerivedData/BaseArtifacts --require-complete
+python tools/collect_localized_captures.py --run CORRECTION_RUN --screens dashboard diagnosis tools --output DerivedData/CorrectedCaptures --cache DerivedData/CorrectionArtifacts --require-complete
+python tools/assemble_capture_review.py --sources DerivedData/BaseCaptures DerivedData/CorrectedCaptures --output DerivedData/AssembledCaptures
+./tools/prepare_native_store_assets.ps1 -LocalizedCaptureRoot DerivedData/AssembledCaptures -ReviewOutputRoot DerivedData/StoreReview
+```
+
+The final command creates store-sized compositions, per-locale manifests, three page-intent sequences per prepared locale, and a portable offline `index.html` gallery. Localized captions use script-appropriate installed fonts for Hindi, Japanese, Korean and both Chinese scripts. Screenshot review has already identified and corrected ambiguous ownership labels, compression-fitting terminology and a clipped Polish dashboard value in the candidate translations; those corrections do not substitute for full native-language or safety review.
+
 The native translation candidates have not shipped and still require language and plumbing-safety review. Their screenshot sets therefore remain review assets. Existing Apple draft screenshots continue to disclose their English interface. Do not upload the translated UI candidates until the corresponding app interface is actually included in the release. Store locales without a complete native language candidate remain explicitly pending; translated marketing captions alone do not count as completion. Duo compositions reuse iPhone/iPad native captures and do not establish native Duo device testing.
 
 Verified on 8 October 2026: all three pages have 50 localizations, 15 screenshot placements per localization (2,250 total), and no verification errors. All remain drafts. See `report.json` for the complete verification record.
