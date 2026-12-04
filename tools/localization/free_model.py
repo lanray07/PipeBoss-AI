@@ -15,6 +15,7 @@ import localize
 MODEL = localize.read(Path(__file__).with_name('free-model-manifest.json'))
 LOCALES = ['bn', 'ca', 'hr', 'da', 'fi', 'el', 'gu', 'he', 'hu', 'kn', 'ms',
            'ml', 'mr', 'nb', 'or', 'pa', 'ro', 'sk', 'sl', 'ta', 'te', 'ur']
+UNRELIABLE_DRAFT_LOCALES = {'mr', 'ml'}
 PROTECTED = re.compile(localize.PROTECTED.pattern + r'|\bPipeBoss\b|\bPro\b')
 NORMALIZATIONS = {
     'Owned': 'Already acquired',
@@ -130,6 +131,8 @@ class Engine:
                 if len(output.hypotheses[0]) >= 511:
                     raise ValueError(f'{locale}: translation reached its length limit for {source!r}')
             target = self.sp.decode(output.hypotheses[0])
+            if 'Name' not in source and target.strip() != 'Name':
+                target = re.sub(r'\s*Name\s*$', '', target)
             try:
                 target = restore(target, literals)
                 localize.validate_translation(source, target)
@@ -212,6 +215,8 @@ def main():
     parser.add_argument('--locale', choices=LOCALES)
     parser.add_argument('--benchmark', action='store_true')
     args = parser.parse_args()
+    if args.locale in UNRELIABLE_DRAFT_LOCALES:
+        parser.error('This engine produced unrelated Marathi/Malayalam text. Use the free web translation workflow and validate every row instead.')
     download_model(args.model_dir)
     engine = Engine(args.model_dir)
     if args.benchmark:

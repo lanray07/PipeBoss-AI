@@ -12,3 +12,12 @@ App text is translated in that runner; no third-party text-translation API is us
 Validated unreviewed output is exported through compressed job logs and retained
 as source-hashed candidate files. No review flag or shipping catalog is promoted.
 Machine translations require language and plumbing-safety review before release.
+
+Quality exception found on 2026-12-04: MADLAD emitted unrelated output for
+Marathi and Malayalam. That engine is now blocked for those two languages.
+Their complete 968-string review drafts were replaced through Google's free
+Translate web interface (https://translate.google.com), using visible source
+text batches below its 5,000-character input limit, numbered rows, protected
+values and full integrity validation. No paid Google Cloud API was used.
+Obvious technical terminology and model artifacts were corrected as explicitly
+unreviewed editorial drafts. These corrections do not constitute qualified review.

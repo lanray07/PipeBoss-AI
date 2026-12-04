@@ -9,7 +9,7 @@ on:
       locales:
         description: JSON array of remaining app language codes
         type: string
-        default: '["bn","ca","hr","da","fi","el","gu","he","hu","kn","ms","ml","mr","nb","or","pa","ro","sk","sl","ta","te","ur"]'
+        default: '["bn","ca","hr","da","fi","el","gu","he","hu","kn","ms","nb","or","pa","ro","sk","sl","ta","te","ur"]'
 permissions:
   contents: read
 jobs:
