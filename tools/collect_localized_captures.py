@@ -30,19 +30,21 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
     if provenance.exists() and json.loads(provenance.read_text())['run'] != run:
         raise ValueError('Use a separate output directory for each capture run')
     listing = gh_json('api', f'repos/{REPO}/actions/runs/{run}/artifacts?per_page=100')
+    directories = []
     for artifact in listing['artifacts']:
         if not re.fullmatch(r'localized-native-review-(iPhone|iPad)-[0-5]', artifact['name']):
             continue
         if artifact['expired']:
             raise ValueError('A required capture artifact has expired')
         directory = cache / str(artifact['id'])
+        directories.append(directory)
         marker = directory / '.download-complete'
         if not marker.exists():
             directory.mkdir(parents=True, exist_ok=True)
             subprocess.run(['gh', 'run', 'download', run, '--repo', REPO, '--name', artifact['name'], '--dir', str(directory)], check=True)
             marker.touch()
     records = {}
-    for image in cache.glob('*/LocalizedReview/*/*/*.png'):
+    for image in (image for directory in directories for image in directory.glob('LocalizedReview/*/*/*.png')):
         language, device, screen = image.parts[-3], image.parts[-2], image.stem
         if language not in requested or device not in {'iPhone', 'iPad'} or screen not in requested_screens:
             raise ValueError(f'Unexpected capture location: {image}')

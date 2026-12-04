@@ -1,0 +1,60 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from assemble_capture_review import assemble
+
+
+class CaptureAssemblyTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+
+    def run_fixture(self, run, captures):
+        root = self.root / run
+        records = {}
+        for screen, content in captures.items():
+            image = root / 'fr' / 'iPhone' / f'{screen}.png'
+            image.parent.mkdir(parents=True, exist_ok=True)
+            image.write_bytes(content)
+            proof = {'nonce': run + screen, 'locale': 'fr', 'screen': screen}
+            image.with_suffix('.json').write_text(json.dumps(proof))
+            records[f'fr/iPhone/{screen}.png'] = {'sha256': hashlib.sha256(content).hexdigest(), 'nonce': proof['nonce']}
+        (root / 'capture-provenance.json').write_text(json.dumps({
+            'run': run, 'sourceCommit': run, 'workflowConclusion': 'success',
+            'nativeCaptures': len(records), 'expectedCaptures': len(records), 'captures': records}))
+        return root
+
+    def test_overlay_replaces_only_targeted_screen_and_preserves_provenance(self):
+        base = self.run_fixture('base', {'dashboard': b'original dashboard', 'tools': b'original tools'})
+        correction = self.run_fixture('correction', {'tools': b'corrected tools'})
+        output = self.root / 'assembled'
+        self.assertEqual(assemble([base, correction], output), 2)
+        self.assertEqual((output / 'fr/iPhone/dashboard.png').read_bytes(), b'original dashboard')
+        self.assertEqual((output / 'fr/iPhone/tools.png').read_bytes(), b'corrected tools')
+        proof = json.loads((output / 'assembled-provenance.json').read_text())
+        self.assertEqual(proof['captures']['fr/iPhone/tools.png']['run'], 'correction')
+
+    def test_modified_image_or_proof_is_rejected_before_copy(self):
+        base = self.run_fixture('base', {'tools': b'original'})
+        (base / 'fr/iPhone/tools.png').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'changed after collection'):
+            assemble([base], self.root / 'assembled')
+
+    def test_extra_screen_and_incomplete_run_are_rejected(self):
+        base = self.run_fixture('base', {'tools': b'original'})
+        extra = self.run_fixture('extra', {'dashboard': b'unexpected'})
+        with self.assertRaisesRegex(ValueError, 'outside the base'):
+            assemble([base, extra], self.root / 'assembled')
+        report_path = base / 'capture-provenance.json'
+        report = json.loads(report_path.read_text())
+        report['workflowConclusion'] = 'failure'
+        report_path.write_text(json.dumps(report))
+        with self.assertRaisesRegex(ValueError, 'complete and successful'):
+            assemble([base], self.root / 'assembled')
+
+
+if __name__ == '__main__':
+    unittest.main()

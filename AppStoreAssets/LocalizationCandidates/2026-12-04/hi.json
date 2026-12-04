@@ -3428,7 +3428,7 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "2d1ce0eb0d7ec81089010a47b9ab10d98a5cce0f86b2ebf51d1a170f64250dff",
-      "translation": "अगली अनुशंसित नौकरी"
+      "translation": "अगला सुझाया गया काम"
     },
     "Next scenario": {
       "requiresSafetyReview": false,
@@ -5508,7 +5508,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "28c8aaf73c3c05e100ce96a8e57b05e7c5318898cfb4b864b935c32e5d8d062a",
-      "translation": "नट और ऑलिव ठीक से सील नहीं कर रहे हैं।"
+      "translation": "नट और कम्प्रेशन रिंग ठीक से सील नहीं कर रहे हैं।",
+      "reviewNotes": "Compression fitting olive/ferrule: use the sealing-ring term, not fruit, a washer, retaining ring or second nut. Qualified language and plumbing-safety review remains required."
     },
     "The odor after discharge points to trap seal or waste arrangement issues.": {
       "requiresSafetyReview": true,

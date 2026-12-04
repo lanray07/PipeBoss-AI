@@ -5508,7 +5508,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "28c8aaf73c3c05e100ce96a8e57b05e7c5318898cfb4b864b935c32e5d8d062a",
-      "translation": "A porca e a anilha não estão vedando corretamente."
+      "translation": "A porca e o anel de compressão não estão vedando corretamente.",
+      "reviewNotes": "Compression fitting olive/ferrule: use the sealing-ring term, not fruit, a washer, retaining ring or second nut. Qualified language and plumbing-safety review remains required."
     },
     "The odor after discharge points to trap seal or waste arrangement issues.": {
       "requiresSafetyReview": true,
