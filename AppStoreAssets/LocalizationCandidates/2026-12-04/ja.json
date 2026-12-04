@@ -3778,7 +3778,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "17b760c41cd2093315bba1008eaae9c4c05e3aa0fbbcf7477abfb775e62d6c5c",
-      "translation": "担当"
+      "translation": "所持済み",
+      "reviewNotes": "Corrected during visual screenshot review; full language and trade review remains required."
     },
     "PTFE Tape": {
       "requiresSafetyReview": false,
