@@ -1,0 +1,14 @@
+Offline review translation engine: MADLAD-400-3B-MT (Google).
+Original model: https://huggingface.co/google/madlad400-3b-mt
+License declared by the model publisher: Apache License 2.0.
+CPU/int8 conversion: Nextcloud-AI/madlad400-3b-mt-ct2-int8,
+revision aa32bbdeba7880eff2096ec044cb155a340a9400.
+Exact downloaded data checksums: free-model-manifest.json.
+Runtime: CTranslate2 and SentencePiece, installed from PyPI.
+
+Weights are downloaded to an ephemeral standard public-repository CI runner.
+Weights are not included in the app, repository, cache or Actions artifacts.
+App text is translated in that runner; no third-party text-translation API is used.
+Validated unreviewed output is exported through compressed job logs and retained
+as source-hashed candidate files. No review flag or shipping catalog is promoted.
+Machine translations require language and plumbing-safety review before release.

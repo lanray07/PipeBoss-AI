@@ -60,6 +60,8 @@ def restore(target, literals):
         if target.count(marker) != 1:
             raise ValueError('Translation changed a protected marker')
         target = target.replace(marker, literal)
+    if re.search(r'https?://pb\.invalid/\d+', target):
+        raise ValueError('Unrecognized protected marker in translation')
     return target
 
 
@@ -108,19 +110,25 @@ def generate(engine, locale):
     entries = {source: row for source, row in localize.existing_entries(locale).items() if source in manifest}
     pending = [source for source in manifest if source not in entries and locale not in catalog[source]['localizations']]
     started = time.monotonic()
+    draft = {'locale': locale, 'entries': entries, 'provider': MODEL,
+             'reusedEntryCount': len(entries), 'qualifiedReviewCompleted': False}
+    path = localize.ROOT / f'tools/localization/drafts/{locale}.json'
     for offset in range(0, len(pending), 16):
         batch = pending[offset:offset + 16]
         for source, target in zip(batch, engine.translate(batch, locale)):
             entries[source] = {'translation': target, 'sourceHash': localize.signature(source),
                                'reviewed': False, 'safetyReviewed': False,
-                               'requiresSafetyReview': manifest[source]['requiresSafetyReview']}
+                               'requiresSafetyReview': manifest[source]['requiresSafetyReview'],
+                               'translationEngine': 'MADLAD-400-3B-MT-int8'}
+            if source in NORMALIZATIONS:
+                entries[source]['normalizedEnglishInput'] = NORMALIZATIONS[source]
+        localize.write(path, draft)
         print(f'{locale}: {min(offset + 16, len(pending))}/{len(pending)} generated', flush=True)
     footer = engine.translate([FOOTER], locale)[0]
-    draft = {'locale': locale, 'entries': entries, 'provider': MODEL,
-             'marketing': {'footer': {'source': FOOTER, 'sourceHash': localize.signature(FOOTER),
-                                      'translation': footer, 'reviewed': False}},
-             'elapsedSeconds': round(time.monotonic() - started, 1)}
-    localize.write(localize.ROOT / f'tools/localization/drafts/{locale}.json', draft)
+    draft['marketing'] = {'footer': {'source': FOOTER, 'sourceHash': localize.signature(FOOTER),
+                                    'translation': footer, 'reviewed': False}}
+    draft['elapsedSeconds'] = round(time.monotonic() - started, 1)
+    localize.write(path, draft)
     emit_draft(draft)
 
 
