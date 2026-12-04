@@ -1,0 +1,38 @@
+name: Generate priority language release drafts
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/global-release-readiness]
+    paths: [.github/workflows/global-translation-drafts.yml]
+permissions:
+  contents: read
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        locale: [fr, es, de, it, pt-BR, nl, pl, ar, hi, ja, ko, zh-Hans, zh-Hant, tr, id, sv]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: tools/localization/drafts/${{ matrix.locale }}.json
+          key: global-translations-${{ matrix.locale }}-${{ hashFiles('tools/localization/source.json') }}-${{ github.run_id }}
+          restore-keys: global-translations-${{ matrix.locale }}-
+      - name: Generate validated drafts with the existing Free credential
+        env:
+          DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
+          TARGET_LOCALE: ${{ matrix.locale }}
+        run: python tools/localization/localize.py translate "$TARGET_LOCALE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: translation-draft-${{ matrix.locale }}
+          path: tools/localization/drafts/${{ matrix.locale }}.json
+          retention-days: 14
