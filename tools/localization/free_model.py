@@ -23,8 +23,10 @@ NORMALIZATIONS = {
     'Next recommended job': 'Next recommended plumbing repair task',
     'The nut and olive are not sealing correctly.':
         'The compression fitting nut and compression ring are not sealing correctly.',
+    '{correct} of {count} decisions correct': 'Correct decisions: {correct} out of {count}.',
 }
 FOOTER = 'Educational simulation. Pro shown; subscription required.'
+NORMALIZATIONS[FOOTER] = 'Educational simulation. Pro subscription version shown. Requires a subscription.'
 
 
 def download_model(directory):
@@ -86,6 +88,24 @@ class Engine:
         code = 'no' if locale == 'nb' else locale
         if locale not in LOCALES or f'<2{code}>' not in self.vocabulary:
             raise ValueError('Unsupported offline translation language')
+        # These are structural templates: translating variable values as prose loses fields.
+        special = {}
+        active = []
+        for index, source in enumerate(sources):
+            if source == '{career} - Level {level}':
+                special[index] = '{career} - ' + self.translate(['Level {level}'], locale, masked)[0]
+            elif source == '{message}\nSupport reference: {code}':
+                special[index] = '{message}\n' + self.translate(['Support reference: {code}'], locale, masked)[0]
+            elif not re.search(r'[A-Za-z]', PROTECTED.sub('', source)):
+                special[index] = source
+            else:
+                active.append(index)
+        if special:
+            values = self.translate([sources[index] for index in active], locale, masked) if active else []
+            result = [special.get(index) for index in range(len(sources))]
+            for index, value in zip(active, values): result[index] = value
+            for source, target in zip(sources, result): localize.validate_translation(source, target)
+            return result
         prepared = [protect(NORMALIZATIONS.get(source, source)) if masked else
                     (NORMALIZATIONS.get(source, source), []) for source in sources]
         tokens = [self.sp.encode(f'<2{code}> ' + text, out_type=str) + ['</s>'] for text, _ in prepared]
@@ -94,9 +114,17 @@ class Engine:
         self.last_raw_pairs = dict(zip(sources, [self.sp.decode(output.hypotheses[0]) for output in outputs]))
         result = []
         for source, output, (_, literals) in zip(sources, outputs, prepared):
+            if len(output.hypotheses[0]) >= 255:
+                raise ValueError(f'{locale}: translation reached its length limit')
             target = self.sp.decode(output.hypotheses[0])
-            target = restore(target, literals)
-            localize.validate_translation(source, target)
+            try:
+                target = restore(target, literals)
+                localize.validate_translation(source, target)
+            except ValueError:
+                if masked:
+                    target = self.translate([source], locale, masked=False)[0]
+                else:
+                    raise ValueError(f'{locale}: protected values were lost in {source!r}') from None
             for literal in PROTECTED.findall(source):
                 if source.count(literal) != target.count(literal):
                     raise ValueError('Translation changed protected branding')
