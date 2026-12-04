@@ -3778,7 +3778,7 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "17b760c41cd2093315bba1008eaae9c4c05e3aa0fbbcf7477abfb775e62d6c5c",
-      "translation": "Приобретенный"
+      "translation": "Приобретено"
     },
     "PTFE Tape": {
       "requiresSafetyReview": false,
@@ -5507,7 +5507,7 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "28c8aaf73c3c05e100ce96a8e57b05e7c5318898cfb4b864b935c32e5d8d062a",
-      "translation": "Гайка и оливка не обеспечивают надлежащее уплотнение."
+      "translation": "Гайка и обжимное кольцо не обеспечивают герметичности."
     },
     "The odor after discharge points to trap seal or waste arrangement issues.": {
       "requiresSafetyReview": true,
