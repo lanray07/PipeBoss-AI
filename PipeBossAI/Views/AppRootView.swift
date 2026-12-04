@@ -60,8 +60,21 @@ struct AppRootView: View {
         }
         .environmentObject(localization)
         .environmentObject(narration)
-        .environment(\.locale, localization.locale)
-        .environment(\.layoutDirection, Locale.characterDirection(forLanguage: localization.language) == .rightToLeft ? .rightToLeft : .leftToRight)
+        .environment(\.locale, appLocale)
+        .environment(\.layoutDirection, Locale.characterDirection(forLanguage: appLocale.identifier) == .rightToLeft ? .rightToLeft : .leftToRight)
+    }
+
+    private var appLocale: Locale {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--capture-screen"), let index = arguments.firstIndex(of: "--capture-language"),
+           arguments.indices.contains(index + 1) {
+            let language = arguments[index + 1]
+            precondition(Bundle.main.localizations.contains(language), "Requested capture language is not bundled")
+            return Locale(identifier: language)
+        }
+        #endif
+        return localization.locale
     }
 
     private var appContent: some View {

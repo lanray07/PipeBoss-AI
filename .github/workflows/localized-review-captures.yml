@@ -1,0 +1,65 @@
+name: Capture localized native review screens
+on:
+  push:
+    branches: [codex/global-release-readiness]
+    paths: [.github/workflows/localized-review-captures.yml]
+  workflow_dispatch:
+    inputs:
+      translation_run:
+        description: Successful priority translation draft run ID
+        type: string
+        default: '47309382200'
+      locales:
+        description: Space-separated languages for capture, or all
+        type: string
+        default: all
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      PIPEBOSS_SIMULATOR_RUNTIME: '26.2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download drafts and construct a separate review-only catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_RUN: ${{ inputs.translation_run || '47309382200' }}
+          CAPTURE_LOCALES: ${{ inputs.locales || 'all' }}
+        run: |
+          set -euo pipefail
+          [[ "$DRAFT_RUN" =~ ^[0-9]+$ ]]
+          gh run download "$DRAFT_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'translation-draft-*' --dir /tmp/translation-drafts
+          python3 tools/localization/review_catalog.py --drafts /tmp/translation-drafts --output /tmp/review-catalog/Localizable.xcstrings
+          python3 - <<'PY'
+          import json, os
+          report = json.load(open('/tmp/review-catalog/Localizable.review.json'))
+          if len(report['coverage']) != 16:
+              raise ValueError('All 16 priority translation drafts are required')
+          available = ['en'] + list(report['coverage'])
+          requested = available if os.environ['CAPTURE_LOCALES'] == 'all' else os.environ['CAPTURE_LOCALES'].split()
+          if not requested or any(locale not in available for locale in requested):
+              raise ValueError('Unknown capture language')
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('REVIEW_LANGUAGES=' + ' '.join(requested) + '\n')
+          PY
+          # This checkout is ephemeral: no publishing, signing, archive or upload step exists.
+          cp /tmp/review-catalog/Localizable.xcstrings PipeBossAI/Content/Localizable.xcstrings
+      - name: Build unsigned Debug review application
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+          xcodebuild -project PipeBossAI.xcodeproj -scheme PipeBossAI -configuration Debug -derivedDataPath /tmp/ReviewBuild -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: Capture actual localized iPhone and iPad screens
+        run: bash tools/capture-localized-review.sh /tmp/ReviewBuild/Build/Products/Debug-iphonesimulator/PipeBossAI.app /tmp/LocalizedReview "$REVIEW_LANGUAGES"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: localized-native-review
+          path: |
+            /tmp/LocalizedReview/
+            /tmp/review-catalog/Localizable.review.json
+          retention-days: 14
