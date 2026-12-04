@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import localize
+from free_model import FOOTER
 
 
 def extract(log, locale):
@@ -40,6 +41,12 @@ def extract(log, locale):
         if row.get('requiresSafetyReview') != manifest[source]['requiresSafetyReview']:
             raise ValueError('Safety classification changed')
         localize.validate_translation(source, row['translation'])
+    if draft.get('marketing'):
+        footer = draft['marketing'].get('footer', {})
+        if (footer.get('source') != FOOTER or footer.get('sourceHash') != localize.signature(FOOTER)
+                or footer.get('reviewed') is not False or not footer.get('translation', '').strip()
+                or footer['translation'].count('Pro') != 1):
+            raise ValueError('Invalid unreviewed subscription disclosure')
     return draft
 
 
