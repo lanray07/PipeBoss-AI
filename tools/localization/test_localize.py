@@ -110,6 +110,10 @@ class TranslationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             localize.validate(release=True)
 
+    def test_release_rejects_missing_priority_languages_even_with_complete_english(self):
+        with self.assertRaisesRegex(ValueError, 'Incomplete required interface languages'):
+            localize.validate(release=True)
+
     def test_changed_content_drops_stale_catalogue(self):
         localize.publish(self.draft())
         localize.write(self.manifest, {"entries": {"New copy": {"contexts": ["copy.new"], "requiresSafetyReview": False}}})

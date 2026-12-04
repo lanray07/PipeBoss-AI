@@ -223,8 +223,11 @@ def validate(release=False):
             counts[locale] += 1
     for locale, count in sorted(counts.items()):
         print(f"{locale}: {count}/{len(manifest)} strings ({count / len(manifest):.1%})")
-        if release and count != len(manifest):
-            raise ValueError(f"{locale} is incomplete; do not advertise full language support.")
+    if release:
+        required = {'en', *TARGETS}
+        incomplete = sorted(locale for locale in required | set(counts) if counts[locale] != len(manifest))
+        if incomplete:
+            raise ValueError('Incomplete required interface languages: ' + ', '.join(incomplete))
 
 
 def main():

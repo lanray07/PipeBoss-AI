@@ -1,0 +1,28 @@
+{
+  "coverage": {
+    "ar": 968,
+    "de": 968,
+    "es": 968,
+    "fr": 968,
+    "hi": 968,
+    "id": 968,
+    "it": 968,
+    "ja": 968,
+    "ko": 968,
+    "nl": 968,
+    "pl": 968,
+    "pt-BR": 968,
+    "sv": 968,
+    "tr": 968,
+    "zh-Hans": 968,
+    "zh-Hant": 968
+  },
+  "publishable": false,
+  "reviewOnly": true,
+  "safetyAndLanguageReviewStillRequired": true,
+  "translationRun": "47309382200",
+  "sourceStringCount": 968,
+  "draftEntries": 15241,
+  "safetyEntriesAwaitingReview": 8072,
+  "shippingCatalogPromoted": false
+}

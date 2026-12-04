@@ -1,0 +1,28 @@
+name: Inspect release and TestFlight builds
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/global-release-readiness]
+    paths: [tools/release_inventory.mjs, .github/workflows/release-inventory.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read build and version states
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+        run: node tools/release_inventory.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-inventory
+          path: DerivedData/ReleaseInventory/inventory.json
+          retention-days: 14

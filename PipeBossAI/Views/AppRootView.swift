@@ -36,6 +36,9 @@ struct AppRootView: View {
             }
         }
         .task {
+            #if DEBUG
+            writeCaptureProof()
+            #endif
             if !ProcessInfo.processInfo.arguments.contains("--capture-screen") {
                 await purchaseManager.loadProducts()
             }
@@ -76,6 +79,20 @@ struct AppRootView: View {
         #endif
         return localization.locale
     }
+
+    #if DEBUG
+    private func writeCaptureProof() {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "--capture-screen"), arguments.indices.contains(index + 1),
+              let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        let proof: [String: Any] = ["screen": arguments[index + 1], "locale": appLocale.identifier,
+                                    "createdAt": Date().timeIntervalSince1970,
+                                    "localizedSkillsTitle": L10n.text(AppContent.copy.training.title, language: appLocale.identifier)]
+        if let data = try? JSONSerialization.data(withJSONObject: proof) {
+            try? data.write(to: directory.appendingPathComponent("capture-proof.json"), options: .atomic)
+        }
+    }
+    #endif
 
     private var appContent: some View {
         Group {

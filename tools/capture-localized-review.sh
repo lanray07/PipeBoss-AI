@@ -14,8 +14,18 @@ while read -r kind udid; do
     mkdir -p "$output/$locale/$kind"
     for screen in dashboard diagnosis result skills tools learning; do
       xcrun simctl terminate "$udid" com.pipebossai.app || true
+      started="$(date +%s)"
       xcrun simctl launch "$udid" com.pipebossai.app --capture-screen "$screen" --capture-language "$locale"
       sleep 4
+      container="$(xcrun simctl get_app_container "$udid" com.pipebossai.app data)"
+      python3 - "$container/Documents/capture-proof.json" "$locale" "$screen" "$started" <<'PY'
+import json, sys
+proof = json.load(open(sys.argv[1]))
+assert proof['locale'] == sys.argv[2] and proof['screen'] == sys.argv[3], 'Wrong capture locale/screen'
+assert proof['createdAt'] >= int(sys.argv[4]), 'Stale capture proof'
+assert sys.argv[2] == 'en' or proof['localizedSkillsTitle'] != 'Your Skills', 'English fallback in localized capture'
+PY
+      cp "$container/Documents/capture-proof.json" "$output/$locale/$kind/$screen.json"
       xcrun simctl io "$udid" screenshot "$output/$locale/$kind/$screen.png"
     done
   done

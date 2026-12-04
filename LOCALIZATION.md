@@ -1,5 +1,15 @@
 # Localization Workflow
 
+## Global release candidates — 4 December 2026
+
+The source exporter now contains 968 strings, including optional read-aloud controls. Validated machine-translation drafts for French, Spanish, German, Italian, Brazilian Portuguese, Dutch, Polish, Arabic, Hindi, Japanese, Korean, Simplified Chinese, Traditional Chinese, Turkish, Indonesian and Swedish are retained in `AppStoreAssets/LocalizationCandidates/2026-12-04`. The existing Spanish pilot plus its draft covers all 968 source strings. Other draft languages each contain 968 entries. Translation generation run: 47309382200; Free account capacity check: 47309173558. No paid translation endpoint was enabled.
+
+These are candidates, not published language support. The 15,241 generated entries preserve named tokens, protected brands and URLs, and source hashes; 8,072 entries require the existing safety review. Review flags remain false. Do not turn all flags on merely to pass a gate. The shipping catalog is unchanged apart from new English narration copy. `validate --release` now requires every priority interface language, including languages completely absent from the catalog.
+
+`review_catalog.py --drafts AppStoreAssets/LocalizationCandidates/2026-12-04 --output DerivedData/GlobalRelease/Review/Localizable.xcstrings` creates a separate catalog with `needs_review` states for unsigned Debug layout checks. It refuses to overwrite the shipping catalog or accept incomplete/stale candidates. The localized capture workflow uses this catalog in an ephemeral checkout; it has no signing, archive, App Store upload or publication steps. The Debug-only `--capture-language` argument selects the real UI locale. Production builds ignore capture arguments.
+
+Narration is an optional, user-started system-voice feature for briefs, feedback and unlocked learning cards. It does not request microphone access. Stop, page disappearance, app inactivity, language changes and the Settings toggle stop speech. Missing matching voices leave the text available and explain the limitation. Foundation policy checks and simulator lifecycle tests do not prove audible output on a physical device; that check remains required.
+
 ## Current Scope
 
 - English source: `PipeBossAI/Content/AppContent.swift` and the real Swift data models.
