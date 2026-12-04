@@ -1,6 +1,9 @@
 name: Inspect native Duo simulator availability
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/global-release-readiness]
+    paths: [.github/workflows/simulator-capability-inventory.yml]
 permissions:
   contents: read
 jobs:
