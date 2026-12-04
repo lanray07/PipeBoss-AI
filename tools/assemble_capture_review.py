@@ -50,7 +50,8 @@ def assemble(sources, output, additional_languages=None, additional_screens=None
     for name, row in selected.items():
         destination = output / name
         destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(row['image'], destination)
+        if not destination.exists() or hashlib.sha256(destination.read_bytes()).hexdigest() != row['record']['sha256']:
+            shutil.copy2(row['image'], destination)
         shutil.copy2(row['image'].with_suffix('.json'), destination.with_suffix('.json'))
         proof_manifest[name] = {**row['record'], 'run': row['run'], 'sourceCommit': row['sourceCommit']}
     result = {'reviewOnly': True, 'runsInReplacementOrder': runs,

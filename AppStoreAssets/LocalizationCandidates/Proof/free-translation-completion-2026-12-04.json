@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-04",
+  "additionalLocalesCompleted": 22,
+  "additionalUITranslations": 21296,
+  "candidateUIStringsPerLanguage": 968,
+  "combinedCandidateLanguages": 44,
+  "combinedStoreLocales": 50,
+  "shippingCatalogChanged": false,
+  "qualifiedReviewCompleted": false,
+  "paidTranslationServiceUsed": false,
+  "deeplQuotaUsed": false,
+  "modelRuns": [
+    "47418961154",
+    "47420357190",
+    "47420614633"
+  ],
+  "rejectedUnrelatedModelOutput": [
+    "mr",
+    "ml"
+  ],
+  "googleReplacementBatchesPerLocale": 11,
+  "locales": [
+    {
+      "locale": "bn",
+      "entries": 968,
+      "sha256": "e37cb1521425ef1279ebd9a87e2989c643d62dbc563e3841e7f27003855c4686",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "ca",
+      "entries": 968,
+      "sha256": "e04653fca193ac375785ae92373a7463ecfbb5b0870e57c3222ce1ad7de5909c",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "hr",
+      "entries": 968,
+      "sha256": "ba92f8aa55b4a060e360cefeca8f9c347984af87941d0051bfebcc5396d758e7",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "da",
+      "entries": 968,
+      "sha256": "68e4f1d82f89f4eabb9fbfa2da36b43b76c8ad7573df819eb0fe9fb18f60a7b2",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "fi",
+      "entries": 968,
+      "sha256": "c84b43ef02244af9fd844df00415ef7cf92abca161354aa5d3231526e440d1eb",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "el",
+      "entries": 968,
+      "sha256": "62c32b26371a5f9dabe32dd64ea32f627960f1791b7055a3bb3a3c5030224ae2",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "gu",
+      "entries": 968,
+      "sha256": "ae8a6e3752daa88cb2e5b0ace81278fbffea360552ef90c4ac97102e75131682",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "he",
+      "entries": 968,
+      "sha256": "58174b5976ac6c9cd866e9404b7358a2b37a2e57675592ba10a7172efaa5d4e6",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "hu",
+      "entries": 968,
+      "sha256": "dda802791a1a155537efa9d42f41d3c07c9670975084e33bcbbd3de89890150a",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "kn",
+      "entries": 968,
+      "sha256": "cfce9c9bd3468e36b31fc5e9168ebb2adecf0fb850ef868f764eb75c6c11f324",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "ms",
+      "entries": 968,
+      "sha256": "15a1f89eed431266145354a39c83858ad1b71d7fec47a06ec1864c2fc0b65737",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "ml",
+      "entries": 968,
+      "sha256": "392f51b59e622c0cee0f980d3518960ec01d539c1b39194de5303526eef4b37d",
+      "primaryEngine": "Google Translate free web interface",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "mr",
+      "entries": 968,
+      "sha256": "d385385b950ef3462a1f090c51833719c6292d29b474a4c2da2a1aae4d315534",
+      "primaryEngine": "Google Translate free web interface",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "nb",
+      "entries": 968,
+      "sha256": "85da53283f1607c1a344558e0e90aecc92cc79729fd98e193ce60dd9acc1dc0e",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "or",
+      "entries": 968,
+      "sha256": "bfb2457a01a4d6b008eede4bbf8aada66e35210a0a796f18f3e3e42dbda17023",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "pa",
+      "entries": 968,
+      "sha256": "0a111bd674fd9476169789687a99cbc436d8e3d97b690c637721651c536e7159",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "ro",
+      "entries": 968,
+      "sha256": "91063a6d29b550803623006154de0c38d31dd0384906ff2473a82595e570fce2",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "sk",
+      "entries": 968,
+      "sha256": "5161299f2d885ea8846fbbc68d5f39e4eaf7716bfa5fc72902b1b44e9fa2f1b9",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "sl",
+      "entries": 968,
+      "sha256": "019122c4d3932d4f4db770c8222b22e2af468d6d872e8344e552c0a6b17f3248",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "ta",
+      "entries": 968,
+      "sha256": "dbb2b1fba6630a3db532793318b1dc35cd6f90ad4bfee58da95e67a060e2183c",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "te",
+      "entries": 968,
+      "sha256": "476fb9c2bebd46544182e3ac41c0b5966ab4897987b2417362165dd044039d1f",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    },
+    {
+      "locale": "ur",
+      "entries": 968,
+      "sha256": "65fa16020121d95abfeff0d6a71472baaa9bef5a1e0fdaaa66428612d1733d06",
+      "primaryEngine": "MADLAD-400-3B-MT-int8",
+      "editorialCorrectionsUnreviewed": true
+    }
+  ]
+}

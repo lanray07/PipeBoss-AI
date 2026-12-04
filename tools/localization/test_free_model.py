@@ -68,6 +68,25 @@ class FreeTranslationTests(unittest.TestCase):
         self.assertIn('or', free_model.LOCALES)
         self.assertEqual(len(free_model.LOCALES), 22)
 
+    def test_unreliable_languages_are_blocked_before_model_download(self):
+        for locale in ['mr', 'ml']:
+            with patch('sys.argv', ['free_model.py', '--model-dir', 'unused', '--locale', locale]), \
+                 patch.object(free_model, 'download_model', side_effect=AssertionError('Unexpected download')), \
+                 contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    free_model.main()
+
+    def test_a_translated_footer_cannot_approve_itself(self):
+        draft = {'locale': 'kn', 'entries': {}, 'marketing': {'footer': {
+            'source': free_model.FOOTER, 'sourceHash': localize.signature(free_model.FOOTER),
+            'translation': 'Pro', 'reviewed': True}}}
+        stream = io.StringIO()
+        with contextlib.redirect_stdout(stream):
+            free_model.emit_draft(draft)
+        with patch.object(localize, 'read', return_value={'entries': {}}):
+            with self.assertRaises(ValueError):
+                collect_free_drafts.extract(stream.getvalue(), 'kn')
+
 
 if __name__ == '__main__':
     unittest.main()
