@@ -10,6 +10,10 @@ These are candidates, not published language support. The 15,241 generated entri
 
 Narration is an optional, user-started system-voice feature for briefs, feedback and unlocked learning cards. It does not request microphone access. Stop, page disappearance, app inactivity, language changes and the Settings toggle stop speech. Missing matching voices leave the text available and explain the limitation. Foundation policy checks and simulator lifecycle tests do not prove audible output on a physical device; that check remains required.
 
+Localized captures now reuse the running review application through a Debug-only capture URL. The workflow adds this scheme only to an ephemeral Info.plist copy used for the unsigned review build; the shipping Info.plist remains unchanged. Production builds have no capture handler. Each image requires fresh on-device proof of its selected screen and locale, and non-English captures reject an English fallback title. This avoids repeated cold launches while preserving a check of the actual rendered app state.
+
+`tools/create_optimized_screenshots.ps1 -OnlyLocale fr-FR -LocalizedCaptureRoot PATH_TO_CAPTURE_ROOT` composes keyworded review artwork around the matching native French captures. The same mode supports the priority locales and checks every source image's proof JSON. Its output defaults to `DerivedData/GlobalRelease/OptimizedReview`; unsupported locales fail instead of reusing English UI. These review compositions are not uploaded automatically, and Duo layouts still reuse native iPhone/iPad captures rather than asserting native Duo compatibility.
+
 ## Current Scope
 
 - English source: `PipeBossAI/Content/AppContent.swift` and the real Swift data models.

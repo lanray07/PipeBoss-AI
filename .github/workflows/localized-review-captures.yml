@@ -48,6 +48,8 @@ jobs:
           PY
           # This checkout is ephemeral: no publishing, signing, archive or upload step exists.
           cp /tmp/review-catalog/Localizable.xcstrings PipeBossAI/Content/Localizable.xcstrings
+          python3 tools/localization/capture_info.py PipeBossAI/Info.plist /tmp/review-info.plist
+          cp /tmp/review-info.plist PipeBossAI/Info.plist
       - name: Build unsigned Debug review application
         run: |
           set -euo pipefail

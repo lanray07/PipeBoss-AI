@@ -14,13 +14,15 @@ struct AppRootView: View {
     @StateObject private var purchaseManager = PurchaseManager()
     @StateObject private var localization = LocalizationPreferences()
     @StateObject private var narration = Narration()
+    #if DEBUG
+    @State private var captureOverride: (screen: String, language: String)?
+    #endif
 
     var body: some View {
         Group {
             #if DEBUG
-            if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--capture-screen"),
-               ProcessInfo.processInfo.arguments.indices.contains(index + 1) {
-                ScreenshotPreview(screen: ProcessInfo.processInfo.arguments[index + 1])
+            if let screen = captureScreen {
+                ScreenshotPreview(screen: screen).id(captureIdentity)
             } else {
                 appContent
             }
@@ -35,13 +37,18 @@ struct AppRootView: View {
                 Task { await purchaseManager.refreshPurchasedProducts() }
             }
         }
-        .task {
+        .task(id: captureIdentity) {
             #if DEBUG
             writeCaptureProof()
             #endif
             if !ProcessInfo.processInfo.arguments.contains("--capture-screen") {
                 await purchaseManager.loadProducts()
             }
+        }
+        .onOpenURL { url in
+            #if DEBUG
+            applyCaptureURL(url)
+            #endif
         }
         .onReceive(purchaseManager.$purchasedProductIDs) { productIDs in
             if purchaseManager.hasRefreshedEntitlements {
@@ -70,6 +77,7 @@ struct AppRootView: View {
     private var appLocale: Locale {
         #if DEBUG
         let arguments = ProcessInfo.processInfo.arguments
+        if let captureOverride { return Locale(identifier: captureOverride.language) }
         if arguments.contains("--capture-screen"), let index = arguments.firstIndex(of: "--capture-language"),
            arguments.indices.contains(index + 1) {
             let language = arguments[index + 1]
@@ -80,12 +88,37 @@ struct AppRootView: View {
         return localization.locale
     }
 
+    private var captureIdentity: String {
+        #if DEBUG
+        return "\(captureScreen ?? "application")|\(appLocale.identifier)"
+        #else
+        return "application"
+        #endif
+    }
+
     #if DEBUG
-    private func writeCaptureProof() {
+    private var captureScreen: String? {
+        if let captureOverride { return captureOverride.screen }
         let arguments = ProcessInfo.processInfo.arguments
-        guard let index = arguments.firstIndex(of: "--capture-screen"), arguments.indices.contains(index + 1),
+        guard let index = arguments.firstIndex(of: "--capture-screen"), arguments.indices.contains(index + 1) else { return nil }
+        return arguments[index + 1]
+    }
+
+    private func applyCaptureURL(_ url: URL) {
+        guard ProcessInfo.processInfo.arguments.contains("--capture-screen"),
+              url.scheme == "pipeboss-capture", url.host == "screen",
+              let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
+              let screen = query.first(where: { $0.name == "name" })?.value,
+              ["dashboard", "diagnosis", "result", "skills", "tools", "learning"].contains(screen),
+              let language = query.first(where: { $0.name == "language" })?.value,
+              Bundle.main.localizations.contains(language) else { return }
+        captureOverride = (screen, language)
+    }
+
+    private func writeCaptureProof() {
+        guard let screen = captureScreen,
               let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
-        let proof: [String: Any] = ["screen": arguments[index + 1], "locale": appLocale.identifier,
+        let proof: [String: Any] = ["screen": screen, "locale": appLocale.identifier,
                                     "createdAt": Date().timeIntervalSince1970,
                                     "localizedSkillsTitle": L10n.text(AppContent.copy.training.title, language: appLocale.identifier)]
         if let data = try? JSONSerialization.data(withJSONObject: proof) {
