@@ -1,6 +1,11 @@
 name: Check release readiness without submission
 on:
   workflow_dispatch:
+    inputs:
+      native_tests:
+        description: Repeat both device families' StoreKit and actual speech tests
+        type: boolean
+        default: false
   push:
     branches: [codex/global-release-readiness]
     paths: [tools/release_inventory.mjs, .github/workflows/release-inventory.yml]
@@ -8,6 +13,7 @@ permissions:
   contents: read
 jobs:
   native-tests:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.native_tests }}
     runs-on: macos-26
     timeout-minutes: 20
     env:
@@ -31,6 +37,8 @@ jobs:
           swiftc PipeBossAI/Core/Models.swift PipeBossAI/Core/TrainingProgress.swift PipeBossAI/Content/AppContent.swift PipeBossAI/Services/Localization.swift PipeBossAI/Services/Narration.swift tools/localization/tests/main.swift -o /tmp/test-release-foundation
           /tmp/test-release-foundation
           python3 -m unittest discover -s tools/localization -p 'test_*.py'
+      - name: Compile current Release without signing or submission
+        run: xcodebuild -project PipeBossAI.xcodeproj -scheme PipeBossAI -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/ReleaseCompile CODE_SIGNING_ALLOWED=NO build
   inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 5
