@@ -33,6 +33,11 @@ def verify_assets(items, language):
     for item in items:
         asset = Path(item['path'])
         data = asset.read_bytes()
+        dimensions = {'APP_IPHONE_65': (1242, 2688), 'APP_IPHONE_67': (1290, 2796),
+                      'APP_IPAD_PRO_3GEN_129': (2048, 2732),
+                      'APP_IPHONE_DUO': (1398, 2034) if '-outer-' in item['fileName'] else (2007, 2853)}
+        if dimensions.get(item['displayType']) != (item['width'], item['height']):
+            raise ValueError(f'Unsupported store dimensions: {asset}')
         if (data[:8] != b'\x89PNG\r\n\x1a\n' or
                 int.from_bytes(data[16:20], 'big') != item['width'] or
                 int.from_bytes(data[20:24], 'big') != item['height'] or

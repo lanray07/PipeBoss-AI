@@ -1,0 +1,68 @@
+{
+  "createdAt": "2026-12-04T17:38:28.522Z",
+  "draftOnly": true,
+  "sourceVersionId": "fe8bb46d-7337-47c4-8fb1-d224ddce21f1",
+  "expectedLocaleCount": 1,
+  "machineTranslatedCaptions": true,
+  "appInterface": "English",
+  "pages": [
+    {
+      "name": "Apprentice Plumbing Training",
+      "id": "9f0c2c55-4c5d-4aa3-9d49-f436757ae017",
+      "versionId": "ea555748-77dc-4c6d-8e10-d0286807795e",
+      "url": "https://apps.apple.com/us/app/pipeboss-ai/id6767889535?ppid=9f0c2c55-4c5d-4aa3-9d49-f436757ae017",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "localizations": [
+        {
+          "locale": "fr-FR",
+          "id": "931201e8-7450-4719-8dde-edcf111725b6",
+          "promotionalText": "Apprenez la plomberie. Démarrez avec 10 missions pour apprentis plombiers. Simulation éducative. Interface de l’application en anglais.",
+          "keywords": [],
+          "keywordStatus": "no-matching-keywords-in-approved-localization",
+          "screenshotCount": 15,
+          "headerCount": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "name": "Plumbing Fault Diagnosis",
+      "id": "693b5445-3c3d-4983-9ce2-d9c2d5f87a18",
+      "versionId": "f2035a62-ecd6-4883-a506-19dc5ca3558b",
+      "url": "https://apps.apple.com/us/app/pipeboss-ai/id6767889535?ppid=693b5445-3c3d-4983-9ce2-d9c2d5f87a18",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "localizations": [
+        {
+          "locale": "fr-FR",
+          "id": "d7648b15-be42-484e-8f56-86ff1e527e3a",
+          "promotionalText": "Diagnostic de plomberie. Analysez les symptômes et cherchez la cause de la panne. Simulation éducative. Interface de l’application en anglais.",
+          "keywords": [],
+          "keywordStatus": "no-matching-keywords-in-approved-localization",
+          "screenshotCount": 15,
+          "headerCount": 0,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "name": "Plumbing Tools and Heating",
+      "id": "e9bae711-c517-498f-a0ae-3df8d6ed1aec",
+      "versionId": "2ff33b9e-419f-4319-8332-cd039663065b",
+      "url": "https://apps.apple.com/us/app/pipeboss-ai/id6767889535?ppid=e9bae711-c517-498f-a0ae-3df8d6ed1aec",
+      "state": "PREPARE_FOR_SUBMISSION",
+      "localizations": [
+        {
+          "locale": "fr-FR",
+          "id": "4e260d59-d211-4a7a-8ff1-02d3d4f8ea2b",
+          "promotionalText": "Choisissez les bons outils. Préparez votre équipement pour les tuyaux, évacuations et le chauffage. Simulation éducative. Interface de l’application en anglais.",
+          "keywords": [],
+          "keywordStatus": "no-matching-keywords-in-approved-localization",
+          "screenshotCount": 15,
+          "headerCount": 0,
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

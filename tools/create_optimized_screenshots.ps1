@@ -36,14 +36,14 @@ $displays = @(
     @{ Key='APP_IPHONE_DUO'; Width=1398; Height=2034; Source='iPhone'; Suffix='-outer' },
     @{ Key='APP_IPHONE_DUO'; Width=2007; Height=2853; Source='iPad'; Suffix='-inner' }
 )
-function Paint-Text($graphics,$text,$rect,$size,$color,$bold,$rtl) {
+function Paint-Text($graphics,$text,$rect,$size,$color,$bold,$rtl,$fontFamily='Segoe UI') {
     $style = if ($bold) { [Drawing.FontStyle]::Bold } else { [Drawing.FontStyle]::Regular }
     $format = [Drawing.StringFormat]::new()
     $format.Alignment = [Drawing.StringAlignment]::Center
     $format.LineAlignment = [Drawing.StringAlignment]::Center
     if ($rtl) { $format.FormatFlags = [Drawing.StringFormatFlags]::DirectionRightToLeft }
     do {
-        $font = [Drawing.Font]::new('Segoe UI',[float]$size,$style,[Drawing.GraphicsUnit]::Pixel)
+        $font = [Drawing.Font]::new($fontFamily,[float]$size,$style,[Drawing.GraphicsUnit]::Pixel)
         $measure = $graphics.MeasureString($text,$font,[int]$rect.Width,$format)
         if ($measure.Height -le $rect.Height) { break }
         $font.Dispose()
@@ -59,6 +59,17 @@ foreach ($property in $captions.PSObject.Properties) {
     $locale = $property.Name
     if ($OnlyLocale -and $locale -ne $OnlyLocale) { continue }
     $copy = $property.Value
+    $captionFont = switch -Regex ($locale) {
+        '^ja$' { 'Yu Gothic UI'; break }
+        '^ko$' { 'Malgun Gothic'; break }
+        '^zh-Hans$' { 'Microsoft YaHei UI'; break }
+        '^zh-Hant$' { 'Microsoft JhengHei UI'; break }
+        '^hi$' { 'Nirmala UI'; break }
+        default { 'Segoe UI' }
+    }
+    $fontCheck = [Drawing.Font]::new($captionFont, 12)
+    if ($fontCheck.Name -ne $captionFont) { $fontCheck.Dispose(); throw "Required caption font is unavailable: $captionFont" }
+    $fontCheck.Dispose()
     if ($LocalizedCaptureRoot) { $copy.footer = $footers[$nativeLanguage] }
     foreach ($display in $displays) {
         $directory = Join-Path $outputRoot "$locale/$($display.Key)"
@@ -78,8 +89,8 @@ foreach ($property in $captions.PSObject.Properties) {
             $accent=[Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#F97316'))
             $g.FillRectangle($accent,0,$header-([int](8*$scale)),$w,[int](8*$scale))
             Paint-Text $g 'PipeBoss AI' ([Drawing.RectangleF]::new(60*$scale,26*$scale,$w-120*$scale,48*$scale)) (34*$scale) '#B5D8FF' $true $false
-            Paint-Text $g $copy.shots[$index].title ([Drawing.RectangleF]::new(66*$scale,82*$scale,$w-132*$scale,$header*0.47)) (78*$scale) '#FFFFFF' $true ([bool]$copy.rtl)
-            Paint-Text $g $copy.shots[$index].subtitle ([Drawing.RectangleF]::new(80*$scale,$header*0.73,$w-160*$scale,$header*0.22)) (31*$scale) '#C7E1FF' $false ([bool]$copy.rtl)
+            Paint-Text $g $copy.shots[$index].title ([Drawing.RectangleF]::new(66*$scale,82*$scale,$w-132*$scale,$header*0.47)) (78*$scale) '#FFFFFF' $true ([bool]$copy.rtl) $captionFont
+            Paint-Text $g $copy.shots[$index].subtitle ([Drawing.RectangleF]::new(80*$scale,$header*0.73,$w-160*$scale,$header*0.22)) (31*$scale) '#C7E1FF' $false ([bool]$copy.rtl) $captionFont
             $sourcePath=Join-Path $sourceRoot "$($display.Source)/$($screens[$index]).png"
             if ($LocalizedCaptureRoot) {
                 $proof = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($sourcePath, '.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -97,7 +108,7 @@ foreach ($property in $captions.PSObject.Properties) {
             $g.FillRectangle($shadow,$imageX-8*$scale,$imageY-8*$scale,$imageW+16*$scale,$imageH+16*$scale)
             # Compose a new marketing canvas around an unaltered, complete native capture.
             $g.DrawImage($source,[Drawing.Rectangle]::new($imageX,$imageY,$imageW,$imageH))
-            Paint-Text $g $copy.footer ([Drawing.RectangleF]::new(36*$scale,$h-$footerHeight,$w-72*$scale,$footerHeight)) (23*$scale) '#40546D' $false ([bool]$copy.rtl)
+            Paint-Text $g $copy.footer ([Drawing.RectangleF]::new(36*$scale,$h-$footerHeight,$w-72*$scale,$footerHeight)) (23*$scale) '#40546D' $false ([bool]$copy.rtl) $captionFont
             $fileName="$($names[$index])$($display.Suffix)-native.png"
             $file=Join-Path $directory $fileName
             $bitmap.Save($file,[Drawing.Imaging.ImageFormat]::Png)

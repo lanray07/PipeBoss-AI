@@ -19,12 +19,15 @@ class ProductPagePlanTests(unittest.TestCase):
                     name = f'{index:02}{suffix}native.png'
                     asset = self.root / display / name
                     asset.parent.mkdir(exist_ok=True)
-                    data = b'\x89PNG\r\n\x1a\n' + b'\x00' * 8 + (1242).to_bytes(4, 'big') + (2688).to_bytes(4, 'big')
+                    width, height = {'APP_IPHONE_65': (1242, 2688), 'APP_IPHONE_67': (1290, 2796),
+                                     'APP_IPAD_PRO_3GEN_129': (2048, 2732),
+                                     'APP_IPHONE_DUO': (1398, 2034) if suffix == '-outer-' else (2007, 2853)}[display]
+                    data = b'\x89PNG\r\n\x1a\n' + b'\x00' * 8 + width.to_bytes(4, 'big') + height.to_bytes(4, 'big')
                     asset.write_bytes(data)
                     source = self.root / f'{screen}.png'
                     source.with_suffix('.json').write_text(json.dumps({'locale': 'fr', 'screen': screen}))
                     self.items.append({'path': str(asset), 'fileName': name, 'source': str(source),
-                                       'displayType': display, 'width': 1242, 'height': 2688,
+                                       'displayType': display, 'width': width, 'height': height,
                                        'sha256': hashlib.sha256(data).hexdigest()})
         self.captions = {'fr-FR': {'shots': [{'title': str(i), 'subtitle': str(i)} for i in range(1, 5)]},
                          'da': {'shots': []}}
@@ -55,6 +58,11 @@ class ProductPagePlanTests(unittest.TestCase):
         duplicate[1] = copy.deepcopy(duplicate[0])
         with self.assertRaisesRegex(ValueError, 'Duplicate or missing'):
             self.plan(duplicate)
+
+    def test_invalid_store_dimensions_fail_even_with_matching_checksum(self):
+        self.items[0]['width'] = 1000
+        with self.assertRaisesRegex(ValueError, 'Unsupported store dimensions'):
+            self.plan()
 
 
 if __name__ == '__main__':

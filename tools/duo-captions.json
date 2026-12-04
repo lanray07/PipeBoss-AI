@@ -198,22 +198,22 @@
     "shots": [
       {
         "subtitle": "練習處理漏水、排水堵塞和水壓故障。",
-        "title": "在遊戲中學習水電技能"
+        "title": "在遊戲中學習水管維修"
       },
       {
-        "subtitle": "閱讀症狀並選擇水電故障診斷。",
+        "subtitle": "閱讀症狀並判斷水管故障原因。",
         "title": "練習故障診斷"
       },
       {
         "subtitle": "為管線、排水和供暖任務準備工具。",
-        "title": "認識水電工具"
+        "title": "認識水管維修工具"
       },
       {
         "subtitle": "選擇維修方案，從任務回饋中學習。",
-        "title": "模擬水電維修"
+        "title": "模擬水管維修"
       }
     ],
-    "tagline": "水電技能訓練遊戲"
+    "tagline": "水管維修訓練遊戲"
   },
   "hr": {
     "rtl": false,
@@ -974,7 +974,7 @@
       },
       {
         "subtitle": "Prepara tu equipo para tuberías, desagües y calefacción.",
-        "title": "Conoce las herramientas"
+        "title": "Elige herramientas de plomería"
       },
       {
         "subtitle": "Elige una reparación y aprende con los comentarios.",
@@ -998,7 +998,7 @@
       },
       {
         "subtitle": "Prepara tu equipo para tuberías, desagües y calefacción.",
-        "title": "Conoce las herramientas"
+        "title": "Elige herramientas de fontanería"
       },
       {
         "subtitle": "Elige una reparación y aprende con los comentarios.",
