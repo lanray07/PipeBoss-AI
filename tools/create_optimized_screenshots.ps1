@@ -125,7 +125,7 @@ foreach ($property in $captions.PSObject.Properties) {
             $fileName="$($names[$index])$($display.Suffix)-native.png"
             $file=Join-Path $directory $fileName
             $bitmap.Save($file,[Drawing.Imaging.ImageFormat]::Png)
-            $manifest.Add(@{locale=$locale;displayType=$display.Key;fileName=$fileName;path=$file;source=$sourcePath;width=$w;height=$h;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()})
+            $manifest.Add(@{locale=$locale;displayType=$display.Key;fileName=$fileName;path=$file;source=$sourcePath;width=$w;height=$h;headline=$copy.shots[$index].title;subtitle=$copy.shots[$index].subtitle;footer=$copy.footer;captionFont=$captionFont;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower()})
             $source.Dispose(); $g.Dispose(); $bitmap.Dispose(); $navy.Dispose(); $accent.Dispose(); $shadow.Dispose()
         }
     }

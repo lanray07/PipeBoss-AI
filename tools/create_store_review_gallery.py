@@ -33,6 +33,7 @@ figcaption{padding:12px;font-weight:650}img{display:block;width:100%;height:auto
 <p>__COVERAGE__</p>
 <div class="controls"><label>Store locale<select id="locale"></select></label><label>Page intent<select id="page"></select></label><label>Display<select id="display"></select></label></div>
 <p id="status" role="status"></p><main id="screens"></main>
+<h2>Promotional text draft</h2><p id="promo" dir="auto"></p>
 <script>
 const data=__DATA__;
 const locale=document.getElementById('locale'),page=document.getElementById('page'),display=document.getElementById('display');
@@ -40,7 +41,7 @@ const labels={APP_IPHONE_65:'iPhone 6.5-inch',APP_IPHONE_67:'iPhone 6.7-inch',AP
 function options(control,values){control.replaceChildren(...values.map(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o}));}
 function populate(){const old=page.value;options(page,data[+locale.value].pages.map((p,i)=>[String(i),p.name]));if(old)page.value=old;showDisplays();}
 function showDisplays(){const old=display.value;options(display,Object.keys(data[+locale.value].pages[+page.value].assets).map(x=>[x,labels[x]||x]));if(old)display.value=old;render();}
-function render(){const l=data[+locale.value],p=l.pages[+page.value];document.getElementById('status').textContent=l.locale+' · '+l.status.replaceAll('-',' ')+' · sequence '+p.screenshotOrder.join(' → ');const cards=p.assets[display.value].map((asset,i)=>{const f=document.createElement('figure'),c=document.createElement('figcaption'),a=document.createElement('a'),img=document.createElement('img');c.textContent=(i+1)+'. '+asset.fileName;img.src=asset.path;img.alt=p.name+' — '+l.locale+' — '+asset.fileName;img.loading='lazy';a.href=asset.path;a.target='_blank';a.rel='noopener';a.append(img);f.append(c,a);return f});document.getElementById('screens').replaceChildren(...cards);}
+function render(){const l=data[+locale.value],p=l.pages[+page.value];document.getElementById('status').textContent=l.locale+' · '+l.status.replaceAll('-',' ')+' · sequence '+p.screenshotOrder.join(' → ');document.getElementById('promo').textContent=p.promotionalText||'Promotional text awaits a current rendered footer.';const cards=p.assets[display.value].map((asset,i)=>{const f=document.createElement('figure'),c=document.createElement('figcaption'),a=document.createElement('a'),img=document.createElement('img');c.textContent=(i+1)+'. '+asset.fileName;img.src=asset.path;img.alt=p.name+' — '+l.locale+' — '+asset.fileName;img.loading='lazy';a.href=asset.path;a.target='_blank';a.rel='noopener';a.append(img);f.append(c,a);return f});document.getElementById('screens').replaceChildren(...cards);}
 options(locale,data.map((l,i)=>[String(i),l.locale]));locale.addEventListener('change',populate);page.addEventListener('change',showDisplays);display.addEventListener('change',render);if(data.length)populate();
 </script></html>'''.replace('__DATA__', payload).replace('__COVERAGE__', f'{len(prepared)} of {len(plan["locales"])} requested store locales have native screenshot review sets.')
     (root / 'index.html').write_text(document, encoding='utf-8')

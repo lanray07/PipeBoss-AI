@@ -29,4 +29,16 @@ python "$PSScriptRoot/prepare_localized_product_pages.py" --assets $ReviewOutput
 if ($LASTEXITCODE -ne 0) { throw 'Native custom product page verification failed' }
 python "$PSScriptRoot/create_store_review_gallery.py" $ReviewOutputRoot
 if ($LASTEXITCODE -ne 0) { throw 'Native screenshot gallery generation failed' }
-@{reviewOnly=$true; completedLocales=@($completed); pendingLocales=@($pending)} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $ReviewOutputRoot 'packaging-status.json') -Encoding UTF8
+$pagePlan = Get-Content -LiteralPath (Join-Path $ReviewOutputRoot 'custom-product-pages-plan.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$pendingStoreLocales = @($pagePlan.locales | Where-Object { $_.pages.Count -eq 0 } | ForEach-Object { $_.locale })
+@{reviewOnly=$true; requestedStoreLocaleCount=$pagePlan.summary.requestedStoreLocales; completedLocales=@($completed); pendingLocales=$pendingStoreLocales; mappedLocalesAwaitingCaptures=@($pending)} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $ReviewOutputRoot 'packaging-status.json') -Encoding UTF8
+@"
+PipeBoss AI - Native localized screenshot review package
+
+$($completed.Count) of $($pagePlan.summary.requestedStoreLocales) requested App Store locales have native screenshot review sets.
+Open index.html to compare page intent, locale and display size.
+
+These are review assets. Translated interfaces still require full language and plumbing-safety review and inclusion in the shipping app before upload. Pro is shown and requires a subscription. Duo layouts are compositions from iPhone/iPad captures; they do not establish native Duo testing. No app or product page was submitted by this packaging process.
+
+See custom-product-pages-plan.json and packaging-status.json for the prepared and pending locales.
+"@ | Set-Content -LiteralPath (Join-Path $ReviewOutputRoot 'README.txt') -Encoding UTF8

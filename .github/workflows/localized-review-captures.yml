@@ -17,12 +17,17 @@ on:
         description: Space-separated fixture screens, or all
         type: string
         default: all
+      runner:
+        description: Standard Mac runner image; both retain Xcode/iOS 26.2
+        type: choice
+        options: [macos-26, macos-15]
+        default: macos-26
 permissions:
   contents: read
   actions: read
 jobs:
   review:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 55
     strategy:
       fail-fast: false

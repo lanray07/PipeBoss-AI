@@ -28,6 +28,7 @@ class ProductPagePlanTests(unittest.TestCase):
                     source.with_suffix('.json').write_text(json.dumps({'locale': 'fr', 'screen': screen}))
                     self.items.append({'path': str(asset), 'fileName': name, 'source': str(source),
                                        'displayType': display, 'width': width, 'height': height,
+                                       'footer': 'Simulation éducative. Pro affiché ; abonnement requis.',
                                        'sha256': hashlib.sha256(data).hexdigest()})
         self.captions = {'fr-FR': {'shots': [{'title': str(i), 'subtitle': str(i)} for i in range(1, 5)]},
                          'da': {'shots': []}}
@@ -40,6 +41,7 @@ class ProductPagePlanTests(unittest.TestCase):
         plan = self.plan()
         french = plan['locales'][0]
         self.assertFalse(french['uploadEligible'])
+        self.assertTrue(all(len(page['promotionalText']) <= 170 and 'Pro' in page['promotionalText'] for page in french['pages']))
         self.assertEqual([page['leadHeadline'] for page in french['pages']], ['1', '2', '3'])
         self.assertEqual([int(x['fileName'][:2]) for x in french['pages'][1]['assets']['APP_IPHONE_65']], [2, 4, 3])
         self.assertEqual(plan['locales'][1]['status'], 'app-localization-not-yet-prepared')

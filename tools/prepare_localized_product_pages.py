@@ -22,6 +22,9 @@ NATIVE = {
     'zh-Hant': 'zh-Hant', 'tr': 'tr', 'id': 'id', 'sv': 'sv',
 }
 SCREENS = ['dashboard', 'diagnosis', 'tools', 'result']
+STORE_ALIASES = {'bn': 'bn-BD', 'gu': 'gu-IN', 'kn': 'kn-IN', 'ml': 'ml-IN',
+                 'mr': 'mr-IN', 'or': 'or-IN', 'pa': 'pa-IN', 'sl': 'sl-SI',
+                 'ta': 'ta-IN', 'te': 'te-IN', 'ur': 'ur-PK'}
 
 
 def read(path):
@@ -69,7 +72,7 @@ def build_plan(captions, asset_root):
     for locale, copy in captions.items():
         language = NATIVE.get(locale)
         manifest = asset_root / f'manifest-{locale}.json'
-        entry = {'locale': locale, 'nativeLanguage': language,
+        entry = {'locale': STORE_ALIASES.get(locale, locale), 'nativeLanguage': language,
                  'status': 'native-captures-pending' if language else 'app-localization-not-yet-prepared',
                  'uploadEligible': False, 'pages': []}
         if manifest.exists():
@@ -79,10 +82,20 @@ def build_plan(captions, asset_root):
             entry['status'] = 'visual-review-ready' if language == 'en' else 'translation-and-visual-review-required'
             for name, order, keywords in PAGES:
                 shots = copy['shots']
+                lead = next(item for rows in groups.values() for item in rows if int(item['fileName'][:2]) == order[0])
+                headline = lead.get('headline', shots[order[0] - 1]['title'])
+                subtitle = lead.get('subtitle', shots[order[0] - 1]['subtitle'])
+                footer = lead.get('footer')
+                promo = None
+                if footer:
+                    options = [f'{headline}. {subtitle} {footer}', f'{subtitle} {footer}', f'{headline}. {footer}']
+                    promo = next((text for text in options if len(text) <= 170), None)
+                    if promo is None:
+                        raise ValueError('Localized promotional text exceeds 170 characters')
                 entry['pages'].append({
                     'name': name, 'screenshotOrder': order,
-                    'leadHeadline': shots[order[0] - 1]['title'],
-                    'leadSubtitle': shots[order[0] - 1]['subtitle'],
+                    'leadHeadline': headline, 'leadSubtitle': subtitle,
+                    'promotionalText': promo, 'promotionalTextReviewed': False,
                     'englishKeywordIntent': keywords,
                     'assets': {display: [item for number in order for item in sorted(rows, key=lambda x: x['fileName'])
                                         if int(item['fileName'][:2]) == number]
