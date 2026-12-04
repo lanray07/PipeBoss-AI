@@ -1,0 +1,169 @@
+{
+  "reviewOnly": true,
+  "nativePNGsDecoded": 204,
+  "RGBCompositionsDecoded": 440,
+  "checksumsAndDimensionsPassed": true,
+  "preparedStoreLocales": [
+    "en-GB",
+    "en-AU",
+    "en-CA",
+    "en-US",
+    "ar-SA",
+    "zh-Hans",
+    "zh-Hant",
+    "nl-NL",
+    "fr-FR",
+    "fr-CA",
+    "de-DE",
+    "hi",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-BR",
+    "es-MX",
+    "es-ES",
+    "sv",
+    "tr"
+  ],
+  "requestedStoreLocales": 50,
+  "pageVariants": 66,
+  "allPromotionalTextWithin170Characters": true,
+  "translationsProfessionallyReviewed": false,
+  "uploadedToApple": false,
+  "date": "2026-12-04",
+  "nativeLanguages": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt-BR",
+    "sv",
+    "tr",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "pendingStoreLocales": [
+    "bn-BD",
+    "ca",
+    "hr",
+    "cs",
+    "da",
+    "fi",
+    "el",
+    "gu-IN",
+    "he",
+    "hu",
+    "kn-IN",
+    "ms",
+    "ml-IN",
+    "mr-IN",
+    "no",
+    "or-IN",
+    "pt-PT",
+    "pa-IN",
+    "ro",
+    "ru",
+    "sk",
+    "sl-SI",
+    "ta-IN",
+    "te-IN",
+    "th",
+    "uk",
+    "ur-PK",
+    "vi"
+  ],
+  "localAutomatedTestsPassed": 45,
+  "nativeDuoDeviceTestingPerformed": false,
+  "captureSources": [
+    {
+      "run": "47388631198",
+      "sourceCommit": "5f17294e6e93e397c32c8f18d9a1b655926b4f8e",
+      "workflowConclusion": "success",
+      "verificationScope": "whole-workflow",
+      "selectedSuccessfulJobs": []
+    },
+    {
+      "run": "47392582442",
+      "sourceCommit": "f653febc8204c1e292f322613ff509710d3ed1bd",
+      "workflowConclusion": "",
+      "verificationScope": "selected-successful-jobs",
+      "selectedSuccessfulJobs": [
+        {
+          "id": 145266444404,
+          "name": "review (iPhone, en fr es de it pt-BR)",
+          "conclusion": "success"
+        },
+        {
+          "id": 145266420422,
+          "name": "review (iPhone, nl pl ar hi ja ko)",
+          "conclusion": "success"
+        },
+        {
+          "id": 145266351403,
+          "name": "review (iPhone, zh-Hans zh-Hant tr id sv)",
+          "conclusion": "success"
+        },
+        {
+          "id": 145266351968,
+          "name": "review (iPad, en fr es de it pt-BR)",
+          "conclusion": "success"
+        },
+        {
+          "id": 145266353355,
+          "name": "review (iPad, zh-Hans zh-Hant tr id sv)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": "47397932621",
+      "sourceCommit": "2b5e9b92299c27821a6960ad8a5c67176f88998d",
+      "workflowConclusion": "",
+      "verificationScope": "selected-successful-jobs",
+      "selectedSuccessfulJobs": [
+        {
+          "id": 145268349874,
+          "name": "review (iPad, nl pl ar hi ja ko)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "nativeAppAndTranslationInputsIdenticalAcrossCorrectionPools": true,
+  "galleryChecks": {
+    "localeAndPageSwitchingPassed": [
+      "hi",
+      "ja",
+      "ar-SA",
+      "pl"
+    ],
+    "threeImagesLoadedInEachCheckedView": true,
+    "sixDuoPairPlacementsPresent": true,
+    "frenchPreviewSaved": true
+  },
+  "visualReviewScope": "Sampled layouts and corrected labels; full native-language and plumbing-safety review remains required.",
+  "cppDraftUpdate": {
+    "run": "47389064062",
+    "locale": "fr-FR",
+    "pagesUpdated": 3,
+    "screenshotPlacementsVerified": 45,
+    "errors": 0
+  },
+  "livePageInventory": {
+    "run": "47388638937",
+    "editablePages": 3,
+    "localizationsPerPage": 50
+  },
+  "infrastructureNote": "One correction batch did not acquire a hosted Mac runner. Five successful batches were preserved; a passed iPad job on the alternate standard Mac image supplied the missing frames. Overall workflow statuses are retained separately from successful job verification. Unneeded duplicate jobs were cancelled.",
+  "gallery": "AppStoreAssets/Screenshots/NativeLocalizedReview-2026-12-04/index.html"
+}

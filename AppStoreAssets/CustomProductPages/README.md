@@ -2,6 +2,10 @@
 
 ## Native localized screenshot refresh — 4 December 2026
 
+Generated and verified: 440 RGB screenshot compositions from 204 final native captures, covering 17 app languages and 22 App Store locales, with 66 local page-intent review variants. All image dimensions/hashes and all 170-character promotional-text limits passed; 45 local automated tests passed. The offline gallery is saved locally at `AppStoreAssets/Screenshots/NativeLocalizedReview-2026-12-04/index.html`. The remaining 28 store locales do not yet have native translated UI capture sets. See `native-refresh-verification-2026-12-04.json` for the exact coverage, source job verification and limitations.
+
+French copy was refreshed on all three existing Apple draft pages, with 45 screenshot placements read back and verified without errors. No new native review image was uploaded and no app or custom page was submitted.
+
 Live inventory reconfirmed three editable pages with 50 localizations each. This check does not certify that the older screenshots satisfy the native localized UI requirement below.
 
 The replacement workflow uses the application's real SwiftUI screens with a complete review-only translation catalog. It captures English and 16 priority languages on iPhone and iPad. A fresh process is launched for every locale/screen; the prior warm URL navigation left the first fixture active in CI. Capture proof must match the requested language, screen and unique nonce before a PNG is accepted. Jobs are split by language batch and device family.
