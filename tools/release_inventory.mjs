@@ -11,14 +11,16 @@ function jwt() {
   return data + '.' + crypto.sign('sha256',Buffer.from(data),{key,dsaEncoding:'ieee-p1363'}).toString('base64url');
 }
 async function get(path) {
-  if (!path.startsWith(`/v1/apps/${app}/builds?`) && !path.startsWith(`/v1/apps/${app}/appStoreVersions?`)) throw new Error('Read outside this app inventory is forbidden');
+  const parsed = new URL(path, 'https://api.appstoreconnect.apple.com');
+  const appBuilds = parsed.pathname === '/v1/builds' && parsed.searchParams.get('filter[app]') === app;
+  if (!appBuilds && !path.startsWith(`/v1/apps/${app}/appStoreVersions?`)) throw new Error('Read outside this app inventory is forbidden');
   const response = await fetch('https://api.appstoreconnect.apple.com' + path,
     {headers:{Authorization:'Bearer '+jwt()},signal:AbortSignal.timeout(30000)});
   if (!response.ok) throw new Error(`Apple inventory HTTP ${response.status}`);
   return response.json();
 }
 const builds = [];
-let path = `/v1/apps/${app}/builds?include=preReleaseVersion&limit=100&sort=-uploadedDate`;
+let path = `/v1/builds?filter[app]=${app}&include=preReleaseVersion&limit=100&sort=-uploadedDate`;
 do {
   const response = await get(path);
   const releases = new Map((response.included ?? []).map(value => [value.id,value.attributes.version]));
