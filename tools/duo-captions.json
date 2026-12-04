@@ -341,20 +341,20 @@
     "footer": "Simulation éducative. Interface de l’application en anglais.",
     "shots": [
       {
-        "subtitle": "Entraînez-vous sur les fuites, drains bouchés et problèmes de pression.",
+        "subtitle": "Démarrez avec 10 missions pour apprentis plombiers.",
         "title": "Apprenez la plomberie"
       },
       {
-        "subtitle": "Lisez les symptômes et choisissez un diagnostic de plomberie.",
-        "title": "Exercez le diagnostic"
+        "subtitle": "Analysez les symptômes et cherchez la cause de la panne.",
+        "title": "Diagnostic de plomberie"
       },
       {
-        "subtitle": "Préparez votre équipement pour tuyaux, drains et chauffage.",
-        "title": "Découvrez les outils"
+        "subtitle": "Préparez votre équipement pour les tuyaux, évacuations et le chauffage.",
+        "title": "Choisissez les bons outils"
       },
       {
-        "subtitle": "Choisissez une réparation et apprenez grâce aux retours.",
-        "title": "Simulez les réparations"
+        "subtitle": "Découvrez ce qui fonctionne et apprenez de vos erreurs.",
+        "title": "Progressez à chaque réparation"
       }
     ],
     "tagline": "Jeu de formation en plomberie"

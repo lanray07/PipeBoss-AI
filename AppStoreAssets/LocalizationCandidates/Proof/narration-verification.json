@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "7cb2168",
+  "nativeRun": "47314635064",
+  "nativeRunConclusion": "success",
+  "deviceFamilies": {
+    "iPhone Simulator": {
+      "passed": 15,
+      "failures": 0,
+      "actualSpeechStartStopPassed": true
+    },
+    "iPad Simulator": {
+      "passed": 15,
+      "failures": 0,
+      "actualSpeechStartStopPassed": true
+    }
+  },
+  "fullBuildRun": "47309800870",
+  "fullBuildSourceCommit": "c3753f6",
+  "debugAndReleaseBuildsPassed": true,
+  "physicalDeviceAudibilityVerified": false,
+  "appStoreSubmitted": false
+}

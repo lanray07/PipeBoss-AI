@@ -1,10 +1,32 @@
-param([string]$OnlyLocale)
+param([string]$OnlyLocale, [string]$LocalizedCaptureRoot, [string]$ReviewOutputRoot)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $root = Get-Location
 $captions = Get-Content -LiteralPath 'tools/duo-captions.json' -Raw -Encoding UTF8 | ConvertFrom-Json
 $outputRoot = Join-Path $root 'AppStoreAssets/Screenshots/Optimized-1.0.2'
 $sourceRoot = Join-Path $root 'AppStoreAssets/SourceCaptures/1.0.2'
+if ($LocalizedCaptureRoot) {
+    if (-not $OnlyLocale) { throw 'Choose one reviewed capture locale explicitly.' }
+    $languageMap = @{
+        'en-GB'='en'; 'en-US'='en'; 'en-AU'='en'; 'en-CA'='en';
+        'fr-FR'='fr'; 'fr-CA'='fr'; 'es-ES'='es'; 'es-MX'='es'; 'de-DE'='de';
+        'it'='it'; 'pt-BR'='pt-BR'; 'nl-NL'='nl'; 'pl'='pl'; 'ar-SA'='ar';
+        'hi'='hi'; 'ja'='ja'; 'ko'='ko'; 'zh-Hans'='zh-Hans'; 'zh-Hant'='zh-Hant';
+        'tr'='tr'; 'id'='id'; 'sv'='sv'
+    }
+    $footers = @{
+        'en'='Educational training simulation'; 'fr'='Simulation de formation'; 'es'='Simulación educativa';
+        'de'='Lernsimulation'; 'it'='Simulazione educativa'; 'pt-BR'='Simulação educativa';
+        'nl'='Educatieve simulatie'; 'pl'='Symulacja edukacyjna'; 'ar'='محاكاة تعليمية';
+        'hi'='सीखने के लिए सिमुलेशन'; 'ja'='学習用シミュレーション'; 'ko'='교육용 시뮬레이션';
+        'zh-Hans'='教学模拟'; 'zh-Hant'='教學模擬'; 'tr'='Eğitim simülasyonu';
+        'id'='Simulasi pendidikan'; 'sv'='Utbildningssimulering'
+    }
+    $nativeLanguage = $languageMap[$OnlyLocale]
+    if (-not $nativeLanguage) { throw "No native localized capture mapping for $OnlyLocale; English fallback is forbidden." }
+    $sourceRoot = Join-Path $LocalizedCaptureRoot $nativeLanguage
+    $outputRoot = if ($ReviewOutputRoot) { $ReviewOutputRoot } else { Join-Path $root 'DerivedData/GlobalRelease/OptimizedReview' }
+}
 $screens = @('dashboard','diagnosis','tools','result')
 $names = @('01-plumbing-training','02-fault-diagnosis','03-plumbing-tools','04-repair-feedback')
 $displays = @(
@@ -37,6 +59,7 @@ foreach ($property in $captions.PSObject.Properties) {
     $locale = $property.Name
     if ($OnlyLocale -and $locale -ne $OnlyLocale) { continue }
     $copy = $property.Value
+    if ($LocalizedCaptureRoot) { $copy.footer = $footers[$nativeLanguage] }
     foreach ($display in $displays) {
         $directory = Join-Path $outputRoot "$locale/$($display.Key)"
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
@@ -58,6 +81,10 @@ foreach ($property in $captions.PSObject.Properties) {
             Paint-Text $g $copy.shots[$index].title ([Drawing.RectangleF]::new(66*$scale,82*$scale,$w-132*$scale,$header*0.47)) (78*$scale) '#FFFFFF' $true ([bool]$copy.rtl)
             Paint-Text $g $copy.shots[$index].subtitle ([Drawing.RectangleF]::new(80*$scale,$header*0.73,$w-160*$scale,$header*0.22)) (31*$scale) '#C7E1FF' $false ([bool]$copy.rtl)
             $sourcePath=Join-Path $sourceRoot "$($display.Source)/$($screens[$index]).png"
+            if ($LocalizedCaptureRoot) {
+                $proof = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($sourcePath, '.json')) -Raw -Encoding UTF8 | ConvertFrom-Json
+                if ($proof.locale -ne $nativeLanguage -or $proof.screen -ne $screens[$index]) { throw 'Capture proof does not match the requested language and screen.' }
+            }
             $source=[Drawing.Image]::FromFile($sourcePath)
             $footerHeight=[int](72*$scale)
             $margin=[int](28*$scale)
@@ -80,4 +107,5 @@ foreach ($property in $captions.PSObject.Properties) {
     }
     Write-Output "${locale}: 20 native marketing screenshots"
 }
-$manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $outputRoot 'manifest.json') -Encoding UTF8
+$manifestName = if ($LocalizedCaptureRoot) { "manifest-$OnlyLocale.json" } else { 'manifest.json' }
+$manifest | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $outputRoot $manifestName) -Encoding UTF8
