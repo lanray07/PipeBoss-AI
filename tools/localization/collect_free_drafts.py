@@ -47,6 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--locales', nargs='+', help='Collect only named completed locale jobs')
     args = parser.parse_args()
     state = json.loads(subprocess.check_output(['gh', 'run', 'view', args.run, '--json', 'headSha,jobs,status,conclusion'], encoding='utf-8'))
     results = []
@@ -54,6 +55,8 @@ def main():
         if not job['name'].startswith('translate (') or job['status'] != 'completed':
             continue
         locale = job['name'][len('translate ('):-1]
+        if args.locales and locale not in args.locales:
+            continue
         log = subprocess.check_output(['gh', 'api', f"repos/lanray07/PipeBoss-AI/actions/jobs/{job['databaseId']}/logs"], encoding='utf-8')
         try:
             draft = extract(log, locale)
