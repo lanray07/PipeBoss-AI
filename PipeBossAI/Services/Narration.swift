@@ -20,6 +20,7 @@ import SwiftUI
 final class Narration: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     static let preferenceKey = "pipeboss.readAloudEnabled"
     @Published private(set) var activeID: UUID?
+    @Published private(set) var isSpeaking = false
     @Published private(set) var errorMessage: String?
     private let synthesizer = AVSpeechSynthesizer()
     private var utterance: AVSpeechUtterance?
@@ -63,8 +64,16 @@ final class Narration: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         guard id == nil || activeID == id else { return }
         utterance = nil
         activeID = nil
+        isSpeaking = false
         synthesizer.stopSpeaking(at: .immediate)
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            guard let self, self.utterance === utterance else { return }
+            self.isSpeaking = true
+        }
     }
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
@@ -78,6 +87,7 @@ final class Narration: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         Task { @MainActor [weak self] in
             guard let self, self.utterance === utterance else { return }
             self.stop()
+            self.errorMessage = AppContent.copy.narration.failed
         }
     }
 }

@@ -5,6 +5,25 @@ import XCTest
 
 final class NarrationTests: XCTestCase {
     @MainActor
+    func testAvailableVoiceStartsAndStops() async throws {
+        let narration = Narration()
+        guard narration.voice(for: "en") != nil else {
+            throw XCTSkip("No English system voice installed on this Simulator")
+        }
+        let id = UUID()
+        narration.toggle(id: id, text: "Practise plumbing safely. Read the training brief before you start.", language: "en")
+        let deadline = Date().addingTimeInterval(15)
+        while !narration.isSpeaking && narration.errorMessage == nil && Date() < deadline {
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        XCTAssertTrue(narration.isSpeaking, narration.errorMessage ?? "Speech did not start")
+        XCTAssertEqual(narration.activeID, id)
+        narration.stop()
+        XCTAssertFalse(narration.isSpeaking)
+        XCTAssertNil(narration.activeID)
+    }
+
+    @MainActor
     func testNarrationDoesNotStartOnInitialization() {
         let narration = Narration()
         XCTAssertNil(narration.activeID)

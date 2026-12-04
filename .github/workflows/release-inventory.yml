@@ -7,6 +7,18 @@ on:
 permissions:
   contents: read
 jobs:
+  native-tests:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      PIPEBOSS_SIMULATOR_RUNTIME: '26.2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test actual narration start/stop and StoreKit on both device families
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+          bash tools/test-storekit.sh /tmp/ReleaseNativeTests /tmp/ReleaseNativeResults
   foundation:
     runs-on: macos-26
     timeout-minutes: 10
