@@ -7601,11 +7601,12 @@
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "XP": {
+      "postProcessing": "Removed extraneous English Name suffix emitted by translation model; unreviewed",
       "requiresSafetyReview": false,
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "168aad3e9812dfb60a52848beda88a7a38ad89568d54bfa43347664dbab737bc",
-      "translation": "XPName",
+      "translation": "XP",
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "Yearly": {
