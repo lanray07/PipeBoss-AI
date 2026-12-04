@@ -74,7 +74,7 @@ try {
     if(data.subarray(0,8).toString('hex')!=='89504e470d0a1a0a' || data.readUInt32BE(16)!==row.width || data.readUInt32BE(20)!==row.height || data[25]!==2 || crypto.createHash('sha256').update(data).digest('hex')!==row.sha256) throw Error('Package asset verification failed');
   }
   const library=(await api(`/v1/apps/${appId}/assetLibrary`)).data.id;
-  const reference=await api('/v1/appAssetLibraryRefData?limit=200');
+  const reference=await api('/v1/appAssetLibraryRefData');
   await fs.writeFile('AppStoreAssets/CustomProductPages/native-ref-data.json',JSON.stringify(reference,null,2));
   const pages=await list(`/v1/apps/${appId}/appCustomProductPages?limit=200`);
   // Validate every target state before uploading or changing any placements.

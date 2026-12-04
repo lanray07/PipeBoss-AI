@@ -34,6 +34,7 @@ def main():
     remaining = max(0, usage['character_limit'] - usage['character_count'])
     required = sum(row['sourceCharacters'] for row in estimates.values())
     report = {'readOnly': True, 'provider': 'DeepL API Free', 'remainingCharacters': remaining,
+              'characterCount': usage['character_count'], 'characterLimit': usage['character_limit'],
               'requiredSourceCharacters': required, 'sufficientQuota': remaining >= required,
               'targets': estimates, 'supportedProviderTargets': sorted(supported),
               'translationsGenerated': False}
