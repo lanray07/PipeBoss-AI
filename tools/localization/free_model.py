@@ -121,9 +121,14 @@ class Engine:
                                                   max_decoding_length=256, return_scores=True)
         self.last_raw_pairs = dict(zip(sources, [self.sp.decode(output.hypotheses[0]) for output in outputs]))
         result = []
-        for source, output, (_, literals) in zip(sources, outputs, prepared):
+        for source, output, (input_text, literals) in zip(sources, outputs, prepared):
             if len(output.hypotheses[0]) >= 255:
-                raise ValueError(f'{locale}: translation reached its length limit')
+                retry_tokens = self.sp.encode(f'<2{code}> ' + input_text, out_type=str) + ['</s>']
+                output = self.translator.translate_batch([retry_tokens], beam_size=2,
+                    repetition_penalty=1.2, no_repeat_ngram_size=3,
+                    max_decoding_length=512, return_scores=True)[0]
+                if len(output.hypotheses[0]) >= 511:
+                    raise ValueError(f'{locale}: translation reached its length limit for {source!r}')
             target = self.sp.decode(output.hypotheses[0])
             try:
                 target = restore(target, literals)
