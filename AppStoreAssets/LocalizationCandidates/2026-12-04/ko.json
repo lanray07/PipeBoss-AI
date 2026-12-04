@@ -3428,7 +3428,8 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "2d1ce0eb0d7ec81089010a47b9ab10d98a5cce0f86b2ebf51d1a170f64250dff",
-      "translation": "다음 추천 직무"
+      "translation": "다음 추천 작업",
+      "reviewNotes": "Shortened for native dashboard layout or clarified as a repair task rather than employment. Full language review remains required."
     },
     "Next scenario": {
       "requiresSafetyReview": false,
