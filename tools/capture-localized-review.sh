@@ -3,6 +3,11 @@ set -euo pipefail
 app_path="$1"
 output="$2"
 locales="$3"
+screens="${CAPTURE_SCREENS:-all}"
+if [ "$screens" = all ]; then screens='dashboard diagnosis result skills tools learning'; fi
+for screen in $screens; do
+  case "$screen" in dashboard|diagnosis|result|skills|tools|learning) ;; *) echo 'Unknown capture screen' >&2; exit 1;; esac
+done
 devices="$(python3 tools/select-simulators.py)"
 while read -r kind udid; do
   if [ -n "${CAPTURE_DEVICE_KIND:-}" ] && [ "$kind" != "$CAPTURE_DEVICE_KIND" ]; then continue; fi
@@ -13,7 +18,7 @@ while read -r kind udid; do
   xcrun simctl install "$udid" "$app_path"
   for locale in $locales; do
     mkdir -p "$output/$locale/$kind"
-    for screen in dashboard diagnosis result skills tools learning; do
+    for screen in $screens; do
       nonce="$(uuidgen)"
       # A fresh process reliably applies the requested fixture and locale.
       # URL delivery left the previous screen active on the CI simulator.

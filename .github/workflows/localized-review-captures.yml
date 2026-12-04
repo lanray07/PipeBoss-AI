@@ -13,6 +13,10 @@ on:
         description: Space-separated languages for capture, or all
         type: string
         default: all
+      screens:
+        description: Space-separated fixture screens, or all
+        type: string
+        default: all
 permissions:
   contents: read
   actions: read
@@ -32,6 +36,7 @@ jobs:
       PIPEBOSS_SIMULATOR_RUNTIME: '26.2'
       CAPTURE_DEVICE_KIND: ${{ matrix.device }}
       CAPTURE_BATCH: ${{ matrix.batch }}
+      CAPTURE_SCREENS: ${{ inputs.screens || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - name: Download drafts and construct a separate review-only catalog
