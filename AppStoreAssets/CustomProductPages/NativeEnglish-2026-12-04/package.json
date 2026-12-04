@@ -1,0 +1,138 @@
+{
+  "draftOnly": true,
+  "nativeLanguage": "en",
+  "duoIncluded": false,
+  "assets": [
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "8ef1c896804f8143deb143975a97babf7d30ba53d741b085360c630d6e48fa39",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "01-plumbing-training-native.png",
+      "path": "APP_IPHONE_65/01-plumbing-training-native.png"
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "8f4eafd3008bcbf282503b69d6995a2842076e17d1954ff5e9078b5c4bccef4d",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "02-fault-diagnosis-native.png",
+      "path": "APP_IPHONE_65/02-fault-diagnosis-native.png"
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "cb6c36043cb062b6ffcf5dce0c423b3e47c0bd2802a21bc7ca03d47e83da61fb",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "03-plumbing-tools-native.png",
+      "path": "APP_IPHONE_65/03-plumbing-tools-native.png"
+    },
+    {
+      "width": 1242,
+      "height": 2688,
+      "sha256": "d95c6bd839f79c8cc6d1b048c7a70163fbd18ecdd2d1297b486e7052094c2959",
+      "displayType": "APP_IPHONE_65",
+      "fileName": "04-repair-feedback-native.png",
+      "path": "APP_IPHONE_65/04-repair-feedback-native.png"
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "4820c9d10fc5ce4635ec22fef71f166126f08b1a4f6c69b816f56730c4bb834f",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "01-plumbing-training-native.png",
+      "path": "APP_IPHONE_67/01-plumbing-training-native.png"
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "bf8d75a05d4327dc8736769c0fdc62673ac986b1d5c4a26e5593eca9d1c7802f",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "02-fault-diagnosis-native.png",
+      "path": "APP_IPHONE_67/02-fault-diagnosis-native.png"
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "55b2013c96f93d66b084e57d7155d21ea85655265659784148e4e1b587cee063",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "03-plumbing-tools-native.png",
+      "path": "APP_IPHONE_67/03-plumbing-tools-native.png"
+    },
+    {
+      "width": 1290,
+      "height": 2796,
+      "sha256": "3a54ca29f98aa25092124d8479803c7ceb5c40cda1d9a16c5628643c14c1033d",
+      "displayType": "APP_IPHONE_67",
+      "fileName": "04-repair-feedback-native.png",
+      "path": "APP_IPHONE_67/04-repair-feedback-native.png"
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "655e75c5403697cd124a60ef9c6b7d79dc6d0039609a796f9f951d152b270531",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "01-plumbing-training-native.png",
+      "path": "APP_IPAD_PRO_3GEN_129/01-plumbing-training-native.png"
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "0eeb4122bd2220c53789b7391025165fba5907094987a547cc4b4cb385fbdb31",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "02-fault-diagnosis-native.png",
+      "path": "APP_IPAD_PRO_3GEN_129/02-fault-diagnosis-native.png"
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "ef7b9d0fd797c57c354f2a94d77bdeab3bf5da99e5ac634292feb9ba49470578",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "03-plumbing-tools-native.png",
+      "path": "APP_IPAD_PRO_3GEN_129/03-plumbing-tools-native.png"
+    },
+    {
+      "width": 2048,
+      "height": 2732,
+      "sha256": "65268b1998b8ec3bc28839f60c03965f4326cf57ed76ac0662f02e0dd9a6fc88",
+      "displayType": "APP_IPAD_PRO_3GEN_129",
+      "fileName": "04-repair-feedback-native.png",
+      "path": "APP_IPAD_PRO_3GEN_129/04-repair-feedback-native.png"
+    }
+  ],
+  "locales": [
+    "en-GB",
+    "en-AU",
+    "en-CA",
+    "en-US"
+  ],
+  "pages": [
+    {
+      "name": "Apprentice Plumbing Training",
+      "order": [
+        1,
+        2,
+        4
+      ],
+      "promotionalText": "Plumbing Training Game. Practise leaks, blocked drains and water pressure faults. Educational simulation. Pro shown; subscription required."
+    },
+    {
+      "name": "Plumbing Fault Diagnosis",
+      "order": [
+        2,
+        4,
+        3
+      ],
+      "promotionalText": "Practise Fault Diagnosis. Read symptoms and choose a plumbing diagnosis. Educational simulation. Pro shown; subscription required."
+    },
+    {
+      "name": "Plumbing Tools and Heating",
+      "order": [
+        3,
+        2,
+        4
+      ],
+      "promotionalText": "Learn Plumbing Tools. Build your kit for pipe, drain and heating scenarios. Educational simulation. Pro shown; subscription required."
+    }
+  ]
+}

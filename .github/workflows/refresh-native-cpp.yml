@@ -1,0 +1,37 @@
+name: Refresh native English custom page drafts
+on:
+  push:
+    branches: [codex/global-release-readiness]
+    paths: [.github/workflows/refresh-native-cpp.yml]
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Replace screenshots only on the existing editable English CPP drafts
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate or refresh draft placements
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          CPP_NATIVE_APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply && 'true' || 'false' }}
+        run: node tools/refresh_native_cpp.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-cpp-refresh
+          path: |
+            AppStoreAssets/CustomProductPages/native-refresh-report.json
+            AppStoreAssets/CustomProductPages/native-ref-data.json
+          retention-days: 14
