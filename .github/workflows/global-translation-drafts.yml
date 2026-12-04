@@ -9,6 +9,9 @@ on:
         default: '[]'
 permissions:
   contents: read
+concurrency:
+  group: pipeboss-translation-drafts
+  cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -27,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
-      fail-fast: false
-      max-parallel: 2
+      fail-fast: true
+      max-parallel: 1
       matrix:
         locale: ${{ fromJSON(needs.plan.outputs.locales) }}
     steps:

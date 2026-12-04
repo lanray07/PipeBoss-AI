@@ -59,6 +59,16 @@ class CaptureCollectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'has not passed'):
             self.invoke()
 
+    def test_custom_batch_matrix_verifies_actual_successful_job_names(self):
+        jobs = [{'name': f'review ({device}, fr)', 'databaseId': index, 'conclusion': 'success'}
+                for index, device in enumerate(['iPhone', 'iPad'])]
+        with patch('collect_localized_captures.gh_json', side_effect=[
+                {'status': 'completed', 'conclusion': 'success', 'headSha': 'source', 'jobs': jobs},
+                {'artifacts': self.artifacts}]):
+            result = collect('123', self.output, self.cache, True, ['fr'], ['tools'], [0, 1], ['fr'])
+        self.assertEqual(result['nativeCaptures'], 2)
+        self.assertEqual(len(result['selectedSuccessfulJobs']), 2)
+
     def test_previous_output_cannot_be_reused_for_different_run(self):
         self.output.mkdir()
         (self.output / 'capture-provenance.json').write_text(json.dumps({'run': 'other'}))

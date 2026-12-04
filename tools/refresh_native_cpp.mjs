@@ -67,7 +67,7 @@ async function upload(row, library) {
   return ready(image);
 }
 try {
-  if(pkg.nativeLanguage!=='en' || pkg.duoIncluded || pkg.assets.length!==12 || pkg.locales.some(locale=>!['en-GB','en-US','en-CA','en-AU'].includes(locale))) throw Error('Package exceeds validated English native scope');
+  if(pkg.nativeLanguage!=='en' || pkg.duoIncluded || pkg.assets.length<12 || pkg.assets.length>48 || pkg.locales.some(locale=>!['en-GB','en-US','en-CA','en-AU'].includes(locale))) throw Error('Package exceeds validated English native scope');
   for(const row of pkg.assets) {
     if(!groups[row.displayType] || path.isAbsolute(row.path) || row.path.split(/[\\/]/).includes('..')) throw Error('Invalid package path or display');
     const data=await fs.readFile(path.join(root,row.path));
@@ -110,7 +110,7 @@ try {
     if(currentVersion.attributes.state!=='PREPARE_FOR_SUBMISSION') throw Error('Page state changed during upload');
     let placements=(await api(`/v1/appCustomProductPageLocalizations/${loc.id}/placements?include=image&sort=placementGroupPosition&limit=200`)).data;
     for(const [display,group] of Object.entries(groups)) {
-      const rows=spec.order.map(index=>pkg.assets.find(row=>row.displayType===display && Number(row.fileName.slice(0,2))===index));
+      const rows=spec.order.map(index=>pkg.assets.find(row=>row.locales.includes(loc.attributes.locale) && row.displayType===display && Number(row.fileName.slice(0,2))===index));
       const ordered=[];
       for(const row of rows) {
         const image=images.get(row.path);
@@ -123,7 +123,11 @@ try {
       const actual=(await api(`/v1/appCustomProductPageLocalizations/${loc.id}/placements?sort=placementGroupPosition&limit=200`)).data.filter(p=>p.attributes.placementGroup===group);
       if(actual.length!==3 || actual.some((p,i)=>p.id!==ordered[i].id || p.attributes.stateDetails)) throw Error('Readback did not verify exact image order');
     }
-    await api(`/v1/appCustomProductPageLocalizations/${loc.id}`,'PATCH',{data:{type:'appCustomProductPageLocalizations',id:loc.id,attributes:{promotionalText:spec.promotionalText}}});
+    const promotionalText=spec.promotionalTextByLocale[loc.attributes.locale];
+    if(!promotionalText || [...promotionalText].length>170) throw Error('Missing or oversized regional promotional text');
+    await api(`/v1/appCustomProductPageLocalizations/${loc.id}`,'PATCH',{data:{type:'appCustomProductPageLocalizations',id:loc.id,attributes:{promotionalText}}});
+    const verifiedLocale=(await api(`/v1/appCustomProductPageLocalizations/${loc.id}`)).data;
+    if(verifiedLocale.attributes.promotionalText!==promotionalText) throw Error('Promotional text readback mismatch');
     const entry=report.pages.find(p=>p.localizationId===loc.id);entry.verified=true;entry.nativeScreenshots=9;await save();
     console.log(`${spec.name}: ${loc.attributes.locale} native screenshots verified`);
   }

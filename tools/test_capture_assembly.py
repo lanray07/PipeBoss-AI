@@ -12,20 +12,28 @@ class CaptureAssemblyTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
 
-    def run_fixture(self, run, captures):
+    def run_fixture(self, run, captures, locale='fr', device='iPhone'):
         root = self.root / run
         records = {}
         for screen, content in captures.items():
-            image = root / 'fr' / 'iPhone' / f'{screen}.png'
+            image = root / locale / device / f'{screen}.png'
             image.parent.mkdir(parents=True, exist_ok=True)
             image.write_bytes(content)
-            proof = {'nonce': run + screen, 'locale': 'fr', 'screen': screen}
+            proof = {'nonce': run + screen, 'locale': locale, 'screen': screen}
             image.with_suffix('.json').write_text(json.dumps(proof))
-            records[f'fr/iPhone/{screen}.png'] = {'sha256': hashlib.sha256(content).hexdigest(), 'nonce': proof['nonce']}
+            records[f'{locale}/{device}/{screen}.png'] = {'sha256': hashlib.sha256(content).hexdigest(), 'nonce': proof['nonce']}
         (root / 'capture-provenance.json').write_text(json.dumps({
             'run': run, 'sourceCommit': run, 'workflowConclusion': 'success',
             'nativeCaptures': len(records), 'expectedCaptures': len(records), 'captures': records}))
         return root
+
+    def test_explicit_language_expansion_requires_both_devices(self):
+        base = self.run_fixture('base', {'tools': b'base'})
+        phone = self.run_fixture('phone', {'tools': b'new phone'}, 'cs', 'iPhone')
+        tablet = self.run_fixture('tablet', {'tools': b'new tablet'}, 'cs', 'iPad')
+        with self.assertRaisesRegex(ValueError, 'outside the base'):
+            assemble([base, phone], self.root / 'missing-tablet', ['cs'], ['tools'])
+        self.assertEqual(assemble([base, phone, tablet], self.root / 'complete', ['cs'], ['tools']), 3)
 
     def test_overlay_replaces_only_targeted_screen_and_preserves_provenance(self):
         base = self.run_fixture('base', {'dashboard': b'original dashboard', 'tools': b'original tools'})
