@@ -1,0 +1,62 @@
+name: Generate quota-free locale review drafts
+on:
+  push:
+    branches: [codex/global-release-readiness]
+    paths: [.github/workflows/free-locale-drafts.yml]
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [benchmark, generate]
+        default: benchmark
+      locales:
+        description: JSON array of remaining app language codes
+        type: string
+        default: '["bn","ca","hr","da","fi","el","gu","he","hu","kn","ms","ml","mr","nb","or","pa","ro","sk","sl","ta","te","ur"]'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.event_name == 'push' || inputs.mode == 'benchmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ctranslate2==4.9.0 sentencepiece==0.2.1
+      - run: python tools/localization/free_model.py --model-dir /tmp/free-translation-model --benchmark
+  translate:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'generate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        locale: ${{ fromJSON(inputs.locales || '[]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install ctranslate2==4.9.0 sentencepiece==0.2.1
+      - name: Generate unreviewed drafts without an API service
+        env:
+          TARGET_LOCALE: ${{ matrix.locale }}
+        run: python tools/localization/free_model.py --model-dir /tmp/free-translation-model --locale "$TARGET_LOCALE"
+      # Drafts are gzip/base64 encoded in free job logs. No model cache or artifact storage.
+      - name: Preserve a validated partial draft after failure
+        if: failure()
+        env:
+          TARGET_LOCALE: ${{ matrix.locale }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'tools/localization')
+          import free_model, localize
+          path=Path('tools/localization/drafts')/(os.environ['TARGET_LOCALE']+'.json')
+          if path.exists(): free_model.emit_draft(localize.read(path))
+          PY

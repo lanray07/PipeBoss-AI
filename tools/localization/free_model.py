@@ -1,0 +1,154 @@
+"""Quota-free, offline MADLAD review drafts. No text translation API or publication."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import time
+from urllib import request
+import localize
+
+MODEL = localize.read(Path(__file__).with_name('free-model-manifest.json'))
+LOCALES = ['bn', 'ca', 'hr', 'da', 'fi', 'el', 'gu', 'he', 'hu', 'kn', 'ms',
+           'ml', 'mr', 'nb', 'or', 'pa', 'ro', 'sk', 'sl', 'ta', 'te', 'ur']
+PROTECTED = re.compile(localize.PROTECTED.pattern + r'|\bPipeBoss\b|\bPro\b')
+NORMALIZATIONS = {
+    'Owned': 'Already acquired',
+    'Plunger': 'Plumbing suction plunger',
+    'Radiator Key': 'Radiator bleed key',
+    'Next recommended job': 'Next recommended plumbing repair task',
+    'The nut and olive are not sealing correctly.':
+        'The compression fitting nut and compression ring are not sealing correctly.',
+}
+FOOTER = 'Educational simulation. Pro shown; subscription required.'
+
+
+def download_model(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, expected in MODEL['files'].items():
+        path = directory / name
+        if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == expected:
+            continue
+        temporary = path.with_suffix(path.suffix + '.partial')
+        url = f"https://huggingface.co/{MODEL['repository']}/resolve/{MODEL['revision']}/{name}?download=true"
+        digest = hashlib.sha256()
+        with request.urlopen(url, timeout=120) as response, temporary.open('wb') as output:
+            while chunk := response.read(1024 * 1024):
+                digest.update(chunk)
+                output.write(chunk)
+        if digest.hexdigest() != expected:
+            raise ValueError('Downloaded model checksum mismatch')
+        temporary.replace(path)
+        print(f'Verified model data: {name}', flush=True)
+
+
+def protect(source):
+    literals = []
+    def replace(match):
+        literal = match.group()
+        marker = f'https://pb.invalid/{len(literals)}'
+        literals.append((marker, literal))
+        return marker
+    return PROTECTED.sub(replace, source), literals
+
+
+def restore(target, literals):
+    for marker, literal in literals:
+        if target.count(marker) != 1:
+            raise ValueError('Translation changed a protected marker')
+        target = target.replace(marker, literal)
+    return target
+
+
+class Engine:
+    def __init__(self, directory):
+        import ctranslate2
+        import sentencepiece
+        self.sp = sentencepiece.SentencePieceProcessor(model_file=str(directory / 'spiece.model'))
+        self.translator = ctranslate2.Translator(str(directory), device='cpu', compute_type='int8',
+                                               inter_threads=1, intra_threads=4)
+        self.vocabulary = set(localize.read(directory / 'shared_vocabulary.json'))
+
+    def translate(self, sources, locale, masked=True):
+        code = 'no' if locale == 'nb' else locale
+        if locale not in LOCALES or f'<2{code}>' not in self.vocabulary:
+            raise ValueError('Unsupported offline translation language')
+        prepared = [protect(NORMALIZATIONS.get(source, source)) if masked else
+                    (NORMALIZATIONS.get(source, source), []) for source in sources]
+        tokens = [self.sp.encode(f'<2{code}> ' + text, out_type=str) + ['</s>'] for text, _ in prepared]
+        outputs = self.translator.translate_batch(tokens, beam_size=4, max_batch_size=16,
+                                                  max_decoding_length=256, return_scores=True)
+        result = []
+        for source, output, (_, literals) in zip(sources, outputs, prepared):
+            target = self.sp.decode(output.hypotheses[0])
+            target = restore(target, literals)
+            localize.validate_translation(source, target)
+            for literal in PROTECTED.findall(source):
+                if source.count(literal) != target.count(literal):
+                    raise ValueError('Translation changed protected branding')
+            result.append(target)
+        return result
+
+
+def emit_draft(draft):
+    packed = gzip.compress(json.dumps(draft, ensure_ascii=False).encode('utf-8'), mtime=0)
+    encoded = base64.b64encode(packed).decode('ascii')
+    print(f"BEGIN_FREE_DRAFT {draft['locale']}", flush=True)
+    for offset in range(0, len(encoded), 12000):
+        print('FREE_DRAFT_DATA ' + encoded[offset:offset + 12000], flush=True)
+    print(f"END_FREE_DRAFT {draft['locale']} {hashlib.sha256(packed).hexdigest()}", flush=True)
+
+
+def generate(engine, locale):
+    manifest = localize.read(localize.MANIFEST)['entries']
+    catalog = localize.read(localize.CATALOG)['strings']
+    entries = {source: row for source, row in localize.existing_entries(locale).items() if source in manifest}
+    pending = [source for source in manifest if source not in entries and locale not in catalog[source]['localizations']]
+    started = time.monotonic()
+    for offset in range(0, len(pending), 16):
+        batch = pending[offset:offset + 16]
+        for source, target in zip(batch, engine.translate(batch, locale)):
+            entries[source] = {'translation': target, 'sourceHash': localize.signature(source),
+                               'reviewed': False, 'safetyReviewed': False,
+                               'requiresSafetyReview': manifest[source]['requiresSafetyReview']}
+        print(f'{locale}: {min(offset + 16, len(pending))}/{len(pending)} generated', flush=True)
+    footer = engine.translate([FOOTER], locale)[0]
+    draft = {'locale': locale, 'entries': entries, 'provider': MODEL,
+             'marketing': {'footer': {'source': FOOTER, 'sourceHash': localize.signature(FOOTER),
+                                      'translation': footer, 'reviewed': False}},
+             'elapsedSeconds': round(time.monotonic() - started, 1)}
+    localize.write(localize.ROOT / f'tools/localization/drafts/{locale}.json', draft)
+    emit_draft(draft)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model-dir', type=Path, required=True)
+    parser.add_argument('--locale', choices=LOCALES)
+    parser.add_argument('--benchmark', action='store_true')
+    args = parser.parse_args()
+    download_model(args.model_dir)
+    engine = Engine(args.model_dir)
+    if args.benchmark:
+        samples = ['Owned', 'Plunger', 'Next recommended job', 'The nut and olive are not sealing correctly.',
+                   'Level {level}', '{career} - Level {level}', '{correct} of {count} decisions correct',
+                   'PipeBoss Pro', 'Read https://example.com/privacy.',
+                   'Isolate the water supply before repair.', FOOTER]
+        for locale in ['kn', 'or', 'he']:
+            for masked in [False, True]:
+                started = time.monotonic()
+                try:
+                    result = engine.translate(samples, locale, masked)
+                    print(json.dumps({'locale': locale, 'masked': masked, 'seconds': time.monotonic() - started,
+                                      'pairs': dict(zip(samples, result))}, ensure_ascii=False), flush=True)
+                except ValueError as exc:
+                    print(json.dumps({'locale': locale, 'masked': masked, 'validationError': str(exc)}), flush=True)
+    else:
+        generate(engine, args.locale)
+
+
+if __name__ == '__main__':
+    main()
