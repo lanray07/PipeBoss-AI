@@ -11,16 +11,20 @@ class FreeTranslationTests(unittest.TestCase):
     def test_reordered_repeated_literals_and_brands_roundtrip(self):
         source = 'PipeBoss Pro: {item} and {item}. https://example.com/legal'
         masked, literals = free_model.protect(source)
-        target = 'https://pb.invalid/2, https://pb.invalid/1 — https://pb.invalid/0. https://pb.invalid/3'
+        target = '991003, 991002 — 991001. 991004'
         restored = free_model.restore(target, literals)
         localize.validate_translation(source, restored)
         self.assertIn('PipeBoss Pro', restored)
 
     def test_dropped_or_duplicated_markers_never_pass(self):
         _, literals = free_model.protect('Level {level}')
-        for bad in ['Translated level', 'https://pb.invalid/0 https://pb.invalid/0']:
+        for bad in ['Translated level', '991001 991001']:
             with self.assertRaises(ValueError):
                 free_model.restore(bad, literals)
+
+    def test_localized_digits_and_grouping_restore_the_original_token(self):
+        _, literals = free_model.protect('Level {level}')
+        self.assertEqual(free_model.restore('স্তর ৯৯১,০০১', literals), 'স্তর {level}')
 
     def test_logs_roundtrip_and_tamper_detection(self):
         source = 'Level {level}'

@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import time
+import unicodedata
 from urllib import request
 import localize
 
@@ -47,9 +48,12 @@ def download_model(directory):
 
 def protect(source):
     literals = []
+    base = 991000
+    while str(base)[:3] in source:
+        base += 1000
     def replace(match):
         literal = match.group()
-        marker = f'https://pb.invalid/{len(literals)}'
+        marker = str(base + len(literals) + 1)
         literals.append((marker, literal))
         return marker
     return PROTECTED.sub(replace, source), literals
@@ -57,11 +61,15 @@ def protect(source):
 
 def restore(target, literals):
     for marker, literal in literals:
-        if target.count(marker) != 1:
+        matches = []
+        for match in re.finditer(r'(?<!\d)\d(?:[\s,\u066c\u2009\u00a0]*\d){5}(?!\d)', target):
+            digits = ''.join(str(unicodedata.decimal(c)) for c in match.group() if c.isdecimal())
+            if digits == marker:
+                matches.append(match)
+        if len(matches) != 1:
             raise ValueError('Translation changed a protected marker')
-        target = target.replace(marker, literal)
-    if re.search(r'https?://pb\.invalid/\d+', target):
-        raise ValueError('Unrecognized protected marker in translation')
+        match = matches[0]
+        target = target[:match.start()] + literal + target[match.end():]
     return target
 
 
@@ -83,6 +91,7 @@ class Engine:
         tokens = [self.sp.encode(f'<2{code}> ' + text, out_type=str) + ['</s>'] for text, _ in prepared]
         outputs = self.translator.translate_batch(tokens, beam_size=4, max_batch_size=16,
                                                   max_decoding_length=256, return_scores=True)
+        self.last_raw_pairs = dict(zip(sources, [self.sp.decode(output.hypotheses[0]) for output in outputs]))
         result = []
         for source, output, (_, literals) in zip(sources, outputs, prepared):
             target = self.sp.decode(output.hypotheses[0])
@@ -153,7 +162,8 @@ def main():
                     print(json.dumps({'locale': locale, 'masked': masked, 'seconds': time.monotonic() - started,
                                       'pairs': dict(zip(samples, result))}, ensure_ascii=False), flush=True)
                 except ValueError as exc:
-                    print(json.dumps({'locale': locale, 'masked': masked, 'validationError': str(exc)}), flush=True)
+                    print(json.dumps({'locale': locale, 'masked': masked, 'validationError': str(exc),
+                                      'rawPairs': engine.last_raw_pairs}, ensure_ascii=False), flush=True)
     else:
         generate(engine, args.locale)
 
