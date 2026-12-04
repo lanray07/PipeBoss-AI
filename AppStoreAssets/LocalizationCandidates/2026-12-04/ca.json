@@ -3642,11 +3642,12 @@
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "Makes square cuts on copper or plastic pipe for neat repairs.": {
+      "postProcessing": "Removed extraneous English Name suffix emitted by translation model; unreviewed",
       "requiresSafetyReview": false,
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "850ed5cc265baeb464879f308fa1a26ca26f67822375bc4efc07fcebb683245b",
-      "translation": "Fa talls quadrats en tubs de coure o plàstic per a reparacions netes. Name",
+      "translation": "Fa talls quadrats en tubs de coure o plàstic per a reparacions netes.",
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "Manage subscription": {

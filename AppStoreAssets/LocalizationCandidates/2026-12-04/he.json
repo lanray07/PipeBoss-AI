@@ -4243,11 +4243,12 @@
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "Organized Parts Bins": {
+      "postProcessing": "Removed extraneous English Name suffix emitted by translation model; unreviewed",
       "requiresSafetyReview": false,
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "c38098e8bd98d22cc6aa76c7cd6ccbb1eb6498329c7e7f772a22bc44f1e01308",
-      "translation": "תיבות חלקים מאורגנותName",
+      "translation": "תיבות חלקים מאורגנות",
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "Original quote missed access issues.": {
@@ -5510,11 +5511,12 @@
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "Scheduling Tablet": {
+      "postProcessing": "Removed extraneous English Name suffix emitted by translation model; unreviewed",
       "requiresSafetyReview": false,
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "0d6048ca6dac35c55c82080234e72e579943c2712427a7576349df4d8b973f32",
-      "translation": "לוח זמניName",
+      "translation": "לוח זמני",
       "translationEngine": "MADLAD-400-3B-MT-int8"
     },
     "Screwdriver Set": {
