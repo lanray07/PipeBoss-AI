@@ -35,6 +35,7 @@ def main():
     required = sum(row['sourceCharacters'] for row in estimates.values())
     report = {'readOnly': True, 'provider': 'DeepL API Free', 'remainingCharacters': remaining,
               'characterCount': usage['character_count'], 'characterLimit': usage['character_limit'],
+              'numericUsageDetails': {k: v for k, v in usage.items() if type(v) in (int, float)},
               'requiredSourceCharacters': required, 'sufficientQuota': remaining >= required,
               'targets': estimates, 'supportedProviderTargets': sorted(supported),
               'translationsGenerated': False}

@@ -12,7 +12,7 @@ const expected = new Map([
   ['Plumbing Fault Diagnosis', 'f2035a62-ecd6-4883-a506-19dc5ca3558b'],
   ['Plumbing Tools and Heating', '2ff33b9e-419f-4319-8332-cd039663065b']
 ]);
-const groups = {'APP_IPHONE_65':'IPHONE_65', 'APP_IPHONE_67':'IPHONE_67', 'APP_IPAD_PRO_3GEN_129':'IPAD_PRO_3GEN_129'};
+const groups = {'APP_IPHONE_65':'IPHONE_FACE_ID_LARGE_PROFILE', 'APP_IPHONE_67':'IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE', 'APP_IPAD_PRO_3GEN_129':'IPAD_13_PROFILE'};
 const relation = (type,id) => ({data:{type,id}});
 const report = {draftOnly:true, submitted:false, apply, nativeLanguage:'en', duoUpdated:false, images:[], pages:[]};
 const out = 'AppStoreAssets/CustomProductPages/native-refresh-report.json';

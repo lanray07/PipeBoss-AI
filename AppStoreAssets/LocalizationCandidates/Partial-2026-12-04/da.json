@@ -1,0 +1,530 @@
+{
+  "entries": {
+    "+0.1 reputation on perfect jobs.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "a765a4c96e4e5de19103379216b8961af2d763b3a0f36ce95d20436a15f72c57",
+      "translation": "+0,1 omdømme ved perfekt udførte opgaver."
+    },
+    "+1 daily energy.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "00ea2428442a6a4cd30ad0a9b18ddddf8fcd1130abd6192a2d6f0aeacc4cef95",
+      "translation": "+1 energi om dagen."
+    },
+    "+10 XP on correct jobs.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "4f656a535430ec1fa0689ce32f505fb2fc4ed3da2a2a5c21a3de064ddd92b0e6",
+      "translation": "+10 XP for korrekt udførte opgaver."
+    },
+    "+10% coins on business jobs.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "de054e66c09b883b9cb408db980228edd542cb611cc73139f4f1d90616083af8",
+      "translation": "+10 % mønter på erhvervsopgaver."
+    },
+    "+10% coins on commercial jobs.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "7822e1beaa089d0c63efe146556c6d90db7158a397a0f66a9a047876b9edfa22",
+      "translation": "+10 % mønter på kommercielle opgaver."
+    },
+    "+30 seconds on emergency job timers.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "9e1cc8e0306de6a80380fd4dacc6f196a8655bd9cc13f5b3efedd39d90b3d370",
+      "translation": "+30 sekunder på timerne for nødopgaver."
+    },
+    "+5% coin bonus on beginner jobs.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "8550355b874c99d8eb8f04c7f0205f29a3013081db88c5ebf3c827ee3b050c31",
+      "translation": "+5 % møntbonus på begynderopgaver."
+    },
+    "+5% reputation gain.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "e22fcf6b1873cfa0894ef5309c68a504b767222c05a4861d0e46531605ead9b0",
+      "translation": "+5 % omdømmeforbedring."
+    },
+    "A blockage would usually slow drainage.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "0e4530796213ec82e66933fab986fdbd0c3307f222cb8afe2d79306b21750833",
+      "translation": "En tilstopning vil normalt forsinke afløbet."
+    },
+    "A cafe wants a monthly check after repeated sink and tap failures.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "d87e0b374771fc554e25122e5f52a8a82ccce711fd1eae3678da6bd146e8ebc2",
+      "translation": "En café ønsker en månedlig kontrol efter gentagne fejl på håndvaske og vandhaner."
+    },
+    "A clear fitting near the hot water cylinder keeps dripping.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "33dd038740593084c3818f6624ac099abb6c6a9cb19e9738d6a656ff784e9da8",
+      "translation": "En løs rørkobling tæt på varmtvandsbeholderen drypper konstant."
+    },
+    "A clear handover builds trust.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "416bdef3165aa8ff6ffe899b0a5e6346dd268cc8f91b2a59cdc19d6cc0974853",
+      "translation": "En klar overdragelse skaber tillid."
+    },
+    "A clear quote protects the customer and the business.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "dabf72fbff37ab41dc16fae9cc5695450476d93a98ed28f4392cb3056b58c86d",
+      "translation": "Et klart tilbud beskytter både kunden og virksomheden."
+    },
+    "A constant trickle often wastes a lot of water. Check the fill level before replacing parts.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "e65beb0f98fc5abc074c8ee67700ccc8e232655e6fd369ccdce59ffd2f1e12ee",
+      "translation": "En konstant drypning spilder ofte meget vand. Kontroller fyldningsniveauet, før du udskifter dele."
+    },
+    "A contract should record checks, recurring faults, and planned maintenance.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "f71322b3e69b1baeb3de75cf4ca467ee70bdc3d66fd2471da1db12ee2bd1a109",
+      "translation": "En kontrakt bør indeholde oplysninger om eftersyn, tilbagevendende fejl og planlagt vedligeholdelse."
+    },
+    "A customer says the final invoice is higher than expected after extra parts were needed.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "19324a88f00ad8464bb09682bccbea9fe311253f350acfff5778c7beb04f3054",
+      "translation": "En kunde siger, at den endelige faktura er højere end forventet, efter at der var behov for ekstra reservedele."
+    },
+    "A customer should know what you changed and what to monitor.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "5e25934826db048a6e0cf079ffde01f6f8b96a2a82adc92f67103b9660f763e3",
+      "translation": "En kunde skal vide, hvad du har ændret, og hvad der skal overvåges."
+    },
+    "A downstairs ceiling stain keeps returning after rain is ruled out.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "cb72b2906ecbd504a50c2fd74ce68b6f0453d06eb94040a76c4eeaa15b98241c",
+      "translation": "En plet på loftet i underetagen dukker op igen og igen, efter at regn er udelukket."
+    },
+    "A drain fault would not vibrate a tap.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "1a19f9661f1053871fdd009c8b73a95f8e5cf397ba7964f6bae25956bc30e44b",
+      "translation": "En fejl i afløbet vil ikke få en vandhane til at vibrere."
+    },
+    "A drip at a new fitting needs inspection of the sealing surfaces and correct assembly.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "05c4008906890490af6a5408846b643927743e0cac7447db0d4156f6ccf4545c",
+      "translation": "En dryp ved en ny rørfitting kræver inspektion af tætningsfladerne og korrekt montering."
+    },
+    "A fast-closing appliance valve plus pipe movement and high pressure points to water hammer.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "f715e49a559406f30bdd6a330926b63d28c5724c4745a10546165a9b46e2f29c",
+      "translation": "En hurtigt lukkende ventil på et apparat samt rørbevægelse og højt tryk tyder på vandhammer."
+    },
+    "A frozen condensate route can stop suitable boilers and needs safe thawing and prevention.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "6445e2cb1fcd4f22fc93cf8d998c7a096590578a0ac8e02c424d6c58a79c09f6",
+      "translation": "En tilstoppet kondensatledning kan standse kompatible kedler og kræver sikker afrimning og forebyggelse."
+    },
+    "A garden hose is left in a paddling pool connected to an outside tap.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "29942fb9448cf3ff62928039e2faef2f6802e587d4e1b3497b4d64c16a939409",
+      "translation": "En haveslange er efterladt i et soppebassin, der er tilsluttet en udendørs vandhane."
+    },
+    "A good plumber asks clear questions and explains options without overpromising.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "ad337ad720701f88265f5357142da8a9a08d566fae56866517ed353f6d416c87",
+      "translation": "En god VVS-montør stiller klare spørgsmål og forklarer mulighederne uden at love for meget."
+    },
+    "A leak after freezing weather at an exposed tap strongly suggests frost damage.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "f3cf32594715211b28c07ef9223e3eabe81fd1ec71c132aa7a320fae8076fdc5",
+      "translation": "En lækage efter frostvejr ved en ubeskyttet vandhane tyder stærkt på frostskader."
+    },
+    "A local new symptom usually has a local recent cause.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "58534079c8baf4da5a179c3f4161779585303b14b4761838a0d9a7861bc71c25",
+      "translation": "Et nyt lokalt symptom har som regel en lokal, nylig årsag."
+    },
+    "A local valve issue can isolate one radiator.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "9d467722b83cadd0aaff62fac4ca1fff06d7302aaa721f323ae4c1bb6cc250cf",
+      "translation": "Et problem med en lokal ventil kan isolere en radiator."
+    },
+    "A loose washer can vibrate in the flow.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "e3793efc7b87d868e6387d63cd20169a300e90b891f7cce2c86e0561104e8686",
+      "translation": "En løs skive kan vibrere i strømmen."
+    },
+    "A main issue would affect more fixtures.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "d9d38f1ff0e2780556bcd30af29c91ff402e64345225825107485814b71e407f",
+      "translation": "Et større problem vil påvirke flere installationer."
+    },
+    "A mentor hint costs 20 coins.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "38689881a7ea6a0acb3295f8e22585afe4841a2a1b080ca3145d16590f04009c",
+      "translation": "Et tip fra en mentor koster 20 mønter."
+    },
+    "A new fitting leak is often assembly, not pipe failure.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "faf0b598bfd0a35d27b932322665bcd5912ae1aa4aceb475f9102f6e02992cc4",
+      "translation": "En lækage i en ny rørkobling skyldes ofte monteringsfejl, ikke rørsvigt."
+    },
+    "A new utility room loses flow when two outlets run together.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "d1571ace41b9fe0e459f4cf3b110f66f1be5353ad357f428f44ec1bbad97396b",
+      "translation": "Et nyt bryggers mister vandgennemstrømningen, når to udløb kører samtidigt."
+    },
+    "A newly fitted washing machine valve leaves a small drip overnight.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "8421d2045067a3ac00b4aa562c54777b9baeae663d90dcb0c2cd3e07d7cf0bc8",
+      "translation": "En nyinstalleret vaskemaskinventil drypper lidt i løbet af natten."
+    },
+    "A plumbing business wins trust with clear scope, written changes, and calm follow-up.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "b2fc42e2c54ceb7a6113012e423c927e7fa4be6ec7f04f3b7fd72109a187cf17",
+      "translation": "En VVS-virksomhed vinder tillid gennem et klart omfang, skriftlige ændringer og rolig opfølgning."
+    },
+    "A professional look helps customer trust and repeat work.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "9ea73fdaafedc56116492eb5446894a95ffd1b6f2d9da23df4b47ddfe84892c9",
+      "translation": "Et professionelt udseende styrker kundernes tillid og sikrer gentagne opgaver."
+    },
+    "A recurring stain after shower use points toward shower waste, seal, or supply routes.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "90b7d224cc3f67504be576ef52142ed5a1e8c888ad73ad156c9a9c858e1d8284",
+      "translation": "En tilbagevendende plet efter brug af bruseren tyder på problemer med bruserafløbet, tætningen eller tilførselsledningerne."
+    },
+    "A renovation needs first-fix pipe routes checked before walls close.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "e0530273424c3ccac7b423226fcab37a85db2dda783b8f604ac73e988d6efdfa",
+      "translation": "Ved en renovering skal rørføringerne kontrolleres for fejl, inden væggene lukkes."
+    },
+    "A single radiator fault with normal system operation points local first.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "ab692b552b1a292513ef7b70018da3d2991bc5cd38e737e549fc78af59c77895",
+      "translation": "En enkelt radiatorfejl ved normal systemdrift peger først på et lokalt problem."
+    },
+    "A single slow basin usually points to a local trap or waste restriction.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "b69cd66a3beb1e27a3b69ee734c8a915ac68ca0027595393863aa38bedf7f0e6",
+      "translation": "Et enkelt langsomt afløb i håndvasken tyder normalt på en lokal afløbsfælde eller en blokering i afløbsrøret."
+    },
+    "A submerged hose without protection can allow contaminated water to be drawn back.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "43f331b070a2ef5c724cdee649f66bb138546349272321135d5600f84884026c",
+      "translation": "En nedsænket slange uden beskyttelse kan medføre, at forurenet vand suges tilbage."
+    },
+    "A tap vibrates loudly after a relative tried to fix a drip.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "bcf2d864a8bff6d2a95ce5db39e028d789b065405ee0174fcb86a5938a6cd94a",
+      "translation": "En vandhane vibrerer kraftigt, efter at et familiemedlem har forsøgt at reparere en dryppende vandhane."
+    },
+    "A tundish drip may indicate pressure or temperature safety discharge.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "6d940eaff02c59f5f495b0889e62265a6e8c31454a9d3b7ffbfc5931ecdb31dc",
+      "translation": "En dryp fra en fordelerdrop kan være tegn på en sikkerhedsaflastning på grund af tryk eller temperatur."
+    },
+    "A voice for this language is unavailable on this device. You can still read the text.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "535cf369a00e8a701ad2958eb9f518ae724409e8580d30b68b099fd038e5a5fe",
+      "translation": "Der er ingen stemme til dette sprog på denne enhed. Du kan stadig læse teksten."
+    },
+    "A warm bottom and cold top is the classic sign of trapped air.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "6be13519e87db08e9b1b00bd8db6e58f1d0bca65df184908db638ee65d0bb2ab",
+      "translation": "En varm bund og en kold top er det klassiske tegn på indesluttet luft."
+    },
+    "A washroom flush valve runs constantly between busy periods.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "7993e959c2e2086122a3b32ee4c42743bb7bc2ffb4fe48c6a92071f64d075a23",
+      "translation": "En skylleventil på et toilet kører konstant mellem travle perioder."
+    },
+    "Accuracy uses up to 500 recent attempts; total attempts are lifetime counts.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "f079ded42a54161a3e684fe919fcdea6fe0577b62a7d6ee5e4eec2c1073535ac",
+      "translation": "Nøjagtigheden baseres på op til 500 seneste forsøg; det samlede antal forsøg er det samlede antal gennem hele levetiden."
+    },
+    "Achievements": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "74cf2bc63fe122206c82cecc1b3f31a100d5d4aaca6e12682590271276fb4691",
+      "translation": "Præstationer"
+    },
+    "Active water plus nearby electrics means slow down and control hazards.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "e921afa251870574d1cdf58ff13ff5669380301f58aed6ecd8d5a4898c1d3b87",
+      "translation": "Aktivt vand i kombination med elektricitet i nærheden betyder, at man skal sænke tempoet og kontrollere farerne."
+    },
+    "Active water spray.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "a827fb7351c888c47fe34f8830d0f703e2044e25afda55a3883991ed3bcaa51a",
+      "translation": "Aktiv vandsprøjt."
+    },
+    "Adds dense apartment, restaurant, and mixed-use jobs.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "ca172c24eae52327d199eef27f9a3500bbc47eba6de12b2439c09847187dabba",
+      "translation": "Tilføjer opgaver i tætbebyggede lejlighedskomplekser, restauranter og bygninger med blandet anvendelse."
+    },
+    "Adjust or repair the fill valve": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "21e8eeeb5203ff37662a25084ad261f346b32ef87d727c2d6663ef4baf616bdb",
+      "translation": "Juster eller reparer påfyldningsventilen"
+    },
+    "Adjustable Wrench": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "7a58c996cf0ed22ea80e9708d7b173d3b8882fe524987ff70be64b93cda5c944",
+      "translation": "Skruenøgle"
+    },
+    "Advanced": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "9f088dbebd6c3c70a5ddbc2c943b11e4ca9acea5757b0b4f2b32479f0dbb747e",
+      "translation": "Avanceret"
+    },
+    "Advanced Tool Pack": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "35f44d79a77df699911285e483a2181325f5605a088ea2b4454fa0f82fd1b867",
+      "translation": "Avanceret værktøjspakke"
+    },
+    "Advanced and heating scenarios": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "0fdca1833153ff20bd624b3a6dd27d51431611af9e227e49d4f54dd83daebcc2",
+      "translation": "Avancerede scenarier og scenarier inden for varme"
+    },
+    "Aerators do not cause drain smell.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "2443cfeb4936f0cc893e9b76b5b261185b171b832a1e3df8e773146db605d16e",
+      "translation": "Luftblandere forårsager ikke lugt fra afløbet."
+    },
+    "After bleeding radiators, always confirm system pressure is within the safe range.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "4a7ac4598f854280e50670c007b81bce8ff2239c66eb6b1ad660d2b4a6c22037",
+      "translation": "Efter udluftning af radiatorer skal du altid kontrollere, at systemtrykket ligger inden for det sikre interval."
+    },
+    "Air collects at the high point and stops circulation.": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "f81daa23eb89f87174a7e35185a4e72e350ebe152688af74dd3d589e2e86f4bd",
+      "translation": "Luft samler sig ved det højeste punkt og stopper cirkulationen."
+    },
+    "Air or low system pressure": {
+      "requiresSafetyReview": true,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "4c63d7097e9436d50752b25162a225fdad0cb1b42b054360435d048308ffefe4",
+      "translation": "Luft eller lavt systemtryk"
+    },
+    "All": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "a52ace420f2175d08b1577a1bea5445e36801229c074ef9ed6c55a73401fd9c2",
+      "translation": "Alt"
+    },
+    "All 10 beginner jobs completed": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "6b68df3d9749fcd3252a6be6f7be29051cd5a640aa0240938e2a240a6e7c9337",
+      "translation": "Alle 10 begynderopgaver er gennemført"
+    },
+    "All included tools are already in your kit. No extra purchase is needed.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "a215690c28a7edd742d713b997929eb88dbcd0e8cf8b4de7bb8b4cc8eaf1ca4d",
+      "translation": "Alle medfølgende værktøjer findes allerede i dit sæt. Der er ikke behov for yderligere køb."
+    },
+    "Annual access to advanced training": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "7e371aaa5c7d5aad35c6bcb5c0909bf781d59aa594d2f7b05e560e42f8446a9d",
+      "translation": "Årlig adgang til videreuddannelse"
+    },
+    "App Store products are currently unavailable. Check the network or sandbox account and try again.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "df709be0b8196be05ba0d87b84a6803b76acb5c30ba3aff5c52281b6eeba09f7",
+      "translation": "App Store-produkter er i øjeblikket ikke tilgængelige. Tjek netværket eller sandkassekontoen, og prøv igen."
+    },
+    "App version {version}": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "72d8d877ecb8d5a92c2ab27518a6b5b8293b9f16e5bccd7a35488fa1b35b2143",
+      "translation": "App-version {version}"
+    },
+    "Apprentice Plumber": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "6ddf9523a595a30a52b947636a7623ea52c6a42763afd660ef56f28ddd3e2a58",
+      "translation": "Lærling som VVS-montør"
+    },
+    "Apprentice name": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "26190646c84ef8bd24b59a0eb61ac0194bb14525bd05524632db231edca6a4b4",
+      "translation": "Lærlingens navn"
+    },
+    "{career} - Level {level}": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "ffa02f882cb2d99e0dd0e9f22367404a1ce705f2e1580a64a6b44c943ddecfdf",
+      "translation": "{career} - Niveau {level}"
+    },
+    "{correct} of {count} decisions correct": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "8539b9305da84ac96dde7b1cfce161bb40175cdc8f50ccfba13cceb192bbe1ab",
+      "translation": "{correct} af {count} beslutninger er korrekte"
+    },
+    "{count} recorded attempts. This is simulation practice, not proof of professional competence.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "70ae78ad14b0702a0ec6ea9c78413daa368d620a43247be4b1dcf9a32f94d4b9",
+      "translation": "{count} registrerede forsøg. Dette er simuleringsøvelser, ikke bevis på faglig kompetence."
+    },
+    "{count} {unit} free, then {price}. Auto-renews until cancelled.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "ec0128cbf6a00991c2fe2e34cb3b54f487b9e50c4c9913bad5b1fb945041adbe",
+      "translation": "{count} {unit} gratis, derefter {price}. Fornyes automatisk, indtil det opsiges."
+    },
+    "{message}\nSupport reference: {code}": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "7fdd34f8b8904febf69d5334f0cd48b57de3156374f7850bb262abe7b6129ff2",
+      "translation": "{message}\nSupportreference: {code}"
+    },
+    "{price} / month. Auto-renews monthly.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "43675baa09fd95128ed17638745ba6fa4acd841dba420693ad693217d4f93253",
+      "translation": "{price}/måned. Fornyes automatisk hver måned."
+    },
+    "{price} / year. Auto-renews yearly.": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "ae6e17b840dfd121a8c326e515638925cae1d645db3f273e91aba52c74906be6",
+      "translation": "{price}/år. Fornyes automatisk hvert år."
+    },
+    "{rating} star rating": {
+      "requiresSafetyReview": false,
+      "reviewed": false,
+      "safetyReviewed": false,
+      "sourceHash": "46e046c6f49c630a94faf8e9582f0752642de2842bd01a7e5f79579936f1e15b",
+      "translation": "{rating}-stjernet vurdering"
+    }
+  },
+  "locale": "da"
+}

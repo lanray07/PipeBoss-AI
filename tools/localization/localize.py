@@ -36,6 +36,7 @@ def existing_entries(locale):
     """Prefer committed editorial corrections over an older workflow cache."""
     entries = {}
     for path in (ROOT / f"tools/localization/drafts/{locale}.json",
+                 ROOT / "AppStoreAssets/LocalizationCandidates/Partial-2026-12-04" / f"{locale}.json",
                  ROOT / CANDIDATE_DIRECTORY / f"{locale}.json"):
         if not path.exists():
             continue
