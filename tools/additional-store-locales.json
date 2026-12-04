@@ -14,7 +14,8 @@
   "hr": {
     "storeLocale": "hr",
     "nativeLanguage": "hr",
-    "font": "Segoe UI"
+    "font": "Segoe UI",
+    "footer": "Obrazovna simulacija. Pro Prikazana je pretplatnička verzija. Potrebna je pretplata."
   },
   "cs": {
     "storeLocale": "cs",
@@ -67,27 +68,32 @@
   "ms": {
     "storeLocale": "ms",
     "nativeLanguage": "ms",
-    "font": "Segoe UI"
+    "font": "Segoe UI",
+    "footer": "Simulasi pendidikan. Versi langganan Pro dipaparkan. Memerlukan langganan."
   },
   "ml": {
     "storeLocale": "ml-IN",
     "nativeLanguage": "ml",
-    "font": "Nirmala UI"
+    "font": "Nirmala UI",
+    "footer": "വിദ്യാഭ്യാസ സിമുലേഷൻ. Pro പതിപ്പാണ് കാണിക്കുന്നത്; സബ്‌സ്‌ക്രിപ്‌ഷൻ ആവശ്യമാണ്."
   },
   "mr": {
     "storeLocale": "mr-IN",
     "nativeLanguage": "mr",
-    "font": "Nirmala UI"
+    "font": "Nirmala UI",
+    "footer": "शैक्षणिक सिम्युलेशन. Pro आवृत्ती दाखवली आहे; सदस्यत्व आवश्यक आहे."
   },
   "no": {
     "storeLocale": "no",
     "nativeLanguage": "nb",
-    "font": "Segoe UI"
+    "font": "Segoe UI",
+    "footer": "Opplæringssimulering. Pro abonnementsversjon vist. Krever et abonnement."
   },
   "or": {
     "storeLocale": "or-IN",
     "nativeLanguage": "or",
-    "font": "Nirmala UI"
+    "font": "Nirmala UI",
+    "footer": "ଶିକ୍ଷାମୂଳକ ସିମୁଲେସନ୍। Pro ସଂସ୍କରଣ ଦର୍ଶାଯାଇଛି; ସଦସ୍ୟତା ଆବଶ୍ୟକ।"
   },
   "pt-PT": {
     "storeLocale": "pt-PT",
@@ -98,7 +104,8 @@
   "pa": {
     "storeLocale": "pa-IN",
     "nativeLanguage": "pa",
-    "font": "Nirmala UI"
+    "font": "Nirmala UI",
+    "footer": "ਸਿੱਖਿਆ ਸਿਮੂਲੇਸ਼ਨ ਹੈ । Pro ਮੈਂਬਰੀ ਵਰਜਨ ਵੇਖਾਇਆ ਗਿਆ ਹੈ । ਮੈਂਬਰੀ ਦੀ ਲੋੜ ਹੈ ।"
   },
   "ro": {
     "storeLocale": "ro",
@@ -115,22 +122,26 @@
   "sk": {
     "storeLocale": "sk",
     "nativeLanguage": "sk",
-    "font": "Segoe UI"
+    "font": "Segoe UI",
+    "footer": "Vzdelávacia simulácia. Zobrazená verzia Pro; vyžaduje sa predplatné."
   },
   "sl": {
     "storeLocale": "sl-SI",
     "nativeLanguage": "sl",
-    "font": "Segoe UI"
+    "font": "Segoe UI",
+    "footer": "Učna simulacija. Prikazana različica Pro; potrebna je naročnina."
   },
   "ta": {
     "storeLocale": "ta-IN",
     "nativeLanguage": "ta",
-    "font": "Nirmala UI"
+    "font": "Nirmala UI",
+    "footer": "கல்வி சிமுலேஷன். Pro பதிப்பு காட்டப்பட்டுள்ளது; சந்தா தேவை."
   },
   "te": {
     "storeLocale": "te-IN",
     "nativeLanguage": "te",
-    "font": "Nirmala UI"
+    "font": "Nirmala UI",
+    "footer": "విద్యా సిమ్యులేషన్. Pro సబ్‌స్క్రిప్షన్ వర్షన్ చూపబడింది. సబ్‌స్క్రిప్షన్ అవసరం."
   },
   "th": {
     "storeLocale": "th",
@@ -147,7 +158,8 @@
   "ur": {
     "storeLocale": "ur-PK",
     "nativeLanguage": "ur",
-    "font": "Segoe UI"
+    "font": "Segoe UI",
+    "footer": "تعلیمی سیمولیشن۔ Pro ورژن دکھایا گیا ہے؛ سبسکرپشن ضروری ہے۔"
   },
   "vi": {
     "storeLocale": "vi",

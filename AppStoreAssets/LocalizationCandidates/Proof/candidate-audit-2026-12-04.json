@@ -16,7 +16,34 @@
       "coveredStrings": 968,
       "draftEntries": 968,
       "identicalEnglishPhrasesToReview": [],
+      "locale": "bn",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "ca",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
       "locale": "cs",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "da",
       "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
@@ -32,10 +59,28 @@
     {
       "complete": true,
       "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "el",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
       "draftEntries": 721,
       "identicalEnglishPhrasesToReview": [],
       "locale": "es",
       "safetyEntriesAwaitingReview": 482,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "fi",
+      "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
     {
@@ -53,10 +98,46 @@
       "complete": true,
       "coveredStrings": 968,
       "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "gu",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "he",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
       "identicalEnglishPhrasesToReview": [
         "{correct} of {count} decisions correct"
       ],
       "locale": "hi",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "hr",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "hu",
       "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
@@ -100,7 +181,57 @@
       "coveredStrings": 968,
       "draftEntries": 968,
       "identicalEnglishPhrasesToReview": [],
+      "locale": "kn",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
       "locale": "ko",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "ml",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "mr",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Bonus XP",
+        "Diagnosis: {choice}"
+      ],
+      "locale": "ms",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Bonus XP"
+      ],
+      "locale": "nb",
       "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
@@ -112,6 +243,24 @@
         "Radiator Key"
       ],
       "locale": "nl",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "or",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "pa",
       "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
@@ -149,7 +298,36 @@
       "coveredStrings": 968,
       "draftEntries": 968,
       "identicalEnglishPhrasesToReview": [],
+      "locale": "ro",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
       "locale": "ru",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "sk",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [
+        "Bonus XP"
+      ],
+      "locale": "sl",
       "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
@@ -161,6 +339,24 @@
         "Improver Plumber"
       ],
       "locale": "sv",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "ta",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "te",
       "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
@@ -190,6 +386,15 @@
       "draftEntries": 968,
       "identicalEnglishPhrasesToReview": [],
       "locale": "uk",
+      "safetyEntriesAwaitingReview": 506,
+      "sourceStrings": 968
+    },
+    {
+      "complete": true,
+      "coveredStrings": 968,
+      "draftEntries": 968,
+      "identicalEnglishPhrasesToReview": [],
+      "locale": "ur",
       "safetyEntriesAwaitingReview": 506,
       "sourceStrings": 968
     },
