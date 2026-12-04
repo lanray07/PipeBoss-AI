@@ -1,8 +1,5 @@
 name: Capture localized native review screens
 on:
-  push:
-    branches: [codex/global-release-readiness]
-    paths: [.github/workflows/localized-review-captures.yml]
   workflow_dispatch:
     inputs:
       translation_run:
@@ -26,6 +23,11 @@ on:
         description: JSON array of space-separated capture batches
         type: string
         default: '["en fr es de it pt-BR","nl pl ar hi ja ko","zh-Hans zh-Hant tr id sv"]'
+      devices:
+        description: Capture both devices, or retry only the missing device
+        type: choice
+        options: [all, iPhone, iPad]
+        default: all
 permissions:
   contents: read
   actions: read
@@ -36,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [iPhone, iPad]
+        device: ${{ fromJSON(inputs.devices == 'iPhone' && '["iPhone"]' || inputs.devices == 'iPad' && '["iPad"]' || '["iPhone","iPad"]') }}
         batch: ${{ fromJSON(inputs.batches || '["en fr es de it pt-BR","nl pl ar hi ja ko","zh-Hans zh-Hant tr id sv"]') }}
     env:
       PIPEBOSS_SIMULATOR_RUNTIME: '26.2'

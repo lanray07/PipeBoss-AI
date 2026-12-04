@@ -22,7 +22,10 @@ def gh_json(*args):
     return json.loads(subprocess.check_output(['gh', *args], text=True, encoding='utf-8'))
 
 
-def collect(run, output, cache, require_complete=False, languages=None, screens=None, job_indices=None, batches=None):
+def collect(run, output, cache, require_complete=False, languages=None, screens=None, job_indices=None, batches=None, devices=None):
+    devices = devices or ['iPhone', 'iPad']
+    if len(set(devices)) != len(devices) or not set(devices) <= {'iPhone', 'iPad'}:
+        raise ValueError('Unknown or duplicate capture device')
     batches = batches or BATCHES
     if not batches or any(not batch.split() or not set(batch.split()) <= LANGUAGES for batch in batches):
         raise ValueError('Unknown or empty capture batch')
@@ -37,11 +40,11 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
     expected_paths = None
     indices = set(job_indices) if job_indices is not None else None
     if indices is not None:
-        if not indices or not indices <= set(range(len(batches) * 2)):
+        if not indices or not indices <= set(range(len(batches) * len(devices))):
             raise ValueError('Unknown capture matrix job index')
         expected_paths = set()
         for index in sorted(indices):
-            device = 'iPhone' if index < len(batches) else 'iPad'
+            device = devices[index // len(batches)]
             batch = batches[index % len(batches)]
             name = f'review ({device}, {batch})'
             job = next((job for job in state.get('jobs', []) if job['name'] == name), None)
@@ -64,7 +67,7 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
             continue
         if indices is not None and int(match[2]) not in indices:
             continue
-        if indices is not None and match[1] != ('iPhone' if int(match[2]) < len(batches) else 'iPad'):
+        if indices is not None and match[1] != devices[int(match[2]) // len(batches)]:
             raise ValueError('Capture artifact device does not match its matrix job')
         if artifact['expired']:
             raise ValueError('A required capture artifact has expired')
@@ -78,7 +81,7 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
     records = {}
     for image in (image for directory in directories for image in directory.glob('LocalizedReview/*/*/*.png')):
         language, device, screen = image.parts[-3], image.parts[-2], image.stem
-        if language not in requested or device not in {'iPhone', 'iPad'} or screen not in requested_screens:
+        if language not in requested or device not in devices or screen not in requested_screens:
             raise ValueError(f'Unexpected capture location: {image}')
         proof_path = image.with_suffix('.json')
         proof = json.loads(proof_path.read_text(encoding='utf-8'))
@@ -106,9 +109,10 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
               'workflowConclusion': state['conclusion'], 'reviewOnly': True,
               'requestedLanguages': sorted(requested),
               'requestedScreens': sorted(requested_screens),
+              'requestedDevices': devices,
               'verificationScope': 'selected-successful-jobs' if indices is not None else 'whole-workflow',
               'selectedSuccessfulJobs': selected_jobs,
-              'nativeCaptures': len(records), 'expectedCaptures': len(expected_paths) if expected_paths is not None else len(requested) * len(requested_screens) * 2,
+              'nativeCaptures': len(records), 'expectedCaptures': len(expected_paths) if expected_paths is not None else len(requested) * len(requested_screens) * len(devices),
               'captures': records}
     frames_complete = ({Path(name).as_posix() for name in records} == expected_paths
                        if expected_paths is not None else len(records) == report['expectedCaptures'])
@@ -131,7 +135,8 @@ if __name__ == '__main__':
     parser.add_argument('--screens', nargs='+')
     parser.add_argument('--job-indices', type=int, nargs='+', help='Verify only these successful matrix jobs; preserve the overall workflow status')
     parser.add_argument('--batches', nargs='+', help='Exact space-separated batch strings used by this run; omit for original matrix')
+    parser.add_argument('--devices', nargs='+', choices=['iPhone', 'iPad'])
     args = parser.parse_args()
     if not args.run.isdigit():
         raise ValueError('A numeric workflow run is required')
-    print(json.dumps(collect(args.run, args.output.resolve(), args.cache.resolve(), args.require_complete, args.languages, args.screens, args.job_indices, args.batches)))
+    print(json.dumps(collect(args.run, args.output.resolve(), args.cache.resolve(), args.require_complete, args.languages, args.screens, args.job_indices, args.batches, args.devices)))
