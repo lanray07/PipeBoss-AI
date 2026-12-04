@@ -54,8 +54,13 @@ def main():
         if not job['name'].startswith('translate (') or job['status'] != 'completed':
             continue
         locale = job['name'][len('translate ('):-1]
-        log = subprocess.check_output(['gh', 'run', 'view', args.run, '--job', str(job['databaseId']), '--log'], encoding='utf-8')
-        draft = extract(log, locale)
+        log = subprocess.check_output(['gh', 'api', f"repos/lanray07/PipeBoss-AI/actions/jobs/{job['databaseId']}/logs"], encoding='utf-8')
+        try:
+            draft = extract(log, locale)
+        except ValueError:
+            if job['conclusion'] == 'success': raise
+            results.append({'locale': locale, 'entries': 0, 'complete': False, 'jobConclusion': job['conclusion']})
+            continue
         complete = len(draft['entries']) == len(localize.read(localize.MANIFEST)['entries']) and bool(draft.get('marketing'))
         if complete and job['conclusion'] != 'success':
             raise ValueError('A failed job cannot certify a complete translation run')

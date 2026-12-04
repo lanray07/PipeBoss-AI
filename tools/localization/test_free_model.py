@@ -25,6 +25,12 @@ class FreeTranslationTests(unittest.TestCase):
     def test_localized_digits_and_grouping_restore_the_original_token(self):
         _, literals = free_model.protect('Level {level}')
         self.assertEqual(free_model.restore('স্তর ৯৯১,০০১', literals), 'স্তর {level}')
+        self.assertEqual(free_model.restore('Razina 991.001', literals), 'Razina {level}')
+
+    def test_dynamic_price_and_counter_templates_keep_every_value(self):
+        for locale in free_model.LOCALES:
+            for source, target in free_model.TEMPLATES[locale].items():
+                localize.validate_translation(source, target)
 
     def test_logs_roundtrip_and_tamper_detection(self):
         source = 'Level {level}'

@@ -27,6 +27,10 @@ NORMALIZATIONS = {
 }
 FOOTER = 'Educational simulation. Pro shown; subscription required.'
 NORMALIZATIONS[FOOTER] = 'Educational simulation. Pro subscription version shown. Requires a subscription.'
+TEMPLATE_SOURCES = ['{correct} of {count} decisions correct',
+                    '{count} {unit} free, then {price}. Auto-renews until cancelled.']
+TEMPLATES = {locale: dict(zip(TEMPLATE_SOURCES, values)) for locale, values in
+             localize.read(Path(__file__).with_name('free-template-drafts.json')).items()}
 
 
 def download_model(directory):
@@ -64,7 +68,7 @@ def protect(source):
 def restore(target, literals):
     for marker, literal in literals:
         matches = []
-        for match in re.finditer(r'(?<!\d)\d(?:[\s,\u066c\u2009\u00a0]*\d){5}(?!\d)', target):
+        for match in re.finditer(r'(?<!\d)\d(?:[\s,.\u066c\u2009\u00a0]*\d){5}(?!\d)', target):
             digits = ''.join(str(unicodedata.decimal(c)) for c in match.group() if c.isdecimal())
             if digits == marker:
                 matches.append(match)
@@ -92,8 +96,12 @@ class Engine:
         special = {}
         active = []
         for index, source in enumerate(sources):
-            if source == '{career} - Level {level}':
+            if source in TEMPLATES[locale]:
+                special[index] = TEMPLATES[locale][source]
+            elif source == '{career} - Level {level}':
                 special[index] = '{career} - ' + self.translate(['Level {level}'], locale, masked)[0]
+            elif source == '{count} recorded attempts. This is simulation practice, not proof of professional competence.':
+                special[index] = self.translate(['Recorded attempts: {count}'], locale, masked)[0] + ' ' + self.translate(['This is simulation practice, not proof of professional competence.'], locale, masked)[0]
             elif source == '{message}\nSupport reference: {code}':
                 special[index] = '{message}\n' + self.translate(['Support reference: {code}'], locale, masked)[0]
             elif not re.search(r'[A-Za-z]', PROTECTED.sub('', source)):
@@ -156,7 +164,7 @@ def generate(engine, locale):
             entries[source] = {'translation': target, 'sourceHash': localize.signature(source),
                                'reviewed': False, 'safetyReviewed': False,
                                'requiresSafetyReview': manifest[source]['requiresSafetyReview'],
-                               'translationEngine': 'MADLAD-400-3B-MT-int8'}
+                               'translationEngine': 'Codex unreviewed template draft' if source in TEMPLATES[locale] else 'MADLAD-400-3B-MT-int8'}
             if source in NORMALIZATIONS:
                 entries[source]['normalizedEnglishInput'] = NORMALIZATIONS[source]
         localize.write(path, draft)
