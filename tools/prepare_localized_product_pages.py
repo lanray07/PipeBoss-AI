@@ -21,6 +21,8 @@ NATIVE = {
     'ar-SA': 'ar', 'hi': 'hi', 'ja': 'ja', 'ko': 'ko', 'zh-Hans': 'zh-Hans',
     'zh-Hant': 'zh-Hant', 'tr': 'tr', 'id': 'id', 'sv': 'sv',
 }
+NATIVE.update({key: value['nativeLanguage'] for key, value in
+               json.loads((ROOT / 'tools/additional-store-locales.json').read_text(encoding='utf-8')).items()})
 SCREENS = ['dashboard', 'diagnosis', 'tools', 'result']
 STORE_ALIASES = {'bn': 'bn-BD', 'gu': 'gu-IN', 'kn': 'kn-IN', 'ml': 'ml-IN',
                  'mr': 'mr-IN', 'or': 'or-IN', 'pa': 'pa-IN', 'sl': 'sl-SI',
@@ -71,9 +73,10 @@ def build_plan(captions, asset_root):
               'locales': []}
     for locale, copy in captions.items():
         language = NATIVE.get(locale)
+        has_translation = language == 'en' or (ROOT / 'AppStoreAssets/LocalizationCandidates/2026-12-04' / f'{language}.json').exists()
         manifest = asset_root / f'manifest-{locale}.json'
         entry = {'locale': STORE_ALIASES.get(locale, locale), 'nativeLanguage': language,
-                 'status': 'native-captures-pending' if language else 'app-localization-not-yet-prepared',
+                 'status': 'native-captures-pending' if language and has_translation else 'app-localization-not-yet-prepared',
                  'uploadEligible': False, 'pages': []}
         if manifest.exists():
             if not language:

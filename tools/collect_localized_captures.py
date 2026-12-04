@@ -8,11 +8,13 @@ import re
 import shutil
 import subprocess
 import uuid
+from localization.localize import TARGETS
 
 REPO = 'lanray07/PipeBoss-AI'
 SCREENS = {'dashboard', 'diagnosis', 'result', 'skills', 'tools', 'learning'}
 LANGUAGES = {'en', 'fr', 'es', 'de', 'it', 'pt-BR', 'nl', 'pl', 'ar', 'hi',
              'ja', 'ko', 'zh-Hans', 'zh-Hant', 'tr', 'id', 'sv'}
+LANGUAGES.update(TARGETS)
 BATCHES = ['en fr es de it pt-BR', 'nl pl ar hi ja ko', 'zh-Hans zh-Hant tr id sv']
 
 
@@ -20,7 +22,10 @@ def gh_json(*args):
     return json.loads(subprocess.check_output(['gh', *args], text=True, encoding='utf-8'))
 
 
-def collect(run, output, cache, require_complete=False, languages=None, screens=None, job_indices=None):
+def collect(run, output, cache, require_complete=False, languages=None, screens=None, job_indices=None, batches=None):
+    batches = batches or BATCHES
+    if not batches or any(not batch.split() or not set(batch.split()) <= LANGUAGES for batch in batches):
+        raise ValueError('Unknown or empty capture batch')
     requested = set(languages or LANGUAGES)
     if not requested or not requested <= LANGUAGES:
         raise ValueError('Unknown requested native language')
@@ -32,12 +37,12 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
     expected_paths = None
     indices = set(job_indices) if job_indices is not None else None
     if indices is not None:
-        if not indices or not indices <= set(range(6)):
+        if not indices or not indices <= set(range(len(batches) * 2)):
             raise ValueError('Unknown capture matrix job index')
         expected_paths = set()
         for index in sorted(indices):
-            device = 'iPhone' if index < 3 else 'iPad'
-            batch = BATCHES[index % 3]
+            device = 'iPhone' if index < len(batches) else 'iPad'
+            batch = batches[index % len(batches)]
             name = f'review ({device}, {batch})'
             job = next((job for job in state.get('jobs', []) if job['name'] == name), None)
             if not job or job['conclusion'] != 'success':
@@ -54,12 +59,12 @@ def collect(run, output, cache, require_complete=False, languages=None, screens=
     listing = gh_json('api', f'repos/{REPO}/actions/runs/{run}/artifacts?per_page=100')
     directories = []
     for artifact in listing['artifacts']:
-        match = re.fullmatch(r'localized-native-review-(iPhone|iPad)-([0-5])', artifact['name'])
+        match = re.fullmatch(r'localized-native-review-(iPhone|iPad)-(\d+)', artifact['name'])
         if not match:
             continue
         if indices is not None and int(match[2]) not in indices:
             continue
-        if indices is not None and match[1] != ('iPhone' if int(match[2]) < 3 else 'iPad'):
+        if indices is not None and match[1] != ('iPhone' if int(match[2]) < len(batches) else 'iPad'):
             raise ValueError('Capture artifact device does not match its matrix job')
         if artifact['expired']:
             raise ValueError('A required capture artifact has expired')
@@ -125,7 +130,8 @@ if __name__ == '__main__':
     parser.add_argument('--languages', nargs='+')
     parser.add_argument('--screens', nargs='+')
     parser.add_argument('--job-indices', type=int, nargs='+', help='Verify only these successful matrix jobs; preserve the overall workflow status')
+    parser.add_argument('--batches', nargs='+', help='Exact space-separated batch strings used by this run; omit for original matrix')
     args = parser.parse_args()
     if not args.run.isdigit():
         raise ValueError('A numeric workflow run is required')
-    print(json.dumps(collect(args.run, args.output.resolve(), args.cache.resolve(), args.require_complete, args.languages, args.screens, args.job_indices)))
+    print(json.dumps(collect(args.run, args.output.resolve(), args.cache.resolve(), args.require_complete, args.languages, args.screens, args.job_indices, args.batches)))

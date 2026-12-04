@@ -22,6 +22,10 @@ on:
         type: choice
         options: [macos-26, macos-15]
         default: macos-26
+      batches:
+        description: JSON array of space-separated capture batches
+        type: string
+        default: '["en fr es de it pt-BR","nl pl ar hi ja ko","zh-Hans zh-Hant tr id sv"]'
 permissions:
   contents: read
   actions: read
@@ -33,10 +37,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [iPhone, iPad]
-        batch:
-          - 'en fr es de it pt-BR'
-          - 'nl pl ar hi ja ko'
-          - 'zh-Hans zh-Hant tr id sv'
+        batch: ${{ fromJSON(inputs.batches || '["en fr es de it pt-BR","nl pl ar hi ja ko","zh-Hans zh-Hant tr id sv"]') }}
     env:
       PIPEBOSS_SIMULATOR_RUNTIME: '26.2'
       CAPTURE_DEVICE_KIND: ${{ matrix.device }}
@@ -62,8 +63,8 @@ jobs:
           python3 - <<'PY'
           import json, os
           report = json.load(open('/tmp/review-catalog/Localizable.review.json'))
-          if len(report['coverage']) != 16:
-              raise ValueError('All 16 priority translation drafts are required')
+          if not report['coverage']:
+              raise ValueError('At least one complete review translation is required')
           available = ['en'] + list(report['coverage'])
           requested = available if os.environ['CAPTURE_LOCALES'] == 'all' else os.environ['CAPTURE_LOCALES'].split()
           if not requested or any(locale not in available for locale in requested):

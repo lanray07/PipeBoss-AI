@@ -11,6 +11,8 @@ $languageMap = @{
     'tr'='tr'; 'id'='id'; 'sv'='sv'
 }
 $completed = [Collections.Generic.List[string]]::new()
+$additional = Get-Content -LiteralPath "$PSScriptRoot/additional-store-locales.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($property in $additional.PSObject.Properties) { $languageMap[$property.Name] = $property.Value.nativeLanguage }
 $pending = [Collections.Generic.List[string]]::new()
 foreach ($locale in ($languageMap.Keys | Sort-Object)) {
     $language = $languageMap[$locale]

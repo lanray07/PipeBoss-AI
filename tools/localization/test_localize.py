@@ -45,6 +45,25 @@ class TranslationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             localize.validate_translation("Level {level}", "Nivel {nivel}")
 
+    def test_committed_editorial_correction_wins_over_cached_draft(self):
+        source = 'Level {level}'
+        row = {'sourceHash': localize.signature(source), 'translation': 'Cached {level}',
+               'reviewed': False, 'safetyReviewed': False}
+        localize.write(self.root / 'tools/localization/drafts/fr.json', {'locale': 'fr', 'entries': {source: row}})
+        corrected = {**row, 'translation': 'Niveau {level}'}
+        localize.write(self.root / localize.CANDIDATE_DIRECTORY / 'fr.json', {'locale': 'fr', 'entries': {source: corrected}})
+        self.assertEqual(localize.existing_entries('fr')[source]['translation'], 'Niveau {level}')
+
+    def test_remaining_run_budget_skips_committed_candidates(self):
+        from plan_translation_run import estimate
+        source = 'Level {level}'
+        row = {'sourceHash': localize.signature(source), 'translation': 'Niveau {level}',
+               'reviewed': False, 'safetyReviewed': False}
+        localize.write(self.root / localize.CANDIDATE_DIRECTORY / 'fr.json', {'locale': 'fr', 'entries': {source: row}})
+        self.assertEqual(estimate(['fr']), len('Isolate before repair.'))
+        with self.assertRaises(ValueError):
+            estimate(['fr', 'fr'])
+
     def test_brand_and_links(self):
         with self.assertRaises(ValueError):
             localize.validate_translation("PipeBoss Pro", "Otro producto")

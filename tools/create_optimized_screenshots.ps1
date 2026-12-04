@@ -34,7 +34,14 @@ if ($LocalizedCaptureRoot) {
         'sv'='Utbildningssimulering. Pro visas; prenumeration krävs.'
     }
     $nativeLanguage = $languageMap[$OnlyLocale]
+    $additional = Get-Content -LiteralPath "$PSScriptRoot/additional-store-locales.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($property in $additional.PSObject.Properties) {
+        $languageMap[$property.Name] = $property.Value.nativeLanguage
+        if ($property.Value.footer) { $footers[$property.Value.nativeLanguage] = $property.Value.footer }
+    }
+    $nativeLanguage = $languageMap[$OnlyLocale]
     if (-not $nativeLanguage) { throw "No native localized capture mapping for $OnlyLocale; English fallback is forbidden." }
+    if (-not $footers[$nativeLanguage]) { throw "Localized Pro disclosure is still required for $OnlyLocale" }
     $sourceRoot = Join-Path $LocalizedCaptureRoot $nativeLanguage
     $outputRoot = if ($ReviewOutputRoot) { $ReviewOutputRoot } else { Join-Path $root 'DerivedData/GlobalRelease/OptimizedReview' }
 }
@@ -80,6 +87,7 @@ foreach ($property in $captions.PSObject.Properties) {
         '^hi$' { 'Nirmala UI'; break }
         default { 'Segoe UI' }
     }
+    if ($LocalizedCaptureRoot -and $additional.$locale) { $captionFont = $additional.$locale.font }
     $fontCheck = [Drawing.Font]::new($captionFont, 12)
     if ($fontCheck.Name -ne $captionFont) { $fontCheck.Dispose(); throw "Required caption font is unavailable: $captionFont" }
     $fontCheck.Dispose()
