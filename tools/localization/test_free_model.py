@@ -32,6 +32,24 @@ class FreeTranslationTests(unittest.TestCase):
             for source, target in free_model.TEMPLATES[locale].items():
                 localize.validate_translation(source, target)
 
+    def test_model_literal_failure_composes_all_prose_without_english_fallback(self):
+        class SP:
+            def encode(self, text, out_type): return [text]
+            def decode(self, tokens): return tokens[0]
+        class Translator:
+            def translate_batch(self, tokens, **kwargs):
+                from types import SimpleNamespace
+                values=[]
+                for row in tokens:
+                    text=row[0].split('> ',1)[1]
+                    value='Koulutus' if text=='is for training.' else 'Koulutus Pro Pro'
+                    values.append(SimpleNamespace(hypotheses=[[value]]))
+                return values
+        engine=free_model.Engine.__new__(free_model.Engine)
+        engine.sp=SP();engine.translator=Translator();engine.vocabulary={'<2fi>'}
+        self.assertEqual(engine.translate(['PipeBoss AI is for training.'],'fi'),
+                         ['PipeBoss AI Koulutus'])
+
     def test_logs_roundtrip_and_tamper_detection(self):
         source = 'Level {level}'
         draft = {'locale': 'kn', 'entries': {source: {

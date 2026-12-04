@@ -5,6 +5,12 @@ import crypto from 'node:crypto';
 const localizedDrafts = process.env.CPP_LOCALIZED_DRAFTS === 'true';
 const root = localizedDrafts ? 'AppStoreAssets/CustomProductPages/NativeLocalizedDraft-2026-12-04' : 'AppStoreAssets/CustomProductPages/NativeEnglish-2026-12-04';
 const pkg = JSON.parse(await fs.readFile(`${root}/package.json`, 'utf8'));
+const requestedLocales = (process.env.CPP_LOCALES ?? '').split(',').map(value=>value.trim()).filter(Boolean);
+if(requestedLocales.some(locale=>!pkg.locales.includes(locale))) throw Error('Requested locale is outside the validated package');
+if(requestedLocales.length) {
+  pkg.locales=pkg.locales.filter(locale=>requestedLocales.includes(locale));
+  pkg.assets=pkg.assets.filter(row=>row.locales.some(locale=>pkg.locales.includes(locale)));
+}
 const apply = process.env.CPP_NATIVE_APPLY === 'true';
 const privateKey = Buffer.from(process.env.APP_STORE_CONNECT_API_KEY_BASE64 ?? '', 'base64').toString();
 const appId = '6767889535';
@@ -16,7 +22,7 @@ const expected = new Map([
 const groups = {'APP_IPHONE_65':'IPHONE_FACE_ID_LARGE_PROFILE', 'APP_IPHONE_67':'IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE', 'APP_IPAD_PRO_3GEN_129':'IPAD_13_PROFILE'};
 const relation = (type,id) => ({data:{type,id}});
 const report = {draftOnly:true, submitted:false, apply, nativeLanguage:pkg.nativeLanguage,
-  translationReviewRequired:localizedDrafts, releaseEligible:false, duoUpdated:false, images:[], pages:[]};
+  locales:pkg.locales, translationReviewRequired:localizedDrafts, releaseEligible:false, duoUpdated:false, images:[], pages:[]};
 let libraryImages;
 function reviewImage(row) {
   const matches=libraryImages.filter(image=>image.attributes.fileName===row.fileName && image.attributes.fileSize===row.fileSize);
