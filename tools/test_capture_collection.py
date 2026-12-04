@@ -65,6 +65,23 @@ class CaptureCollectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'separate output directory'):
             self.invoke()
 
+    def test_successful_selected_job_can_be_collected_without_hiding_other_workflow_failure(self):
+        state = {'status': 'completed', 'conclusion': 'failure', 'headSha': 'source', 'jobs': [
+            {'name': 'review (iPhone, en fr es de it pt-BR)', 'databaseId': 42, 'conclusion': 'success'}]}
+        with patch('collect_localized_captures.gh_json', side_effect=[state, {'artifacts': self.artifacts}]):
+            result = collect('123', self.output, self.cache, True, ['fr'], ['tools'], [0])
+        self.assertEqual(result['nativeCaptures'], 1)
+        self.assertEqual(result['workflowConclusion'], 'failure')
+        self.assertEqual(result['captureVerification'], 'complete')
+        self.assertEqual(result['selectedSuccessfulJobs'][0]['id'], 42)
+
+    def test_selected_job_must_actually_have_passed(self):
+        state = {'status': 'completed', 'conclusion': 'failure', 'headSha': 'source', 'jobs': [
+            {'name': 'review (iPhone, en fr es de it pt-BR)', 'conclusion': 'failure'}]}
+        with patch('collect_localized_captures.gh_json', return_value=state):
+            with self.assertRaisesRegex(ValueError, 'Selected capture job has not passed'):
+                collect('123', self.output, self.cache, True, ['fr'], ['tools'], [0])
+
 
 if __name__ == '__main__':
     unittest.main()

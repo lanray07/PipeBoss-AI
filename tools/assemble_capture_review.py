@@ -11,9 +11,16 @@ def assemble(sources, output):
     runs = []
     for source in sources:
         report = json.loads((source / 'capture-provenance.json').read_text(encoding='utf-8'))
-        if report['workflowConclusion'] != 'success' or report['nativeCaptures'] != report['expectedCaptures']:
+        selected_jobs_passed = (report.get('verificationScope') == 'selected-successful-jobs'
+                                and report.get('captureVerification') == 'complete'
+                                and bool(report.get('selectedSuccessfulJobs'))
+                                and all(job['conclusion'] == 'success' for job in report['selectedSuccessfulJobs']))
+        if (report['workflowConclusion'] != 'success' and not selected_jobs_passed) or report['nativeCaptures'] != report['expectedCaptures']:
             raise ValueError('Every input capture run must be complete and successful')
-        runs.append({'run': report['run'], 'sourceCommit': report['sourceCommit']})
+        runs.append({'run': report['run'], 'sourceCommit': report['sourceCommit'],
+                     'workflowConclusion': report['workflowConclusion'],
+                     'verificationScope': report.get('verificationScope', 'whole-workflow'),
+                     'selectedSuccessfulJobs': report.get('selectedSuccessfulJobs', [])})
         for name, record in report['captures'].items():
             relative = Path(name.replace('\\', '/'))
             if len(relative.parts) != 3 or '..' in relative.parts or relative.is_absolute():

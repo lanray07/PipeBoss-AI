@@ -55,6 +55,22 @@ class CaptureAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'complete and successful'):
             assemble([base], self.root / 'assembled')
 
+    def test_job_scoped_collection_preserves_infrastructure_failure_and_requires_passed_jobs(self):
+        source = self.run_fixture('selected', {'tools': b'corrected'})
+        report_path = source / 'capture-provenance.json'
+        report = json.loads(report_path.read_text())
+        report.update({'workflowConclusion': 'failure', 'verificationScope': 'selected-successful-jobs',
+                       'captureVerification': 'complete', 'selectedSuccessfulJobs': [{'id': 42, 'conclusion': 'success'}]})
+        report_path.write_text(json.dumps(report))
+        output = self.root / 'assembled'
+        assemble([source], output)
+        provenance = json.loads((output / 'assembled-provenance.json').read_text())
+        self.assertEqual(provenance['runsInReplacementOrder'][0]['workflowConclusion'], 'failure')
+        report['selectedSuccessfulJobs'][0]['conclusion'] = 'failure'
+        report_path.write_text(json.dumps(report))
+        with self.assertRaisesRegex(ValueError, 'complete and successful'):
+            assemble([source], self.root / 'rejected')
+
 
 if __name__ == '__main__':
     unittest.main()
