@@ -1,4 +1,4 @@
-name: Inspect release and TestFlight builds
+name: Check release readiness without submission
 on:
   workflow_dispatch:
   push:
@@ -7,6 +7,18 @@ on:
 permissions:
   contents: read
 jobs:
+  foundation:
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile language preferences and run Foundation checks
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+          swiftc PipeBossAI/Core/Models.swift PipeBossAI/Core/TrainingProgress.swift PipeBossAI/Content/AppContent.swift PipeBossAI/Services/Localization.swift PipeBossAI/Services/Narration.swift tools/localization/tests/main.swift -o /tmp/test-release-foundation
+          /tmp/test-release-foundation
+          python3 -m unittest discover -s tools/localization -p 'test_*.py'
   inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 5

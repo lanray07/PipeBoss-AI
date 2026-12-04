@@ -72,21 +72,42 @@ final class LocalizationPreferences: ObservableObject {
     }
     private let defaults: UserDefaults
 
-    // Only bundled languages belong here; machine-translation drafts stay outside the app.
-    let languages = [
-        Language(id: "system", name: "Device language"),
+    // A registry entry is offered only when its translation is actually bundled.
+    // Machine-translation drafts outside the shipping catalog do not appear here.
+    private static let registry = [
         Language(id: "en", name: "English"),
-        Language(id: "es", name: "Español (beta)")
+        Language(id: "fr", name: "Français"),
+        Language(id: "es", name: "Español (beta)"),
+        Language(id: "de", name: "Deutsch"),
+        Language(id: "it", name: "Italiano"),
+        Language(id: "pt-BR", name: "Português (Brasil)"),
+        Language(id: "nl", name: "Nederlands"),
+        Language(id: "pl", name: "Polski"),
+        Language(id: "ar", name: "العربية"),
+        Language(id: "hi", name: "हिन्दी"),
+        Language(id: "ja", name: "日本語"),
+        Language(id: "ko", name: "한국어"),
+        Language(id: "zh-Hans", name: "简体中文"),
+        Language(id: "zh-Hant", name: "繁體中文"),
+        Language(id: "tr", name: "Türkçe"),
+        Language(id: "id", name: "Bahasa Indonesia"),
+        Language(id: "sv", name: "Svenska")
     ]
+
+    static func bundledLanguages(bundle: Bundle = .main) -> [Language] {
+        registry.filter { $0.id == "en" || bundle.localizations.contains($0.id) }
+    }
+
+    let languages = [Language(id: "system", name: "Device language")] + LocalizationPreferences.bundledLanguages()
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         let saved = defaults.string(forKey: L10n.preferenceKey) ?? "system"
-        self.selection = ["system", "en", "es"].contains(saved) ? saved : "system"
+        self.selection = (["system"] + Self.bundledLanguages().map(\.id)).contains(saved) ? saved : "system"
     }
 
     var language: String {
-        L10n.language(for: selection, preferred: Locale.preferredLanguages, available: ["en", "es"])
+        L10n.language(for: selection, preferred: Locale.preferredLanguages, available: languages.map(\.id).filter { $0 != "system" })
     }
 
     var locale: Locale { Locale(identifier: language) }
