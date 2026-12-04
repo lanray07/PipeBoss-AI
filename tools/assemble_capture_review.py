@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 
 
-def assemble(sources, output):
+def assemble(sources, output, additional_languages=None, additional_screens=None):
     selected = {}
     runs = []
     for source in sources:
@@ -33,9 +33,18 @@ def assemble(sources, output):
                 raise ValueError('Capture proof changed after collection')
             selected[relative.as_posix()] = {'image': image, 'record': record,
                                            'run': report['run'], 'sourceCommit': report['sourceCommit']}
-    # A correction run may replace only captures already present in the complete base.
+    # Expansion must name its exact additional language/screen coverage explicitly.
     base = json.loads((sources[0] / 'capture-provenance.json').read_text(encoding='utf-8'))
-    if len(selected) != base['expectedCaptures']:
+    expected = {name.replace('\\', '/') for name in base['captures']}
+    if additional_languages:
+        screens = set(additional_screens or ['dashboard', 'diagnosis', 'tools', 'result'])
+        if not screens <= {'dashboard', 'diagnosis', 'tools', 'result', 'skills', 'learning'}:
+            raise ValueError('Unknown additional capture screen')
+        if any(not language or '/' in language or '\\' in language or language == '..' for language in additional_languages):
+            raise ValueError('Invalid additional language')
+        expected.update(f'{language}/{device}/{screen}.png' for language in additional_languages
+                        for device in ['iPhone', 'iPad'] for screen in screens)
+    if set(selected) != expected:
         raise ValueError('Correction run added captures outside the base language/screen coverage')
     proof_manifest = {}
     for name, row in selected.items():
@@ -54,5 +63,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources', nargs='+', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--additional-languages', nargs='+')
+    parser.add_argument('--additional-screens', nargs='+')
     args = parser.parse_args()
-    print(f'Assembled {assemble([p.resolve() for p in args.sources], args.output.resolve())} verified native captures')
+    print(f'Assembled {assemble([p.resolve() for p in args.sources], args.output.resolve(), args.additional_languages, args.additional_screens)} verified native captures')

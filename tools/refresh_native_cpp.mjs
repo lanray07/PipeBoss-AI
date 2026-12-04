@@ -108,13 +108,13 @@ try {
     // Check again immediately before each draft edit.
     const currentVersion=(await api(`/v1/appCustomProductPageVersions/${target.version.id}`)).data;
     if(currentVersion.attributes.state!=='PREPARE_FOR_SUBMISSION') throw Error('Page state changed during upload');
-    let placements=(await api(`/v1/appCustomProductPageLocalizations/${loc.id}/placements?sort=placementGroupPosition&limit=200`)).data;
+    let placements=(await api(`/v1/appCustomProductPageLocalizations/${loc.id}/placements?include=image&sort=placementGroupPosition&limit=200`)).data;
     for(const [display,group] of Object.entries(groups)) {
       const rows=spec.order.map(index=>pkg.assets.find(row=>row.displayType===display && Number(row.fileName.slice(0,2))===index));
       const ordered=[];
       for(const row of rows) {
         const image=images.get(row.path);
-        let placement=placements.find(p=>p.attributes.placementGroup===group && p.relationships.image?.data?.id===image.id);
+        let placement=placements.find(p=>p.attributes.placementGroup===group && p.relationships?.image?.data?.id===image.id);
         if(!placement) placement=(await api('/v1/appAssetLibraryPlacements','POST',{data:{type:'appAssetLibraryPlacements',attributes:{placementType:'APP_SCREENSHOT',placementGroup:group},relationships:{image:relation('appAssetLibraryImages',image.id),appCustomProductPageLocalization:relation('appCustomProductPageLocalizations',loc.id)}}})).data;
         ordered.push({type:'appAssetLibraryPlacements',id:placement.id});
       }
