@@ -12,6 +12,8 @@ if(requestedLocales.length) {
   pkg.assets=pkg.assets.filter(row=>row.locales.some(locale=>pkg.locales.includes(locale)));
 }
 const apply = process.env.CPP_NATIVE_APPLY === 'true';
+const verifyPlacements = process.env.CPP_VERIFY_PLACEMENTS === 'true';
+if(apply && verifyPlacements) throw Error('Choose mutation or read-only placement verification');
 const privateKey = Buffer.from(process.env.APP_STORE_CONNECT_API_KEY_BASE64 ?? '', 'base64').toString();
 const appId = '6767889535';
 const expected = new Map([
@@ -132,7 +134,31 @@ try {
     }
   }
   await save();
-  if(!apply) {console.log(JSON.stringify({readOnly:true,targets:targets.length,groups:report.pages[0]?.existingGroups}));process.exit(0);}
+  if(!apply) {
+    if(verifyPlacements) {
+      if(!localizedDrafts) throw Error('Read-only hash-name verification requires the localized review package');
+      for(const {spec,loc,placements} of targets) {
+        for(const [display,group] of Object.entries(groups)) {
+          const actual=placements.filter(p=>p.attributes.placementGroup===group && p.attributes.placementType==='APP_SCREENSHOT');
+          if(actual.length!==3) throw Error('Read-only verification found an incomplete screenshot group');
+          for(const [index,number] of spec.order.entries()) {
+            const row=pkg.assets.find(row=>row.locales.includes(loc.attributes.locale) && row.displayType===display && row.screenshotIndex===number);
+            const image=libraryImages.find(image=>image.id===actual[index].relationships?.image?.data?.id);
+            const usable=image && (['PREPARE_FOR_SUBMISSION','APPROVED'].includes(image.attributes.state) ||
+              image.attributes.state==='COMPLETE' && image.attributes.specId && image.attributes.imageAsset);
+            if(!usable || actual[index].attributes.stateDetails || image.attributes.fileName!==row.fileName ||
+                image.attributes.fileSize!==row.fileSize || image.attributes.imageAsset?.width!==row.width ||
+                image.attributes.imageAsset?.height!==row.height) throw Error('Read-only image identity/order verification failed');
+          }
+        }
+        if(loc.attributes.promotionalText!==spec.promotionalTextByLocale[loc.attributes.locale]) throw Error('Read-only promotional text verification failed');
+        Object.assign(report.pages.find(page=>page.localizationId===loc.id),{verified:true,nativeScreenshots:9});
+      }
+      report.readOnlyPlacementsVerified=true;
+      await save();
+    }
+    console.log(JSON.stringify({readOnly:true,targets:targets.length,placementsVerified:verifyPlacements,groups:report.pages[0]?.existingGroups}));process.exit(0);
+  }
   const images=new Map();
   for(const row of pkg.assets) {
     const image=await upload(row,library);
