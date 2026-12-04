@@ -128,9 +128,33 @@ class Engine:
             try:
                 target = restore(target, literals)
                 localize.validate_translation(source, target)
+                for literal in PROTECTED.findall(source):
+                    if source.count(literal) != target.count(literal):
+                        raise ValueError('Translation changed protected branding')
             except ValueError:
                 if masked:
-                    target = self.translate([source], locale, masked=False)[0]
+                    try:
+                        target = self.translate([source], locale, masked=False)[0]
+                    except ValueError:
+                        # Last-resort draft composition preserves every literal and all prose.
+                        # It may need grammatical editing; it never implies qualified review.
+                        pieces = re.split('(' + PROTECTED.pattern + ')', source)
+                        if not PROTECTED.search(source):
+                            raise
+                        prose = [piece.strip() for piece in pieces
+                                 if piece.strip() and not PROTECTED.fullmatch(piece)
+                                 and re.search(r'[A-Za-z]', piece)]
+                        translated = iter(self.translate(prose, locale))
+                        composed = []
+                        for piece in pieces:
+                            if piece.strip() in prose:
+                                value = next(translated)
+                                composed.append(piece[:len(piece)-len(piece.lstrip())] + value +
+                                                piece[len(piece.rstrip()):])
+                            else:
+                                composed.append(piece)
+                        target = ''.join(composed)
+                        localize.validate_translation(source, target)
                 else:
                     raise ValueError(f'{locale}: protected values were lost in {source!r}') from None
             for literal in PROTECTED.findall(source):
