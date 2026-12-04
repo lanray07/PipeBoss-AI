@@ -63,5 +63,18 @@
   "allPromotionalTextWithin170Characters": true,
   "translationsProfessionallyReviewed": false,
   "nativeDuoVerified": false,
-  "translatedScreenshotsUploadedToApple": false
+  "translatedScreenshotsUploadedToApple": true,
+  "appleDraftLocalesUpdated": 28,
+  "appleNativePlacementsVerified": 756,
+  "appleDraftState": "PREPARE_FOR_SUBMISSION",
+  "qualifiedTranslationReviewCompleted": false,
+  "automatedTestsPassed": 52,
+  "releaseEligible": false,
+  "remainingChecks": [
+    "Remaining 22 locale translations",
+    "Qualified language and plumbing-safety review",
+    "Matching translated release build",
+    "Native Duo validation",
+    "Unresolved Restore Purchases issue"
+  ]
 }

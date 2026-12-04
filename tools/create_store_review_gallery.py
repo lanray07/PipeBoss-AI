@@ -29,9 +29,9 @@ select{font:inherit;padding:10px;border:1px solid #afc6da;border-radius:7px;back
 figcaption{padding:12px;font-weight:650}img{display:block;width:100%;height:auto}a{color:#175c9d}#status{font-weight:650}
 @media(max-width:720px){body{padding:16px}#screens{grid-template-columns:1fr}}
 </style><header><h1>PipeBoss AI</h1><p>Localized screenshots · custom product page review</p></header>
-<p class="notice">Review assets only. Translated interfaces require language and plumbing-safety review and inclusion in the app release before these images can be uploaded. This gallery does not submit or publish anything.</p>
+<p class="notice">Review assets only. Technically verified non-Duo images may be staged in unsubmitted custom-page drafts. Translated interfaces require language and plumbing-safety review and inclusion in the app release before submission. This gallery does not submit or publish anything.</p>
 <p>__COVERAGE__</p>
-<div class="controls"><label>Store locale<select id="locale"></select></label><label>Page intent<select id="page"></select></label><label>Display<select id="display"></select></label></div>
+<div class="controls"><label for="locale">Store locale<select id="locale" aria-label="Store locale"></select></label><label for="page">Page intent<select id="page" aria-label="Page intent"></select></label><label for="display">Display<select id="display" aria-label="Display"></select></label></div>
 <p id="status" role="status"></p><main id="screens"></main>
 <h2>Promotional text draft</h2><p id="promo" dir="auto"></p>
 <script>
