@@ -14,25 +14,27 @@ while read -r kind udid; do
   for locale in $locales; do
     mkdir -p "$output/$locale/$kind"
     for screen in dashboard diagnosis result skills tools learning; do
-      started="$(date +%s)"
+      nonce="$(uuidgen)"
       if [ "$first" -eq 1 ]; then
-        xcrun simctl launch "$udid" com.pipebossai.app --capture-screen "$screen" --capture-language "$locale"
+        xcrun simctl launch "$udid" com.pipebossai.app --capture-screen "$screen" --capture-language "$locale" --capture-nonce "$nonce"
         first=0
       else
-        xcrun simctl openurl "$udid" "pipeboss-capture://screen?name=$screen&language=$locale"
+        xcrun simctl openurl "$udid" "pipeboss-capture://screen?name=$screen&language=$locale&nonce=$nonce"
       fi
       container="$(xcrun simctl get_app_container "$udid" com.pipebossai.app data)"
-      python3 - "$container/Documents/capture-proof.json" "$locale" "$screen" "$started" <<'PY'
+      python3 - "$container/Documents/capture-proof.json" "$locale" "$screen" "$nonce" <<'PY'
 import json, sys, time
 deadline = time.monotonic() + 25
 while True:
     try:
         proof = json.load(open(sys.argv[1]))
-        if proof['locale'] == sys.argv[2] and proof['screen'] == sys.argv[3] and proof['createdAt'] >= int(sys.argv[4]):
+        if proof['locale'] == sys.argv[2] and proof['screen'] == sys.argv[3] and proof.get('nonce') == sys.argv[4]:
             break
     except (OSError, ValueError):
         pass
     if time.monotonic() >= deadline:
+        print('Expected capture:', sys.argv[2:])
+        print('Observed capture:', proof if 'proof' in locals() else 'missing')
         raise RuntimeError('Capture did not render the requested locale and screen')
     time.sleep(0.25)
 assert sys.argv[2] == 'en' or proof['localizedSkillsTitle'] != 'Your Skills', 'English fallback in localized capture'

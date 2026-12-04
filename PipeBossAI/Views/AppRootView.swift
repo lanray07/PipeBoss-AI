@@ -15,7 +15,7 @@ struct AppRootView: View {
     @StateObject private var localization = LocalizationPreferences()
     @StateObject private var narration = Narration()
     #if DEBUG
-    @State private var captureOverride: (screen: String, language: String)?
+    @State private var captureOverride: (screen: String, language: String, nonce: String)?
     #endif
 
     var body: some View {
@@ -90,13 +90,22 @@ struct AppRootView: View {
 
     private var captureIdentity: String {
         #if DEBUG
-        return "\(captureScreen ?? "application")|\(appLocale.identifier)"
+        return "\(captureScreen ?? "application")|\(appLocale.identifier)|\(captureNonce)"
         #else
         return "application"
         #endif
     }
 
     #if DEBUG
+    private var captureNonce: String {
+        if let captureOverride { return captureOverride.nonce }
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "--capture-nonce"), arguments.indices.contains(index + 1) {
+            return arguments[index + 1]
+        }
+        return "launch"
+    }
+
     private var captureScreen: String? {
         if let captureOverride { return captureOverride.screen }
         let arguments = ProcessInfo.processInfo.arguments
@@ -111,14 +120,17 @@ struct AppRootView: View {
               let screen = query.first(where: { $0.name == "name" })?.value,
               ["dashboard", "diagnosis", "result", "skills", "tools", "learning"].contains(screen),
               let language = query.first(where: { $0.name == "language" })?.value,
-              Bundle.main.localizations.contains(language) else { return }
-        captureOverride = (screen, language)
+              Bundle.main.localizations.contains(language),
+              let nonce = query.first(where: { $0.name == "nonce" })?.value,
+              UUID(uuidString: nonce) != nil else { return }
+        captureOverride = (screen, language, nonce)
     }
 
     private func writeCaptureProof() {
         guard let screen = captureScreen,
               let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
         let proof: [String: Any] = ["screen": screen, "locale": appLocale.identifier,
+                                    "nonce": captureNonce,
                                     "createdAt": Date().timeIntervalSince1970,
                                     "localizedSkillsTitle": L10n.text(AppContent.copy.training.title, language: appLocale.identifier)]
         if let data = try? JSONSerialization.data(withJSONObject: proof) {

@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DRAFT_RUN: ${{ inputs.translation_run || 'repository' }}
-          CAPTURE_LOCALES: ${{ inputs.locales || 'all' }}
+          CAPTURE_LOCALES: ${{ inputs.locales || 'en fr ar' }}
         run: |
           set -euo pipefail
           if [ "$DRAFT_RUN" = repository ]; then
