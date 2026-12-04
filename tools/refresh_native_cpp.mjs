@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const root = 'AppStoreAssets/CustomProductPages/NativeEnglish-2026-12-04';
+const localizedDrafts = process.env.CPP_LOCALIZED_DRAFTS === 'true';
+const root = localizedDrafts ? 'AppStoreAssets/CustomProductPages/NativeLocalizedDraft-2026-12-04' : 'AppStoreAssets/CustomProductPages/NativeEnglish-2026-12-04';
 const pkg = JSON.parse(await fs.readFile(`${root}/package.json`, 'utf8'));
 const apply = process.env.CPP_NATIVE_APPLY === 'true';
 const privateKey = Buffer.from(process.env.APP_STORE_CONNECT_API_KEY_BASE64 ?? '', 'base64').toString();
@@ -14,7 +15,9 @@ const expected = new Map([
 ]);
 const groups = {'APP_IPHONE_65':'IPHONE_FACE_ID_LARGE_PROFILE', 'APP_IPHONE_67':'IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE', 'APP_IPAD_PRO_3GEN_129':'IPAD_13_PROFILE'};
 const relation = (type,id) => ({data:{type,id}});
-const report = {draftOnly:true, submitted:false, apply, nativeLanguage:'en', duoUpdated:false, images:[], pages:[]};
+const report = {draftOnly:true, submitted:false, apply, nativeLanguage:pkg.nativeLanguage,
+  translationReviewRequired:localizedDrafts, releaseEligible:false, duoUpdated:false, images:[], pages:[]};
+let libraryImages;
 const out = 'AppStoreAssets/CustomProductPages/native-refresh-report.json';
 const save = () => fs.writeFile(out,JSON.stringify(report,null,2));
 function token() {
@@ -51,6 +54,11 @@ async function ready(image) {
   throw Error('Image processing did not finish within the bounded wait');
 }
 async function upload(row, library) {
+  if (localizedDrafts) {
+    const image=libraryImages.find(image=>image.attributes.fileName===row.fileName && image.attributes.fileSize===row.fileSize && image.attributes.state!=='FAILED');
+    if(!image) throw Error(`Verified review image has not finished uploading: ${row.fileName}`);
+    return ready(image);
+  }
   const referenceName=`native-en-${row.sha256}`;
   const existing=await list(`/v1/appAssetLibraries/${library}/images?filter[referenceName]=${encodeURIComponent(referenceName)}&limit=200`);
   const match=existing.find(image=>image.attributes.referenceName===referenceName && ['PREPARE_FOR_SUBMISSION','APPROVED'].includes(image.attributes.state));
@@ -67,13 +75,27 @@ async function upload(row, library) {
   return ready(image);
 }
 try {
-  if(pkg.nativeLanguage!=='en' || pkg.duoIncluded || pkg.assets.length<12 || pkg.assets.length>48 || pkg.locales.some(locale=>!['en-GB','en-US','en-CA','en-AU'].includes(locale))) throw Error('Package exceeds validated English native scope');
+  if(pkg.duoIncluded || pkg.assets.length<12) throw Error('Invalid native package scope');
+  if(localizedDrafts) {
+    if(!pkg.reviewOnly || !pkg.libraryOnly || pkg.releaseEligible || pkg.nativeLanguage!=='multiple' || pkg.locales.some(locale=>locale.startsWith('en-'))) throw Error('Translated assets must stay in unsubmitted review drafts');
+  } else if(pkg.nativeLanguage!=='en' || pkg.assets.length>48 || pkg.locales.some(locale=>!['en-GB','en-US','en-CA','en-AU'].includes(locale))) throw Error('Package exceeds validated English native scope');
   for(const row of pkg.assets) {
     if(!groups[row.displayType] || path.isAbsolute(row.path) || row.path.split(/[\\/]/).includes('..')) throw Error('Invalid package path or display');
-    const data=await fs.readFile(path.join(root,row.path));
-    if(data.subarray(0,8).toString('hex')!=='89504e470d0a1a0a' || data.readUInt32BE(16)!==row.width || data.readUInt32BE(20)!==row.height || data[25]!==2 || crypto.createHash('sha256').update(data).digest('hex')!==row.sha256) throw Error('Package asset verification failed');
+    if(localizedDrafts) {
+      if(row.fileName!==`native-review-${row.sha256}.png` || !/^[a-f0-9]{64}$/.test(row.sha256) || !row.nativeLanguage) throw Error('Invalid localized upload identity');
+    } else {
+      const data=await fs.readFile(path.join(root,row.path));
+      if(data.subarray(0,8).toString('hex')!=='89504e470d0a1a0a' || data.readUInt32BE(16)!==row.width || data.readUInt32BE(20)!==row.height || data[25]!==2 || crypto.createHash('sha256').update(data).digest('hex')!==row.sha256) throw Error('Package asset verification failed');
+    }
+  }
+  for(const locale of pkg.locales) for(const display of Object.keys(groups)) {
+    const indices=pkg.assets.filter(row=>row.locales.includes(locale)&&row.displayType===display).map(row=>row.screenshotIndex??Number(row.fileName.slice(0,2))).sort();
+    if(indices.join(',')!=='1,2,3,4') throw Error('Incomplete localized native screenshot sequence');
   }
   const library=(await api(`/v1/apps/${appId}/assetLibrary`)).data.id;
+  if(localizedDrafts) libraryImages=await list(`/v1/appAssetLibraries/${library}/images?filter[category]=APP_SCREENSHOTS_AND_PREVIEWS&limit=200`);
+  if(localizedDrafts) report.assetAvailability=pkg.assets.map(row=>({fileName:row.fileName,
+    state:libraryImages.find(image=>image.attributes.fileName===row.fileName&&image.attributes.fileSize===row.fileSize)?.attributes.state??'NOT_UPLOADED'}));
   const reference=await api('/v1/appAssetLibraryRefData');
   await fs.writeFile('AppStoreAssets/CustomProductPages/native-ref-data.json',JSON.stringify(reference,null,2));
   const pages=await list(`/v1/apps/${appId}/appCustomProductPages?limit=200`);
@@ -110,7 +132,7 @@ try {
     if(currentVersion.attributes.state!=='PREPARE_FOR_SUBMISSION') throw Error('Page state changed during upload');
     let placements=(await api(`/v1/appCustomProductPageLocalizations/${loc.id}/placements?include=image&sort=placementGroupPosition&limit=200`)).data;
     for(const [display,group] of Object.entries(groups)) {
-      const rows=spec.order.map(index=>pkg.assets.find(row=>row.locales.includes(loc.attributes.locale) && row.displayType===display && Number(row.fileName.slice(0,2))===index));
+      const rows=spec.order.map(index=>pkg.assets.find(row=>row.locales.includes(loc.attributes.locale) && row.displayType===display && (row.screenshotIndex??Number(row.fileName.slice(0,2)))===index));
       const ordered=[];
       for(const row of rows) {
         const image=images.get(row.path);

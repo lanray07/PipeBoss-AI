@@ -1,12 +1,13 @@
 name: Refresh native English custom page drafts
 on:
-  push:
-    branches: [codex/global-release-readiness]
-    paths: [.github/workflows/refresh-native-cpp.yml]
   workflow_dispatch:
     inputs:
       apply:
         description: Replace screenshots only on the existing editable English CPP drafts
+        type: boolean
+        default: false
+      localized_drafts:
+        description: Stage unreviewed localized native assets only on existing unsubmitted CPP drafts
         type: boolean
         default: false
 permissions:
@@ -26,6 +27,7 @@ jobs:
           APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
           APP_STORE_CONNECT_API_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
           CPP_NATIVE_APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply && 'true' || 'false' }}
+          CPP_LOCALIZED_DRAFTS: ${{ inputs.localized_drafts && 'true' || 'false' }}
         run: node tools/refresh_native_cpp.mjs
       - uses: actions/upload-artifact@v4
         if: always()

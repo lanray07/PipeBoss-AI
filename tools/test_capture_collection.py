@@ -69,6 +69,16 @@ class CaptureCollectionTests(unittest.TestCase):
         self.assertEqual(result['nativeCaptures'], 2)
         self.assertEqual(len(result['selectedSuccessfulJobs']), 2)
 
+    def test_ipad_only_recovery_keeps_matrix_index_zero_bound_to_ipad(self):
+        artifact = {**self.artifacts[1], 'name': 'localized-native-review-iPad-0'}
+        state = {'status': 'completed', 'conclusion': 'success', 'headSha': 'source',
+                 'jobs': [{'name': 'review (iPad, fr)', 'databaseId': 91, 'conclusion': 'success'}]}
+        with patch('collect_localized_captures.gh_json', side_effect=[state, {'artifacts': [artifact]}]):
+            result = collect('123', self.output, self.cache, True, ['fr'], ['tools'], [0], ['fr'], ['iPad'])
+        self.assertEqual(result['nativeCaptures'], 1)
+        self.assertEqual(result['requestedDevices'], ['iPad'])
+        self.assertFalse((self.output / 'fr/iPhone').exists())
+
     def test_previous_output_cannot_be_reused_for_different_run(self):
         self.output.mkdir()
         (self.output / 'capture-provenance.json').write_text(json.dumps({'run': 'other'}))
