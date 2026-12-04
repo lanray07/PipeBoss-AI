@@ -100,6 +100,7 @@ try {
       if(row.fileName!==`native-review-${row.sha256}.png` || !/^[a-f0-9]{64}$/.test(row.sha256) || !row.nativeLanguage) throw Error('Invalid localized upload identity');
     } else {
       const data=await fs.readFile(path.join(root,row.path));
+      row.fileSize=data.length;
       if(data.subarray(0,8).toString('hex')!=='89504e470d0a1a0a' || data.readUInt32BE(16)!==row.width || data.readUInt32BE(20)!==row.height || data[25]!==2 || crypto.createHash('sha256').update(data).digest('hex')!==row.sha256) throw Error('Package asset verification failed');
     }
   }
@@ -108,7 +109,7 @@ try {
     if(indices.join(',')!=='1,2,3,4') throw Error('Incomplete localized native screenshot sequence');
   }
   const library=(await api(`/v1/apps/${appId}/assetLibrary`)).data.id;
-  if(localizedDrafts) libraryImages=await list(`/v1/appAssetLibraries/${library}/images?filter[category]=APP_SCREENSHOTS_AND_PREVIEWS&limit=200`);
+  if(localizedDrafts || verifyPlacements) libraryImages=await list(`/v1/appAssetLibraries/${library}/images?filter[category]=APP_SCREENSHOTS_AND_PREVIEWS&limit=200`);
   if(localizedDrafts) report.assetAvailability=pkg.assets.map(row=>({fileName:row.fileName,
     state:reviewImage(row)?.attributes.state??'NOT_UPLOADED', stateDetails:reviewImage(row)?.attributes.stateDetails??null,
     id:reviewImage(row)?.id, specId:reviewImage(row)?.attributes.specId,
@@ -136,17 +137,17 @@ try {
   await save();
   if(!apply) {
     if(verifyPlacements) {
-      if(!localizedDrafts) throw Error('Read-only hash-name verification requires the localized review package');
       for(const {spec,loc,placements} of targets) {
         for(const [display,group] of Object.entries(groups)) {
           const actual=placements.filter(p=>p.attributes.placementGroup===group && p.attributes.placementType==='APP_SCREENSHOT');
           if(actual.length!==3) throw Error('Read-only verification found an incomplete screenshot group');
           for(const [index,number] of spec.order.entries()) {
-            const row=pkg.assets.find(row=>row.locales.includes(loc.attributes.locale) && row.displayType===display && row.screenshotIndex===number);
+            const row=pkg.assets.find(row=>row.locales.includes(loc.attributes.locale) && row.displayType===display && (row.screenshotIndex??Number(row.fileName.slice(0,2)))===number);
             const image=libraryImages.find(image=>image.id===actual[index].relationships?.image?.data?.id);
             const usable=image && (['PREPARE_FOR_SUBMISSION','APPROVED'].includes(image.attributes.state) ||
               image.attributes.state==='COMPLETE' && image.attributes.specId && image.attributes.imageAsset);
-            if(!usable || actual[index].attributes.stateDetails || image.attributes.fileName!==row.fileName ||
+            const identityMatches=localizedDrafts ? image?.attributes.fileName===row.fileName : image?.attributes.referenceName===`native-en-${row.sha256}`;
+            if(!usable || !identityMatches || actual[index].attributes.stateDetails ||
                 image.attributes.fileSize!==row.fileSize || image.attributes.imageAsset?.width!==row.width ||
                 image.attributes.imageAsset?.height!==row.height) throw Error('Read-only image identity/order verification failed');
           }
