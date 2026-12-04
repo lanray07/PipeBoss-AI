@@ -15,12 +15,23 @@ if ($LocalizedCaptureRoot) {
         'tr'='tr'; 'id'='id'; 'sv'='sv'
     }
     $footers = @{
-        'en'='Educational training simulation'; 'fr'='Simulation de formation'; 'es'='Simulación educativa';
-        'de'='Lernsimulation'; 'it'='Simulazione educativa'; 'pt-BR'='Simulação educativa';
-        'nl'='Educatieve simulatie'; 'pl'='Symulacja edukacyjna'; 'ar'='محاكاة تعليمية';
-        'hi'='सीखने के लिए सिमुलेशन'; 'ja'='学習用シミュレーション'; 'ko'='교육용 시뮬레이션';
-        'zh-Hans'='教学模拟'; 'zh-Hant'='教學模擬'; 'tr'='Eğitim simülasyonu';
-        'id'='Simulasi pendidikan'; 'sv'='Utbildningssimulering'
+        'en'='Educational simulation. Pro shown; subscription required.';
+        'fr'='Simulation éducative. Pro affiché ; abonnement requis.';
+        'es'='Simulación educativa. Se muestra Pro; requiere suscripción.';
+        'de'='Lernsimulation. Pro gezeigt; Abo erforderlich.';
+        'it'='Simulazione educativa. Pro in uso; abbonamento richiesto.';
+        'pt-BR'='Simulação educativa. Pro exibido; requer assinatura.';
+        'nl'='Educatieve simulatie. Pro getoond; abonnement vereist.';
+        'pl'='Symulacja edukacyjna. Pokazano Pro; wymagana subskrypcja.';
+        'ar'='محاكاة تعليمية. تعرض نسخة Pro؛ يلزم اشتراك.';
+        'hi'='शैक्षिक सिमुलेशन। Pro दिखाया गया है; सदस्यता आवश्यक है।';
+        'ja'='学習用シミュレーション。Pro版を表示。サブスクリプションが必要です。';
+        'ko'='교육용 시뮬레이션. Pro 버전 화면이며 구독이 필요합니다.';
+        'zh-Hans'='教学模拟。展示 Pro 版本，需订阅。';
+        'zh-Hant'='教學模擬。展示 Pro 版本，需訂閱。';
+        'tr'='Eğitim simülasyonu. Pro gösterilir; abonelik gerekir.';
+        'id'='Simulasi pendidikan. Pro ditampilkan; perlu berlangganan.';
+        'sv'='Utbildningssimulering. Pro visas; prenumeration krävs.'
     }
     $nativeLanguage = $languageMap[$OnlyLocale]
     if (-not $nativeLanguage) { throw "No native localized capture mapping for $OnlyLocale; English fallback is forbidden." }
