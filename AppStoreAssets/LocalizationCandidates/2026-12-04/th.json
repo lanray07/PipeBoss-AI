@@ -1881,7 +1881,7 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "63e39794f7d57484a8c132c9ac59ec499bfd86ee456dd9cd388a369242704d7d",
-      "translation": "Earned"
+      "translation": "ได้รับ"
     },
     "Emergency": {
       "requiresSafetyReview": false,
@@ -4065,7 +4065,7 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "371d2b8e51f17514d46df4c35c59164ffd7bab03730b7081252264dbe5230edc",
-      "translation": "Press Tool"
+      "translation": "เครื่องมือย้ำข้อต่อ"
     },
     "Press tool": {
       "requiresSafetyReview": false,
@@ -4282,7 +4282,7 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "5dfadef4242708fc57f0e3ab5fb304c4464e83e7b413d3320ecb0566cd77f8b1",
-      "translation": "Radiator Key"
+      "translation": "กุญแจไล่อากาศหม้อน้ำ"
     },
     "Radiator Not Heating Downstairs": {
       "requiresSafetyReview": false,
@@ -6725,7 +6725,7 @@
       "reviewed": false,
       "safetyReviewed": false,
       "sourceHash": "ffa02f882cb2d99e0dd0e9f22367404a1ce705f2e1580a64a6b44c943ddecfdf",
-      "translation": "{career} - Level {level}"
+      "translation": "{career} - ระดับ {level}"
     },
     "{correct} of {count} decisions correct": {
       "requiresSafetyReview": false,
