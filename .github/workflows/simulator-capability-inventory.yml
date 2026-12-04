@@ -1,0 +1,32 @@
+name: Inspect native Duo simulator availability
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    steps:
+      - name: Inspect installed Apple tools without installing or building
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/simulator-inventory
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app/Contents/Developer" ] || continue
+            name=$(basename "$app" .app)
+            export DEVELOPER_DIR="$app/Contents/Developer"
+            xcodebuild -version > "/tmp/simulator-inventory/$name-version.txt" 2>&1 || true
+            xcrun simctl list --json > "/tmp/simulator-inventory/$name-simulators.json" 2> "/tmp/simulator-inventory/$name-errors.txt" || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-inventory-${{ matrix.runner }}
+          path: /tmp/simulator-inventory/
+          retention-days: 14

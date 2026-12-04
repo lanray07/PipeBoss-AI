@@ -1,20 +1,36 @@
-name: Generate priority language release drafts
+name: Generate selected language review drafts
 on:
   workflow_dispatch:
-  push:
-    branches: [codex/global-release-readiness]
-    paths: [.github/workflows/global-translation-drafts.yml]
+    inputs:
+      locales:
+        description: JSON array of app locale codes; committed corrections are reused
+        type: string
+        required: true
+        default: '[]'
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      locales: ${{ steps.plan.outputs.locales }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate languages and reserve a safe Free quota budget
+        id: plan
+        env:
+          REQUESTED_LOCALES: ${{ inputs.locales }}
+          DEEPL_AUTH_KEY: ${{ secrets.DEEPL_AUTH_KEY }}
+        run: python tools/localization/plan_translation_run.py
   translate:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        locale: [fr, es, de, it, pt-BR, nl, pl, ar, hi, ja, ko, zh-Hans, zh-Hant, tr, id, sv]
+        locale: ${{ fromJSON(needs.plan.outputs.locales) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

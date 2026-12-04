@@ -21,7 +21,32 @@ TARGETS = {
     "nl": "NL", "pl": "PL", "ar": "AR", "hi": "HI", "ja": "JA",
     "ko": "KO", "zh-Hans": "ZH-HANS", "zh-Hant": "ZH-HANT", "tr": "TR",
     "id": "ID", "sv": "SV",
+    "bn": "BN", "ca": "CA", "hr": "HR", "cs": "CS", "da": "DA",
+    "fi": "FI", "el": "EL", "gu": "GU", "he": "HE", "hu": "HU",
+    "kn": "KN", "ms": "MS", "ml": "ML", "mr": "MR", "nb": "NB",
+    "or": "OR", "pt-PT": "PT-PT", "pa": "PA", "ro": "RO", "ru": "RU",
+    "sk": "SK", "sl": "SL", "ta": "TA", "te": "TE", "th": "TH",
+    "uk": "UK", "ur": "UR", "vi": "VI",
 }
+
+CANDIDATE_DIRECTORY = "AppStoreAssets/LocalizationCandidates/2026-12-04"
+
+
+def existing_entries(locale):
+    """Prefer committed editorial corrections over an older workflow cache."""
+    entries = {}
+    for path in (ROOT / f"tools/localization/drafts/{locale}.json",
+                 ROOT / CANDIDATE_DIRECTORY / f"{locale}.json"):
+        if not path.exists():
+            continue
+        draft = read(path)
+        if draft.get('locale') != locale:
+            raise ValueError('Cached or committed draft locale mismatch')
+        for source, entry in draft['entries'].items():
+            if entry.get('sourceHash') == signature(source):
+                validate_translation(source, entry['translation'])
+                entries[source] = entry
+    return entries
 
 
 def read(path):
@@ -77,7 +102,8 @@ def request_translations(sources, locale, key, glossary=None):
     body = {
         "text": [protected_xml(s) for s in sources], "source_lang": "EN", "target_lang": TARGETS[locale],
         "tag_handling": "xml", "ignore_tags": ["keep"], "preserve_formatting": True,
-        "context": "Offline plumbing training simulation for apprentices. Keep safe isolation, professional escalation and repair order precise. Never imply real-world certification. Short practical UI copy.",
+        "model_type": "quality_optimized",
+        "context": "Offline plumbing training simulation for apprentices. Owned means a purchased digital pack, not a responsible person. Jobs are plumbing repair tasks, not employment. A compression olive is a pipe fitting ring, not fruit. Keep safe isolation, professional escalation and repair order precise. Never imply real-world certification. Short practical UI copy.",
     }
     if glossary:
         body["glossary_id"] = glossary
@@ -124,7 +150,7 @@ def sync_catalog():
 def translate(locale, dry_run=False, glossary=None):
     manifest = read(MANIFEST)["entries"]
     path = ROOT / f"tools/localization/drafts/{locale}.json"
-    draft = read(path) if path.exists() else {"locale": locale, "entries": {}}
+    draft = {"locale": locale, "entries": existing_entries(locale)}
     if draft["locale"] != locale:
         raise ValueError("Cached draft locale does not match the requested language")
     draft["entries"] = {source: entry for source, entry in draft["entries"].items()

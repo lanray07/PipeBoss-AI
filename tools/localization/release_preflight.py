@@ -26,14 +26,17 @@ def main():
     catalog = localize.read(localize.CATALOG)['strings']
     estimates = {}
     for locale, target in localize.TARGETS.items():
-        pending = [s for s in manifest if locale not in catalog[s].get('localizations', {})]
+        existing = localize.existing_entries(locale)
+        pending = [s for s in manifest if locale not in catalog[s].get('localizations', {})
+                   and s not in existing]
         estimates[locale] = {'strings': len(pending), 'sourceCharacters': sum(map(len, pending)),
                              'providerSupported': target in supported}
     remaining = max(0, usage['character_limit'] - usage['character_count'])
     required = sum(row['sourceCharacters'] for row in estimates.values())
     report = {'readOnly': True, 'provider': 'DeepL API Free', 'remainingCharacters': remaining,
               'requiredSourceCharacters': required, 'sufficientQuota': remaining >= required,
-              'targets': estimates, 'translationsGenerated': False}
+              'targets': estimates, 'supportedProviderTargets': sorted(supported),
+              'translationsGenerated': False}
     destination = Path('AppStoreAssets/ReleaseProof/translation-preflight.json')
     destination.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(report))
