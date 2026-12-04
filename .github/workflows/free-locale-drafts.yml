@@ -1,8 +1,5 @@
 name: Generate quota-free locale review drafts
 on:
-  push:
-    branches: [codex/global-release-readiness]
-    paths: [.github/workflows/free-locale-drafts.yml]
   workflow_dispatch:
     inputs:
       mode:
@@ -33,7 +30,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
         locale: ${{ fromJSON(inputs.locales || '[]') }}
     steps:
