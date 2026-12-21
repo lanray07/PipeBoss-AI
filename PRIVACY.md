@@ -12,6 +12,10 @@ Game progress, coins, XP, unlocked jobs, tools, upgrades, settings, practice ans
 
 You may choose to share an aggregate learning report using the system share sheet. Reports contain topic accuracy and attempt totals, not your player name or payment details. Sharing sends the report only to the destinations you select. Reset Progress in Settings removes local training history; purchase access can be restored through Apple. A small on-device record of rating-request dates is retained to avoid repeated prompts after a reset.
 
+## Optional narration in version 1.0.2
+
+Read Aloud uses the system speech synthesizer to speak training text when you request it. The app does not use the microphone or record your voice. You can disable narration in Settings.
+
 ## Purchases
 
 Subscriptions and in-app purchases are processed by Apple through StoreKit. PipeBoss AI does not receive or store your payment card details.

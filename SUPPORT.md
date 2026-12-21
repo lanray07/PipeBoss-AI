@@ -10,13 +10,17 @@ Email **lanraybanks@gmail.com** with your app version, device model and a descri
 
 Open PipeBoss Store from Home or the Pro section. PipeBoss Pro Monthly and Yearly provide the same subscription access with different billing periods. One-time packs are also available from Business. Review included content before purchase: career level, tools and free-plan energy requirements still apply.
 
-Use Restore Purchases in the store or Settings while signed into the Apple account that made the purchase. An internet connection is required for purchases and restore. If products cannot load, check your connection and try the store's retry button.
+In version 1.0.2, tap **Restore purchases** near the top of the store or above the one-time packs in Business. Use the Apple Account that made the purchase. If the refresh fails, keep the app installed and send support the reference shown in the alert and the time of the attempt. An internet connection is required for purchases and restore. If products cannot load, check your connection and try the store's retry button.
 
 You can manage or cancel subscriptions in your device's Apple account subscription settings: https://apps.apple.com/account/subscriptions
 
 ## Offline Progress
 
 Core training works offline and progress is stored on your device. Deleting the app or using Reset Progress can remove that progress. There is no cloud progress sync in the current release. Restoring purchases restores eligible Apple purchase access, not deleted learning history.
+
+## Read Aloud in version 1.0.2
+
+Use Read Aloud on a job brief, feedback or an unlocked learning card. Tap Stop to end playback or turn off narration in Settings. If a matching system voice is unavailable, you can still read the text.
 
 ## Languages
 

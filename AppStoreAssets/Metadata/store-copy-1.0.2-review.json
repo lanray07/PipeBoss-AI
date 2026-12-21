@@ -1,0 +1,361 @@
+{
+  "publicationMode": "draft-only",
+  "version": "1.0.2",
+  "reviewRequired": [
+    "Language and terminology",
+    "Subscription and safety wording",
+    "Check screenshots against signed build"
+  ],
+  "localizations": {
+    "en-GB": {
+      "releaseReady": false,
+      "keywords": "apprentice,trade,school,drain,heating,tools,quiz,simulation,water,pipe,fittings",
+      "promotionalText": "Start with 10 beginner jobs. Diagnose faults, choose tools and make repair decisions while building your virtual plumbing career.",
+      "description": "Learn plumbing skills through realistic training challenges. PipeBoss AI is a plumbing training game for apprentice plumbers, trade school students and curious DIY learners.\n\nPRACTISE BEFORE THE REAL JOB\nInspect symptoms, select tools, diagnose the cause and choose a repair. Learn from mistakes with clear explanations and a Master Plumber Tip after each job.\n\nSTART WITH 10 BEGINNER JOBS\nYour free apprentice career includes a basic tool kit, beginner scenarios, learning cards and a daily energy allowance. Work through leaks, blocked drains and other common faults.\n\nBUILD YOUR VIRTUAL BUSINESS\nEarn XP and coins, improve customer ratings, upgrade tools and unlock more challenging work as your level increases. Practise core training offline with progress saved on your device.\n\nGO FURTHER WITH PIPEBOSS PRO\nOptional monthly or yearly subscriptions remove daily job limits and unlock advanced, heating and commercial scenarios, exam-style checks and mentor hints. Subscriptions provide the same Pro access with different billing periods.\n\nPREFER A ONE-TIME PURCHASE?\nChoose the City Expansion Pack, Advanced Tool Pack, Emergency Jobs Pack or Business Owner Mode. Level and tool requirements still apply.\n\nPipeBoss AI is for educational training and simulation only. Always follow local regulations and consult a qualified professional for real-world plumbing work. It does not provide trade certification.\n\nSubscriptions renew automatically unless cancelled. Prices and billing periods are shown before purchase. Manage or cancel subscriptions in your Apple account settings.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Try a daily challenge and review missed questions. Restore Purchases is now easier to find in the store and Business tab. Product names and prices are clearer in Dark Mode."
+    },
+    "en-AU": {
+      "releaseReady": false,
+      "keywords": "apprentice,trade,school,drain,heating,tools,quiz,simulation,water,pipe,fittings",
+      "promotionalText": "Start with 10 beginner jobs. Diagnose faults, choose tools and make repair decisions while building your virtual plumbing career.",
+      "description": "Learn plumbing skills through realistic training challenges. PipeBoss AI is a plumbing training game for apprentice plumbers, trade school students and curious DIY learners.\n\nPRACTISE BEFORE THE REAL JOB\nInspect symptoms, select tools, diagnose the cause and choose a repair. Learn from mistakes with clear explanations and a Master Plumber Tip after each job.\n\nSTART WITH 10 BEGINNER JOBS\nYour free apprentice career includes a basic tool kit, beginner scenarios, learning cards and a daily energy allowance. Work through leaks, blocked drains and other common faults.\n\nBUILD YOUR VIRTUAL BUSINESS\nEarn XP and coins, improve customer ratings, upgrade tools and unlock more challenging work as your level increases. Practise core training offline with progress saved on your device.\n\nGO FURTHER WITH PIPEBOSS PRO\nOptional monthly or yearly subscriptions remove daily job limits and unlock advanced, heating and commercial scenarios, exam-style checks and mentor hints. Subscriptions provide the same Pro access with different billing periods.\n\nPREFER A ONE-TIME PURCHASE?\nChoose the City Expansion Pack, Advanced Tool Pack, Emergency Jobs Pack or Business Owner Mode. Level and tool requirements still apply.\n\nPipeBoss AI is for educational training and simulation only. Always follow local regulations and consult a qualified professional for real-world plumbing work. It does not provide trade certification.\n\nSubscriptions renew automatically unless cancelled. Prices and billing periods are shown before purchase. Manage or cancel subscriptions in your Apple account settings.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Try a daily challenge and review missed questions. Restore Purchases is now easier to find in the store and Business tab. Product names and prices are clearer in Dark Mode."
+    },
+    "en-CA": {
+      "releaseReady": false,
+      "keywords": "apprentice,trade,school,drain,heating,tools,quiz,simulation,water,pipe,fittings",
+      "promotionalText": "Start with 10 beginner jobs. Diagnose faults, choose tools and make repair decisions while building your virtual plumbing career.",
+      "description": "Learn plumbing skills through realistic training challenges. PipeBoss AI is a plumbing training game for apprentice plumbers, trade school students and curious DIY learners.\n\nPRACTISE BEFORE THE REAL JOB\nInspect symptoms, select tools, diagnose the cause and choose a repair. Learn from mistakes with clear explanations and a Master Plumber Tip after each job.\n\nSTART WITH 10 BEGINNER JOBS\nYour free apprentice career includes a basic tool kit, beginner scenarios, learning cards and a daily energy allowance. Work through leaks, blocked drains and other common faults.\n\nBUILD YOUR VIRTUAL BUSINESS\nEarn XP and coins, improve customer ratings, upgrade tools and unlock more challenging work as your level increases. Practise core training offline with progress saved on your device.\n\nGO FURTHER WITH PIPEBOSS PRO\nOptional monthly or yearly subscriptions remove daily job limits and unlock advanced, heating and commercial scenarios, exam-style checks and mentor hints. Subscriptions provide the same Pro access with different billing periods.\n\nPREFER A ONE-TIME PURCHASE?\nChoose the City Expansion Pack, Advanced Tool Pack, Emergency Jobs Pack or Business Owner Mode. Level and tool requirements still apply.\n\nPipeBoss AI is for educational training and simulation only. Always follow local regulations and consult a qualified professional for real-world plumbing work. It does not provide trade certification.\n\nSubscriptions renew automatically unless cancelled. Prices and billing periods are shown before purchase. Manage or cancel subscriptions in your Apple account settings.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Try a daily challenge and review missed questions. Restore Purchases is now easier to find in the store and Business tab. Product names and prices are clearer in Dark Mode."
+    },
+    "en-US": {
+      "releaseReady": false,
+      "keywords": "apprentice,trade,school,drain,heating,tools,quiz,simulation,water,pipe,fittings",
+      "promotionalText": "Start with 10 beginner jobs. Diagnose faults, choose tools and make repair decisions while building your virtual plumbing career.",
+      "description": "Learn plumbing skills through realistic training challenges. PipeBoss AI is a plumbing training game for apprentice plumbers, trade school students and curious DIY learners.\n\nPRACTICE BEFORE THE REAL JOB\nInspect symptoms, select tools, diagnose the cause and choose a repair. Learn from mistakes with clear explanations and a Master Plumber Tip after each job.\n\nSTART WITH 10 BEGINNER JOBS\nYour free apprentice career includes a basic tool kit, beginner scenarios, learning cards and a daily energy allowance. Work through leaks, blocked drains and other common faults.\n\nBUILD YOUR VIRTUAL BUSINESS\nEarn XP and coins, improve customer ratings, upgrade tools and unlock more challenging work as your level increases. Practice core training offline with progress saved on your device.\n\nGO FURTHER WITH PIPEBOSS PRO\nOptional monthly or yearly subscriptions remove daily job limits and unlock advanced, heating and commercial scenarios, exam-style checks and mentor hints. Subscriptions provide the same Pro access with different billing periods.\n\nPREFER A ONE-TIME PURCHASE?\nChoose the City Expansion Pack, Advanced Tool Pack, Emergency Jobs Pack or Business Owner Mode. Level and tool requirements still apply.\n\nPipeBoss AI is for educational training and simulation only. Always follow local regulations and consult a qualified professional for real-world plumbing work. It does not provide trade certification.\n\nSubscriptions renew automatically unless canceled. Prices and billing periods are shown before purchase. Manage or cancel subscriptions in your Apple account settings.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Try a daily challenge and review missed questions. Restore Purchases is now easier to find in the store and Business tab. Product names and prices are clearer in Dark Mode."
+    },
+    "ar-SA": {
+      "releaseReady": false,
+      "keywords": "سباكة,تسرب,أنابيب,صيانة,تدفئة,أدوات,تدريب",
+      "promotionalText": "تدرّب على التسربات وانسداد المصارف وأعطال ضغط المياه. محاكاة تعليمية. واجهة التطبيق باللغة الإنجليزية.",
+      "description": "PipeBoss AI — لعبة تدريب على السباكة\n\nمحاكاة تعليمية. واجهة التطبيق باللغة الإنجليزية.\n\nتعلّم السباكة باللعب\nتدرّب على التسربات وانسداد المصارف وأعطال ضغط المياه.\n\nتدرّب على تشخيص الأعطال\nاقرأ الأعراض واختر تشخيص عطل السباكة.\n\nتعرّف على أدوات السباكة\nجهّز أدواتك لمهام الأنابيب والصرف والتدفئة.\n\nمحاكاة إصلاح السباكة\nاختر الإصلاح وتعلّم من ملاحظات كل مهمة.\n\nاشتراك PipeBoss Pro اختياري ويتجدد شهريًا أو سنويًا حتى إلغائه. تتوفر حزم منفصلة تُشترى مرة واحدة. للتدريب فقط. استعن بفني مؤهل لأعمال السباكة الفعلية.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "جرّب تحديًا يوميًا وراجع أخطاءك. أصبح استرجاع المشتريات أسهل، وتحسّنت قراءة النصوص في الوضع الداكن."
+    },
+    "bn-BD": {
+      "releaseReady": false,
+      "keywords": "পাইপ,জল,মেরামত,প্রশিক্ষণ,সরঞ্জাম",
+      "promotionalText": "লিক, বন্ধ ড্রেন ও পানির চাপের সমস্যা নিয়ে অনুশীলন করুন। শিক্ষামূলক সিমুলেশন। অ্যাপের ইন্টারফেস ইংরেজিতে।",
+      "description": "PipeBoss AI — প্লাম্বিং শেখার খেলা\n\nশিক্ষামূলক সিমুলেশন। অ্যাপের ইন্টারফেস ইংরেজিতে।\n\nখেলে প্লাম্বিং শিখুন\nলিক, বন্ধ ড্রেন ও পানির চাপের সমস্যা নিয়ে অনুশীলন করুন।\n\nত্রুটি নির্ণয়ের অনুশীলন\nলক্ষণ পড়ে প্লাম্বিং সমস্যার কারণ বেছে নিন।\n\nপ্লাম্বিংয়ের সরঞ্জাম শিখুন\nপাইপ, ড্রেন ও হিটিংয়ের কাজের জন্য সরঞ্জাম সংগ্রহ করুন।\n\nপ্লাম্বিং মেরামতের সিমুলেশন\nমেরামত বেছে নিন ও কাজের ফলাফল থেকে শিখুন।\n\nPipeBoss Pro ঐচ্ছিক। বাতিল না করা পর্যন্ত মাসিক বা বার্ষিক সদস্যতা নিজে থেকেই নবায়ন হয়। আলাদা প্যাক একবার কিনতে পারেন। এটি শুধু প্রশিক্ষণের জন্য। বাস্তব কাজে দক্ষ প্লাম্বারের সাহায্য নিন।\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "প্রতিদিন নতুন চ্যালেঞ্জ নিন ও ভুলগুলো দেখুন। কেনাকাটা পুনরুদ্ধার করা এখন সহজ। ডার্ক মোডে লেখা আরও স্পষ্ট।"
+    },
+    "ca": {
+      "releaseReady": false,
+      "keywords": "fontaneria,fuites,canonades,eines,calefacció,aprenent,simulador",
+      "promotionalText": "Practica amb fuites, desguassos obstruïts i problemes de pressió. Simulació educativa. Interfície de l’app en anglès.",
+      "description": "PipeBoss AI — Joc de formació en fontaneria\n\nSimulació educativa. Interfície de l’app en anglès.\n\nAprèn fontaneria jugant\nPractica amb fuites, desguassos obstruïts i problemes de pressió.\n\nPractica el diagnòstic\nLlegeix els símptomes i tria un diagnòstic de fontaneria.\n\nConeix les eines de fontaneria\nPrepara les eines per a canonades, desguassos i calefacció.\n\nSimula reparacions\nTria una reparació i aprèn amb els comentaris de cada feina.\n\nLa subscripció opcional a PipeBoss Pro es renova cada mes o cada any fins que es cancel·la. També hi ha paquets de compra única. Només per practicar. Per a reparacions reals, consulteu un professional qualificat.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Prova el repte diari i repassa els errors. Ara és més fàcil restaurar les compres i llegir el text en mode fosc."
+    },
+    "zh-Hans": {
+      "releaseReady": false,
+      "keywords": "水管工,管道维修,漏水,排水,暖气,工具,故障诊断,模拟训练",
+      "promotionalText": "练习处理漏水、排水堵塞和水压故障。 教育模拟。应用界面为英语。",
+      "description": "PipeBoss AI — 水暖技能训练游戏\n\n教育模拟。应用界面为英语。\n\n在游戏中学习水暖技能\n练习处理漏水、排水堵塞和水压故障。\n\n练习故障诊断\n阅读症状并选择水暖故障诊断。\n\n认识水暖工具\n为管道、排水和供暖任务准备工具。\n\n模拟水暖维修\n选择维修方案，从任务反馈中学习。\n\nPipeBoss Pro 为可选订阅，按月或按年自动续订，直至取消。另有可一次性购买的扩展包。本应用仅供练习，实际维修请咨询有资质的专业人员。\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "参加每日挑战，回顾错题。恢复购买的入口更容易找到，深色模式下的文字也更清晰。"
+    },
+    "zh-Hant": {
+      "releaseReady": false,
+      "keywords": "水電工,水管維修,漏水,排水,暖氣,工具,故障排除,模擬訓練",
+      "promotionalText": "練習處理漏水、排水堵塞和水壓故障。 教育模擬。應用程式介面為英語。",
+      "description": "PipeBoss AI — 水管維修訓練遊戲\n\n教育模擬。應用程式介面為英語。\n\n在遊戲中學習水管維修\n練習處理漏水、排水堵塞和水壓故障。\n\n練習故障診斷\n閱讀症狀並判斷水管故障原因。\n\n認識水管維修工具\n為管線、排水和供暖任務準備工具。\n\n模擬水管維修\n選擇維修方案，從任務回饋中學習。\n\nPipeBoss Pro 為選購訂閱，按月或按年自動續訂，直到取消為止。另有可一次購買的擴充包。本應用程式僅供練習，實際維修請洽合格專業人員。\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "參加每日挑戰，複習答錯的題目。現在更容易找到回復購買項目的按鈕，深色模式下的文字也更清楚。"
+    },
+    "hr": {
+      "releaseReady": false,
+      "keywords": "vodoinstalater,cijevi,curenje,odvod,grijanje,alat,popravak,vježba",
+      "promotionalText": "Vježbajte curenja, začepljene odvode i probleme s tlakom vode. Edukativna simulacija. Sučelje aplikacije je na engleskom.",
+      "description": "PipeBoss AI — Igra za učenje vodoinstalacija\n\nEdukativna simulacija. Sučelje aplikacije je na engleskom.\n\nUčite vodoinstalacije\nVježbajte curenja, začepljene odvode i probleme s tlakom vode.\n\nVježbajte dijagnostiku\nPročitajte simptome i odaberite uzrok kvara.\n\nUpoznajte vodoinstalaterski alat\nPripremite alat za cijevi, odvode i grijanje.\n\nSimulirajte popravke\nOdaberite popravak i učite iz povratnih informacija.\n\nNeobavezna pretplata na PipeBoss Pro automatski se obnavlja mjesečno ili godišnje do otkazivanja. Zasebni paketi kupuju se jednokratno. Samo za vježbu. Za stvarne radove obratite se stručnjaku.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Isprobajte dnevni izazov i pregledajte pogreške. Obnova kupnji je dostupnija, a tekst u tamnom načinu rada čitljiviji."
+    },
+    "cs": {
+      "releaseReady": false,
+      "keywords": "instalatér,potrubí,únik,odpad,topení,nářadí,opravy,výuka",
+      "promotionalText": "Procvičujte úniky vody, ucpané odpady a poruchy tlaku. Výuková simulace. Rozhraní aplikace je v angličtině.",
+      "description": "PipeBoss AI — Výuková instalatérská hra\n\nVýuková simulace. Rozhraní aplikace je v angličtině.\n\nUčte se instalatérství\nProcvičujte úniky vody, ucpané odpady a poruchy tlaku.\n\nProcvičte diagnostiku\nPřečtěte příznaky a vyberte příčinu závady.\n\nPoznejte instalatérské nářadí\nSestavte výbavu pro potrubí, odpady a topení.\n\nSimulujte opravy\nVyberte opravu a učte se ze zpětné vazby.\n\nVolitelné předplatné PipeBoss Pro se automaticky obnovuje měsíčně nebo ročně až do zrušení. Balíčky lze koupit jednorázově. Pouze pro výuku. Skutečné opravy konzultujte s odborníkem.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Vyzkoušejte denní výzvu a projděte si chyby. Obnovení nákupů je snazší najít a text v tmavém režimu je čitelnější."
+    },
+    "da": {
+      "releaseReady": false,
+      "keywords": "vvs,rør,lækage,afløb,varme,værktøj,lærling,fejlfinding",
+      "promotionalText": "Øv dig på lækager, tilstoppede afløb og vandtryksfejl. Læringssimulation. Appens brugerflade er på engelsk.",
+      "description": "PipeBoss AI — Træningsspil om VVS\n\nLæringssimulation. Appens brugerflade er på engelsk.\n\nLær VVS gennem spil\nØv dig på lækager, tilstoppede afløb og vandtryksfejl.\n\nØv fejldiagnose\nLæs symptomerne, og vælg en VVS-diagnose.\n\nLær VVS-værktøjerne\nSaml værktøj til rør, afløb og varmeopgaver.\n\nSimuler VVS-reparationer\nVælg en reparation, og lær af opgavens feedback.\n\nEt valgfrit abonnement på PipeBoss Pro fornyes automatisk hver måned eller hvert år, indtil du opsiger det. Pakker kan købes enkeltvis med engangsbetaling. Kun til træning. Kontakt en fagperson ved rigtige reparationer.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Prøv dagens udfordring, og gennemgå dine fejl. Det er lettere at finde Gendan køb og læse teksten i mørk tilstand."
+    },
+    "nl-NL": {
+      "releaseReady": false,
+      "keywords": "loodgieter,lekkage,afvoer,leiding,verwarming,gereedschap,opleiding,storing",
+      "promotionalText": "Oefen met lekkages, verstopte afvoeren en waterdrukproblemen. Educatieve simulatie. De app-interface is in het Engels.",
+      "description": "PipeBoss AI — Trainingsspel voor loodgieters\n\nEducatieve simulatie. De app-interface is in het Engels.\n\nLeer loodgieterswerk\nOefen met lekkages, verstopte afvoeren en waterdrukproblemen.\n\nOefen storingsdiagnose\nLees de symptomen en kies een diagnose.\n\nLeer loodgietersgereedschap\nBouw je uitrusting voor leidingen, afvoer en verwarming.\n\nSimuleer reparaties\nKies een reparatie en leer van de feedback.\n\nHet optionele abonnement op PipeBoss Pro wordt maandelijks of jaarlijks automatisch verlengd tot je opzegt. Losse pakketten koop je eenmalig. Alleen om te oefenen. Raadpleeg voor echte reparaties een vakman.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Probeer de dagelijkse uitdaging en bekijk je fouten. Aankopen herstellen is makkelijker te vinden en tekst is beter leesbaar in de donkere modus."
+    },
+    "fi": {
+      "releaseReady": false,
+      "keywords": "putkiasentaja,putket,vuoto,viemäri,lämmitys,työkalut,harjoittelu",
+      "promotionalText": "Harjoittele vuotoja, tukoksia ja vedenpaineen häiriöitä. Opetussimulaatio. Sovelluksen käyttöliittymä on englanniksi.",
+      "description": "PipeBoss AI — Putkityön harjoittelupeli\n\nOpetussimulaatio. Sovelluksen käyttöliittymä on englanniksi.\n\nOpi putkitöitä pelaamalla\nHarjoittele vuotoja, tukoksia ja vedenpaineen häiriöitä.\n\nHarjoittele vianmääritystä\nLue oireet ja valitse putkivian diagnoosi.\n\nTutustu putkityökaluihin\nKokoa työkalut putki-, viemäri- ja lämmitystehtäviin.\n\nSimuloi putkikorjauksia\nValitse korjaus ja opi tehtävän palautteesta.\n\nValinnainen PipeBoss Pro -tilaus uusiutuu automaattisesti kuukausittain tai vuosittain, kunnes perut sen. Erillisiä paketteja voi ostaa kertamaksulla. Vain harjoitteluun. Kysy oikeista korjauksista ammattilaiselta.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Kokeile päivän haastetta ja käy virheesi läpi. Ostosten palautus löytyy helpommin ja teksti erottuu paremmin tummassa tilassa."
+    },
+    "fr-FR": {
+      "releaseReady": false,
+      "keywords": "plomberie,plombier,fuite,tuyau,chauffage,dépannage,outils,apprenti,formation",
+      "promotionalText": "Démarrez avec 10 missions pour apprentis plombiers. Simulation éducative. Interface de l’application en anglais.",
+      "description": "PipeBoss AI — Jeu de formation en plomberie\n\nSimulation éducative. Interface de l’application en anglais.\n\nApprenez la plomberie\nDémarrez avec 10 missions pour apprentis plombiers.\n\nDiagnostic de plomberie\nAnalysez les symptômes et cherchez la cause de la panne.\n\nChoisissez les bons outils\nPréparez votre équipement pour les tuyaux, évacuations et le chauffage.\n\nProgressez à chaque réparation\nDécouvrez ce qui fonctionne et apprenez de vos erreurs.\n\nL’abonnement facultatif à PipeBoss Pro se renouvelle automatiquement chaque mois ou chaque année jusqu’à résiliation. Des packs sont disponibles en achat unique. Pour vous entraîner uniquement. Confiez les travaux réels à un professionnel qualifié.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Relevez le défi du jour et revoyez vos erreurs. La restauration des achats est plus facile à trouver et le texte plus lisible en mode sombre."
+    },
+    "fr-CA": {
+      "releaseReady": false,
+      "keywords": "plomberie,plombier,fuite,tuyauterie,chauffage,drain,outils,apprenti,formation",
+      "promotionalText": "Exercez-vous sur les fuites, drains bouchés et problèmes de pression. Simulation éducative. Interface de l’application en anglais.",
+      "description": "PipeBoss AI — Jeu de formation en plomberie\n\nSimulation éducative. Interface de l’application en anglais.\n\nApprenez la plomberie\nExercez-vous sur les fuites, drains bouchés et problèmes de pression.\n\nExercez le diagnostic\nLisez les symptômes et choisissez un diagnostic de plomberie.\n\nDécouvrez les outils\nPréparez votre équipement pour tuyaux, drains et chauffage.\n\nSimulez les réparations\nChoisissez une réparation et apprenez grâce aux commentaires.\n\nL’abonnement facultatif à PipeBoss Pro se renouvelle automatiquement chaque mois ou chaque année jusqu’à son annulation. Des ensembles sont offerts en achat unique. Pour la formation seulement. Consultez un spécialiste qualifié pour les travaux réels.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Essayez le défi quotidien et revenez sur vos erreurs. Le bouton de restauration des achats est plus visible et le texte est plus clair en mode sombre."
+    },
+    "de-DE": {
+      "releaseReady": false,
+      "keywords": "Sanitär,Installateur,Leck,Abfluss,Heizung,Werkzeug,Ausbildung,Rohr,Fehlersuche",
+      "promotionalText": "Übe Lecks, verstopfte Abflüsse und Wasserdruckprobleme. Lernsimulation. Die App-Oberfläche ist auf Englisch.",
+      "description": "PipeBoss AI — Lernspiel für Sanitärtechnik\n\nLernsimulation. Die App-Oberfläche ist auf Englisch.\n\nSanitärtechnik lernen\nÜbe Lecks, verstopfte Abflüsse und Wasserdruckprobleme.\n\nFehlerdiagnose üben\nLies die Symptome und wähle eine Fehlerdiagnose.\n\nWerkzeuge kennenlernen\nStelle dein Werkzeug für Rohre, Abflüsse und Heizung zusammen.\n\nReparaturen simulieren\nWähle eine Reparatur und lerne aus dem Feedback.\n\nDas optionale PipeBoss Pro-Abo verlängert sich bis zur Kündigung automatisch monatlich oder jährlich. Einzelne Pakete sind als Einmalkauf erhältlich. Nur zum Üben. Bei echten Reparaturen eine Fachkraft hinzuziehen.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Löse die Tagesaufgabe und sieh dir deine Fehler an. Die Kaufwiederherstellung ist leichter zu finden und Texte sind im Dunkelmodus besser lesbar."
+    },
+    "el": {
+      "releaseReady": false,
+      "keywords": "υδραυλικά,διαρροή,σωλήνες,θέρμανση,εργαλεία",
+      "promotionalText": "Εξασκήσου σε διαρροές, βουλωμένες αποχετεύσεις και προβλήματα πίεσης. Εκπαιδευτική προσομοίωση. Η εφαρμογή έχει αγγλικό περιβάλλον.",
+      "description": "PipeBoss AI — Παιχνίδι εκπαίδευσης υδραυλικών\n\nΕκπαιδευτική προσομοίωση. Η εφαρμογή έχει αγγλικό περιβάλλον.\n\nΜάθε υδραυλικές εργασίες\nΕξασκήσου σε διαρροές, βουλωμένες αποχετεύσεις και προβλήματα πίεσης.\n\nΕξασκήσου στη διάγνωση\nΔιάβασε τα συμπτώματα και επίλεξε διάγνωση βλάβης.\n\nΓνώρισε τα εργαλεία\nΦτιάξε το σετ σου για σωλήνες, αποχετεύσεις και θέρμανση.\n\nΠροσομοίωσε επισκευές\nΕπίλεξε επισκευή και μάθε από την ανατροφοδότηση.\n\nΗ προαιρετική συνδρομή PipeBoss Pro ανανεώνεται αυτόματα κάθε μήνα ή έτος μέχρι να ακυρωθεί. Διατίθενται και πακέτα με εφάπαξ αγορά. Μόνο για εξάσκηση. Για πραγματικές εργασίες συμβουλευτείτε ειδικό.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Δοκιμάστε την καθημερινή πρόκληση και δείτε τα λάθη σας. Η επαναφορά αγορών βρίσκεται πιο εύκολα και το κείμενο διαβάζεται καλύτερα στη σκοτεινή λειτουργία."
+    },
+    "gu-IN": {
+      "releaseReady": false,
+      "keywords": "પાઇપ,પાણી,સમારકામ,તાલીમ,સાધનો",
+      "promotionalText": "લીક, બંધ ડ્રેન અને પાણીના દબાણની ખામીનો અભ્યાસ કરો. શૈક્ષણિક સિમ્યુલેશન. ઍપનું ઇન્ટરફેસ અંગ્રેજીમાં છે.",
+      "description": "PipeBoss AI — પ્લમ્બિંગ શીખવાની રમત\n\nશૈક્ષણિક સિમ્યુલેશન. ઍપનું ઇન્ટરફેસ અંગ્રેજીમાં છે.\n\nરમત દ્વારા પ્લમ્બિંગ શીખો\nલીક, બંધ ડ્રેન અને પાણીના દબાણની ખામીનો અભ્યાસ કરો.\n\nખામીનું નિદાન શીખો\nલક્ષણો વાંચો અને પ્લમ્બિંગની ખામીનું નિદાન પસંદ કરો.\n\nપ્લમ્બિંગનાં સાધનો જાણો\nપાઇપ, ડ્રેન અને હીટિંગનાં કામ માટે સાધનો ભેગાં કરો.\n\nપ્લમ્બિંગ રિપેર સિમ્યુલેશન\nરિપેર પસંદ કરો અને કામના પ્રતિસાદમાંથી શીખો.\n\nPipeBoss Pro વૈકલ્પિક છે. રદ ન કરો ત્યાં સુધી માસિક અથવા વાર્ષિક સબ્સ્ક્રિપ્શન આપમેળે રિન્યૂ થાય છે. અલગ પૅક એક વખત ખરીદી શકાય છે. માત્ર તાલીમ માટે. વાસ્તવિક કામ માટે લાયક નિષ્ણાતની સલાહ લો.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "દરરોજ નવો પડકાર અજમાવો અને ભૂલો તપાસો. ખરીદી પુનઃસ્થાપિત કરવાનો વિકલ્પ હવે સહેલાઈથી મળે છે અને ડાર્ક મોડમાં લખાણ વધુ સ્પષ્ટ છે."
+    },
+    "he": {
+      "releaseReady": false,
+      "keywords": "אינסטלציה,צינורות,נזילות,ניקוז,חימום,תיקון,כלים",
+      "promotionalText": "תרגלו נזילות, סתימות ובעיות בלחץ המים. סימולציה לימודית. ממשק האפליקציה באנגלית.",
+      "description": "PipeBoss AI — משחק ללימוד אינסטלציה\n\nסימולציה לימודית. ממשק האפליקציה באנגלית.\n\nלמדו אינסטלציה במשחק\nתרגלו נזילות, סתימות ובעיות בלחץ המים.\n\nתרגלו אבחון תקלות\nקראו את התסמינים ובחרו אבחון לתקלה.\n\nהכירו כלי אינסטלציה\nהרכיבו ערכת כלים לצינורות, ניקוז וחימום.\n\nסימולציית תיקונים\nבחרו תיקון ולמדו מהמשוב על העבודה.\n\nהמינוי ל־PipeBoss Pro הוא לבחירה ומתחדש אוטומטית מדי חודש או שנה עד לביטולו. חבילות נפרדות זמינות ברכישה חד־פעמית. לתרגול בלבד. בעבודה בפועל יש להתייעץ עם איש מקצוע מוסמך.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "נסו את האתגר היומי ועברו על הטעויות שלכם. קל יותר למצוא את האפשרות לשחזור רכישות ולקרוא טקסט במצב כהה."
+    },
+    "hi": {
+      "releaseReady": false,
+      "keywords": "पाइप,पानी,मरम्मत,रिसाव,औज़ार,अभ्यास",
+      "promotionalText": "रिसाव, बंद नालियों और पानी के दबाव की समस्याओं का अभ्यास करें। शैक्षिक सिमुलेशन। ऐप का इंटरफ़ेस अंग्रेज़ी में है।",
+      "description": "PipeBoss AI — प्लंबिंग सीखने का खेल\n\nशैक्षिक सिमुलेशन। ऐप का इंटरफ़ेस अंग्रेज़ी में है।\n\nखेलकर प्लंबिंग सीखें\nरिसाव, बंद नालियों और पानी के दबाव की समस्याओं का अभ्यास करें।\n\nखराबी पहचानने का अभ्यास\nलक्षण पढ़ें और प्लंबिंग की खराबी का कारण चुनें।\n\nप्लंबिंग के औज़ार सीखें\nपाइप, नाली और हीटिंग के काम के लिए औज़ार जुटाएँ।\n\nप्लंबिंग मरम्मत सिमुलेशन\nमरम्मत चुनें और काम की प्रतिक्रिया से सीखें।\n\nPipeBoss Pro वैकल्पिक है। रद्द करने तक मासिक या सालाना सदस्यता अपने आप नवीनीकृत होती है। अलग पैक एक बार भुगतान करके खरीद सकते हैं। केवल अभ्यास के लिए। असली काम के लिए योग्य विशेषज्ञ की सलाह लें।\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "रोज़ की चुनौती आज़माएँ और अपनी गलतियाँ देखें। अब खरीदारी बहाल करने का विकल्प आसानी से मिलता है और डार्क मोड में टेक्स्ट ज़्यादा साफ़ दिखता है।"
+    },
+    "hu": {
+      "releaseReady": false,
+      "keywords": "vízvezeték,szerelő,cső,szivárgás,lefolyó,fűtés,szerszám,gyakorlás",
+      "promotionalText": "Gyakorolj szivárgásokat, dugulásokat és víznyomáshibákat. Oktatási szimuláció. Az alkalmazás felülete angol nyelvű.",
+      "description": "PipeBoss AI — Vízvezeték-szerelési oktatójáték\n\nOktatási szimuláció. Az alkalmazás felülete angol nyelvű.\n\nTanulj vízvezeték-szerelést\nGyakorolj szivárgásokat, dugulásokat és víznyomáshibákat.\n\nGyakorold a hibafeltárást\nOlvasd el a tüneteket, és válassz diagnózist.\n\nIsmerd meg a szerszámokat\nÁllítsd össze eszközeidet cső-, lefolyó- és fűtési munkákhoz.\n\nSzimulálj javításokat\nVálassz javítást, és tanulj a visszajelzésből.\n\nA választható PipeBoss Pro előfizetés lemondásig havonta vagy évente automatikusan megújul. A külön csomagok egyszeri díjért vásárolhatók meg. Csak gyakorlásra. Valódi javításhoz kérje szakember segítségét.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Próbáld ki a napi kihívást, és nézd át a hibáidat. Könnyebb megtalálni a vásárlások visszaállítását, és jobban olvasható a szöveg sötét módban."
+    },
+    "id": {
+      "releaseReady": false,
+      "keywords": "tukang ledeng,pipa,kebocoran,saluran,alat,perbaikan,latihan,simulasi",
+      "promotionalText": "Latih kebocoran, saluran tersumbat dan masalah tekanan air. Simulasi edukasi. Antarmuka aplikasi berbahasa Inggris.",
+      "description": "PipeBoss AI — Game latihan perpipaan\n\nSimulasi edukasi. Antarmuka aplikasi berbahasa Inggris.\n\nBelajar perpipaan lewat game\nLatih kebocoran, saluran tersumbat dan masalah tekanan air.\n\nLatih diagnosis kerusakan\nBaca gejala dan pilih diagnosis masalah perpipaan.\n\nKenali alat perpipaan\nSiapkan alat untuk pipa, saluran air dan pemanas.\n\nSimulasi perbaikan pipa\nPilih perbaikan dan pelajari umpan balik tugas.\n\nLangganan opsional PipeBoss Pro diperpanjang otomatis setiap bulan atau tahun hingga dibatalkan. Paket terpisah tersedia dengan pembayaran satu kali. Hanya untuk latihan. Hubungi tenaga ahli untuk perbaikan nyata.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Coba tantangan harian dan tinjau kesalahanmu. Opsi pemulihan pembelian lebih mudah ditemukan dan teks lebih jelas dalam mode gelap."
+    },
+    "it": {
+      "releaseReady": false,
+      "keywords": "idraulico,tubi,perdite,scarico,riscaldamento,attrezzi,apprendista,riparazioni",
+      "promotionalText": "Esercitati su perdite, scarichi ostruiti e problemi di pressione. Simulazione educativa. Interfaccia dell’app in inglese.",
+      "description": "PipeBoss AI — Gioco di formazione idraulica\n\nSimulazione educativa. Interfaccia dell’app in inglese.\n\nImpara l’idraulica giocando\nEsercitati su perdite, scarichi ostruiti e problemi di pressione.\n\nEsercita la diagnosi\nLeggi i sintomi e scegli una diagnosi idraulica.\n\nScopri gli attrezzi idraulici\nPrepara il kit per tubi, scarichi e riscaldamento.\n\nSimula le riparazioni\nScegli una riparazione e impara dai riscontri.\n\nL’abbonamento facoltativo a PipeBoss Pro si rinnova automaticamente ogni mese o anno fino alla disdetta. Sono disponibili pacchetti con acquisto una tantum. Solo per esercitarsi. Per interventi reali consulta un professionista qualificato.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Prova la sfida quotidiana e rivedi gli errori. È più facile trovare il ripristino degli acquisti e leggere il testo in modalità scura."
+    },
+    "ja": {
+      "releaseReady": false,
+      "keywords": "配管工,水漏れ,排水,暖房,工具,修理,故障診断,職業訓練,シミュレーション",
+      "promotionalText": "水漏れ、排水の詰まり、水圧の問題に取り組もう。 学習用シミュレーション。アプリの操作画面は英語です。",
+      "description": "PipeBoss AI — 配管トレーニングゲーム\n\n学習用シミュレーション。アプリの操作画面は英語です。\n\nゲームで配管を学ぼう\n水漏れ、排水の詰まり、水圧の問題に取り組もう。\n\n故障診断を練習\n症状を読んで配管の故障原因を選ぼう。\n\n配管工具を学ぼう\n配管・排水・暖房の課題に使う工具を揃えよう。\n\n配管修理シミュレーション\n修理方法を選び、結果のフィードバックから学ぼう。\n\nPipeBoss Pro は任意の月額または年額サブスクリプションで、解約するまで自動更新されます。買い切りの追加パックもあります。練習専用です。実際の作業は有資格の専門家にご相談ください。\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "毎日の課題に挑戦し、間違えた問題を復習できます。購入の復元ボタンが見つけやすくなり、ダークモードでの文字の読みやすさも改善しました。"
+    },
+    "kn-IN": {
+      "releaseReady": false,
+      "keywords": "ಪೈಪ್,ನೀರು,ದುರಸ್ತಿ,ಸೋರಿಕೆ,ತರಬೇತಿ",
+      "promotionalText": "ಸೋರಿಕೆ, ಮುಚ್ಚಿದ ಚರಂಡಿ ಮತ್ತು ನೀರಿನ ಒತ್ತಡದ ದೋಷಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ. ಶೈಕ್ಷಣಿಕ ಸಿಮ್ಯುಲೇಶನ್. ಆ್ಯಪ್ ಇಂಟರ್‌ಫೇಸ್ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ.",
+      "description": "PipeBoss AI — ಪ್ಲಂಬಿಂಗ್ ಕಲಿಕೆಯ ಆಟ\n\nಶೈಕ್ಷಣಿಕ ಸಿಮ್ಯುಲೇಶನ್. ಆ್ಯಪ್ ಇಂಟರ್‌ಫೇಸ್ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ.\n\nಆಟದ ಮೂಲಕ ಪ್ಲಂಬಿಂಗ್ ಕಲಿಯಿರಿ\nಸೋರಿಕೆ, ಮುಚ್ಚಿದ ಚರಂಡಿ ಮತ್ತು ನೀರಿನ ಒತ್ತಡದ ದೋಷಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.\n\nದೋಷ ಪತ್ತೆ ಅಭ್ಯಾಸ\nಲಕ್ಷಣಗಳನ್ನು ಓದಿ ಪ್ಲಂಬಿಂಗ್ ದೋಷದ ಕಾರಣ ಆರಿಸಿ.\n\nಪ್ಲಂಬಿಂಗ್ ಉಪಕರಣ ತಿಳಿಯಿರಿ\nಪೈಪ್, ಚರಂಡಿ ಮತ್ತು ತಾಪನ ಕಾರ್ಯಗಳಿಗೆ ಉಪಕರಣ ಸಂಗ್ರಹಿಸಿ.\n\nಪ್ಲಂಬಿಂಗ್ ದುರಸ್ತಿ ಸಿಮ್ಯುಲೇಶನ್\nದುರಸ್ತಿ ಆರಿಸಿ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆಯಿಂದ ಕಲಿಯಿರಿ.\n\nPipeBoss Pro ಐಚ್ಛಿಕವಾಗಿದೆ. ರದ್ದುಪಡಿಸುವವರೆಗೆ ಚಂದಾದಾರಿಕೆ ಪ್ರತಿ ತಿಂಗಳು ಅಥವಾ ವರ್ಷ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸುತ್ತದೆ. ಪ್ರತ್ಯೇಕ ಪ್ಯಾಕ್‌ಗಳನ್ನು ಒಮ್ಮೆ ಪಾವತಿಸಿ ಖರೀದಿಸಬಹುದು. ತರಬೇತಿಗೆ ಮಾತ್ರ. ನೈಜ ಕೆಲಸಕ್ಕೆ ಅರ್ಹ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "ದಿನದ ಸವಾಲನ್ನು ಪ್ರಯತ್ನಿಸಿ ಮತ್ತು ತಪ್ಪುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಖರೀದಿಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸುವ ಆಯ್ಕೆ ಈಗ ಸುಲಭವಾಗಿ ಸಿಗುತ್ತದೆ. ಡಾರ್ಕ್ ಮೋಡ್‌ನಲ್ಲಿ ಪಠ್ಯ ಹೆಚ್ಚು ಸ್ಪಷ್ಟವಾಗಿದೆ."
+    },
+    "ko": {
+      "releaseReady": false,
+      "keywords": "배관공,누수,배수,난방,공구,수리,고장진단,직업훈련,시뮬레이션",
+      "promotionalText": "누수, 배수구 막힘, 수압 문제를 연습하세요. 교육용 시뮬레이션. 앱 인터페이스는 영어입니다.",
+      "description": "PipeBoss AI — 배관 기술 학습 게임\n\n교육용 시뮬레이션. 앱 인터페이스는 영어입니다.\n\n게임으로 배관 배우기\n누수, 배수구 막힘, 수압 문제를 연습하세요.\n\n고장 진단 연습\n증상을 읽고 배관 고장 진단을 선택하세요.\n\n배관 공구 배우기\n배관, 배수, 난방 작업에 필요한 공구를 모으세요.\n\n배관 수리 시뮬레이션\n수리 방법을 선택하고 작업 피드백으로 배우세요.\n\n선택 사항인 PipeBoss Pro 구독은 취소할 때까지 매월 또는 매년 자동 갱신됩니다. 별도 팩은 한 번만 결제하면 됩니다. 연습 전용이며 실제 작업은 자격을 갖춘 전문가와 상담하세요.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "매일 새로운 과제에 도전하고 틀린 문제를 복습하세요. 구매 복원 버튼을 찾기 쉬워졌으며 다크 모드에서 글자가 더 선명해졌습니다."
+    },
+    "ms": {
+      "releaseReady": false,
+      "keywords": "tukang paip,kebocoran,saliran,alat,pembaikan,latihan,simulasi",
+      "promotionalText": "Latih kebocoran, saliran tersumbat dan masalah tekanan air. Simulasi pendidikan. Antara muka aplikasi dalam bahasa Inggeris.",
+      "description": "PipeBoss AI — Permainan latihan paip\n\nSimulasi pendidikan. Antara muka aplikasi dalam bahasa Inggeris.\n\nBelajar kerja paip\nLatih kebocoran, saliran tersumbat dan masalah tekanan air.\n\nLatih diagnosis kerosakan\nBaca gejala dan pilih diagnosis masalah paip.\n\nKenali alat kerja paip\nSediakan alat untuk paip, saliran dan pemanasan.\n\nSimulasi pembaikan paip\nPilih pembaikan dan belajar daripada maklum balas.\n\nLangganan pilihan PipeBoss Pro diperbaharui secara automatik setiap bulan atau tahun sehingga dibatalkan. Pek berasingan boleh dibeli dengan bayaran sekali sahaja. Untuk latihan sahaja. Rujuk pakar bertauliah bagi kerja sebenar.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Cuba cabaran harian dan semak kesilapan anda. Pilihan untuk memulihkan pembelian lebih mudah dicari dan teks lebih jelas dalam mod gelap."
+    },
+    "ml-IN": {
+      "releaseReady": false,
+      "keywords": "പൈപ്പ്,വെള്ളം,ചോർച്ച,പരിശീലനം",
+      "promotionalText": "ചോർച്ച, അടഞ്ഞ ഡ്രെയിൻ, ജലമർദ്ദ തകരാർ എന്നിവ പരിശീലിക്കൂ. വിദ്യാഭ്യാസ സിമുലേഷൻ. ആപ്പിന്റെ ഇന്റർഫേസ് ഇംഗ്ലീഷിലാണ്.",
+      "description": "PipeBoss AI — പ്ലംബിംഗ് പഠന ഗെയിം\n\nവിദ്യാഭ്യാസ സിമുലേഷൻ. ആപ്പിന്റെ ഇന്റർഫേസ് ഇംഗ്ലീഷിലാണ്.\n\nകളിച്ച് പ്ലംബിംഗ് പഠിക്കൂ\nചോർച്ച, അടഞ്ഞ ഡ്രെയിൻ, ജലമർദ്ദ തകരാർ എന്നിവ പരിശീലിക്കൂ.\n\nതകരാർ കണ്ടെത്താൻ പരിശീലിക്കൂ\nലക്ഷണങ്ങൾ വായിച്ച് പ്ലംബിംഗ് തകരാറിന്റെ കാരണം തിരഞ്ഞെടുക്കൂ.\n\nപ്ലംബിംഗ് ഉപകരണങ്ങൾ പഠിക്കൂ\nപൈപ്പ്, ഡ്രെയിൻ, ഹീറ്റിംഗ് ജോലികൾക്കുള്ള ഉപകരണങ്ങൾ ശേഖരിക്കൂ.\n\nപ്ലംബിംഗ് റിപ്പയർ സിമുലേഷൻ\nഅറ്റകുറ്റപ്പണി തിരഞ്ഞെടുത്ത് പ്രതികരണത്തിൽ നിന്ന് പഠിക്കൂ.\n\nPipeBoss Pro ഐച്ഛികമാണ്. റദ്ദാക്കുന്നതുവരെ സബ്‌സ്‌ക്രിപ്‌ഷൻ പ്രതിമാസമോ വാർഷികമായോ സ്വയം പുതുക്കും. ഒറ്റത്തവണ പണമടച്ച് പ്രത്യേക പാക്കുകൾ വാങ്ങാം. പരിശീലനത്തിന് മാത്രം. യഥാർത്ഥ ജോലിക്ക് യോഗ്യതയുള്ള വിദഗ്ധനെ സമീപിക്കുക.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "ദിവസേനയുള്ള വെല്ലുവിളി പരീക്ഷിച്ച് തെറ്റുകൾ പരിശോധിക്കുക. വാങ്ങലുകൾ വീണ്ടെടുക്കാനുള്ള ഓപ്ഷൻ ഇപ്പോൾ എളുപ്പത്തിൽ കണ്ടെത്താം. ഡാർക്ക് മോഡിൽ എഴുത്ത് കൂടുതൽ വ്യക്തമാണ്."
+    },
+    "mr-IN": {
+      "releaseReady": false,
+      "keywords": "पाईप,पाणी,दुरुस्ती,गळती,साधने,सराव",
+      "promotionalText": "गळती, बंद नाले आणि पाण्याच्या दाबातील बिघाडाचा सराव करा. शैक्षणिक सिम्युलेशन. ॲपचा इंटरफेस इंग्रजीत आहे.",
+      "description": "PipeBoss AI — प्लंबिंग शिकण्याचा खेळ\n\nशैक्षणिक सिम्युलेशन. ॲपचा इंटरफेस इंग्रजीत आहे.\n\nखेळातून प्लंबिंग शिका\nगळती, बंद नाले आणि पाण्याच्या दाबातील बिघाडाचा सराव करा.\n\nबिघाड शोधण्याचा सराव\nलक्षणे वाचा आणि प्लंबिंगच्या बिघाडाचे कारण निवडा.\n\nप्लंबिंगची साधने ओळखा\nपाइप, नाले आणि हीटिंगच्या कामांसाठी साधने गोळा करा.\n\nप्लंबिंग दुरुस्ती सिम्युलेशन\nदुरुस्ती निवडा आणि कामाच्या अभिप्रायातून शिका.\n\nPipeBoss Pro ऐच्छिक आहे. रद्द करेपर्यंत मासिक किंवा वार्षिक सदस्यत्व आपोआप नूतनीकरण होते. स्वतंत्र पॅक एकदाच पैसे देऊन खरेदी करता येतात. फक्त सरावासाठी. प्रत्यक्ष कामासाठी पात्र तज्ज्ञांचा सल्ला घ्या.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "दररोजचे आव्हान स्वीकारा आणि चुका तपासा. खरेदी पुनर्संचयित करण्याचा पर्याय आता सहज सापडतो आणि डार्क मोडमध्ये मजकूर अधिक स्पष्ट दिसतो."
+    },
+    "no": {
+      "releaseReady": false,
+      "keywords": "rørlegger,rør,lekkasje,avløp,varme,verktøy,lærling,feilsøking",
+      "promotionalText": "Øv på lekkasjer, tette avløp og problemer med vanntrykk. Læringssimulering. Appens grensesnitt er på engelsk.",
+      "description": "PipeBoss AI — Treningsspill for rørleggere\n\nLæringssimulering. Appens grensesnitt er på engelsk.\n\nLær rørleggerarbeid\nØv på lekkasjer, tette avløp og problemer med vanntrykk.\n\nØv på feildiagnose\nLes symptomene og velg en diagnose.\n\nLær om rørleggerverktøy\nSamle verktøy for rør, avløp og varmeoppgaver.\n\nSimuler rørreparasjoner\nVelg en reparasjon og lær av tilbakemeldingen.\n\nDet valgfrie PipeBoss Pro-abonnementet fornyes automatisk hver måned eller hvert år til det sies opp. Separate pakker kan kjøpes med engangsbetaling. Kun til øving. Kontakt en kvalifisert fagperson for reelt arbeid.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Prøv dagens utfordring og gå gjennom feilene dine. Det er lettere å finne valget for å gjenopprette kjøp, og teksten er tydeligere i mørk modus."
+    },
+    "or-IN": {
+      "releaseReady": false,
+      "keywords": "ପାଇପ୍,ପାଣି,ମରାମତି,ତାଲିମ,ଉପକରଣ",
+      "promotionalText": "ଲିକ୍, ବନ୍ଦ ଡ୍ରେନ୍ ଓ ଜଳଚାପ ତ୍ରୁଟିର ଅଭ୍ୟାସ କରନ୍ତୁ। ଶିକ୍ଷାମୂଳକ ସିମୁଲେସନ୍। ଆପ୍ ଇଣ୍ଟରଫେସ୍ ଇଂରାଜୀରେ ଅଛି।",
+      "description": "PipeBoss AI — ପ୍ଲମ୍ବିଂ ଶିକ୍ଷା ଖେଳ\n\nଶିକ୍ଷାମୂଳକ ସିମୁଲେସନ୍। ଆପ୍ ଇଣ୍ଟରଫେସ୍ ଇଂରାଜୀରେ ଅଛି।\n\nଖେଳି ପ୍ଲମ୍ବିଂ ଶିଖନ୍ତୁ\nଲିକ୍, ବନ୍ଦ ଡ୍ରେନ୍ ଓ ଜଳଚାପ ତ୍ରୁଟିର ଅଭ୍ୟାସ କରନ୍ତୁ।\n\nତ୍ରୁଟି ଚିହ୍ନଟ ଅଭ୍ୟାସ\nଲକ୍ଷଣ ପଢ଼ି ପ୍ଲମ୍ବିଂ ତ୍ରୁଟିର କାରଣ ବାଛନ୍ତୁ।\n\nପ୍ଲମ୍ବିଂ ଉପକରଣ ଜାଣନ୍ତୁ\nପାଇପ୍, ଡ୍ରେନ୍ ଓ ହିଟିଂ କାମ ପାଇଁ ଉପକରଣ ସଂଗ୍ରହ କରନ୍ତୁ।\n\nପ୍ଲମ୍ବିଂ ମରାମତି ସିମୁଲେସନ୍\nମରାମତି ବାଛି କାମର ମତାମତରୁ ଶିଖନ୍ତୁ।\n\nPipeBoss Pro ଇଚ୍ଛାଧୀନ। ବାତିଲ କରିବା ପର୍ଯ୍ୟନ୍ତ ମାସିକ କିମ୍ବା ବାର୍ଷିକ ସଦସ୍ୟତା ଆପେ ନବୀକରଣ ହୁଏ। ଥରେ ଦେୟ ଦେଇ ଅଲଗା ପ୍ୟାକ୍ କିଣିପାରିବେ। କେବଳ ଅଭ୍ୟାସ ପାଇଁ। ପ୍ରକୃତ କାମ ପାଇଁ ଯୋଗ୍ୟ ବିଶେଷଜ୍ଞଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "ଦୈନିକ ଆହ୍ୱାନ ଗ୍ରହଣ କରନ୍ତୁ ଓ ଭୁଲଗୁଡ଼ିକ ଦେଖନ୍ତୁ। କ୍ରୟ ପୁନଃସ୍ଥାପନ ବିକଳ୍ପ ଏବେ ସହଜରେ ମିଳେ ଏବଂ ଡାର୍କ ମୋଡ୍‌ରେ ଲେଖା ଅଧିକ ସ୍ପଷ୍ଟ ଦିଶେ।"
+    },
+    "pl": {
+      "releaseReady": false,
+      "keywords": "hydraulik,rury,wyciek,odpływ,ogrzewanie,narzędzia,naprawa,nauka,zawód",
+      "promotionalText": "Ćwicz wycieki, zatkane odpływy i problemy z ciśnieniem. Symulacja edukacyjna. Interfejs aplikacji jest po angielsku.",
+      "description": "PipeBoss AI — Gra do nauki hydrauliki\n\nSymulacja edukacyjna. Interfejs aplikacji jest po angielsku.\n\nUcz się hydrauliki w grze\nĆwicz wycieki, zatkane odpływy i problemy z ciśnieniem.\n\nĆwicz diagnozowanie usterek\nPrzeczytaj objawy i wybierz diagnozę.\n\nPoznaj narzędzia hydrauliczne\nZbierz narzędzia do rur, odpływów i ogrzewania.\n\nSymuluj naprawy\nWybierz naprawę i ucz się z informacji zwrotnej.\n\nOpcjonalna subskrypcja PipeBoss Pro odnawia się automatycznie co miesiąc lub rok do czasu anulowania. Oddzielne pakiety można kupić jednorazowo. Tylko do ćwiczeń. Rzeczywiste naprawy skonsultuj z fachowcem.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Podejmij codzienne wyzwanie i przejrzyj błędy. Łatwiej znaleźć opcję przywracania zakupów, a tekst w trybie ciemnym jest czytelniejszy."
+    },
+    "pt-BR": {
+      "releaseReady": false,
+      "keywords": "encanador,encanamento,vazamento,ralo,aquecimento,ferramentas,conserto,curso",
+      "promotionalText": "Pratique vazamentos, ralos entupidos e problemas de pressão. Simulação educativa. Interface do app em inglês.",
+      "description": "PipeBoss AI — Jogo de treinamento hidráulico\n\nSimulação educativa. Interface do app em inglês.\n\nAprenda hidráulica jogando\nPratique vazamentos, ralos entupidos e problemas de pressão.\n\nPratique o diagnóstico\nLeia os sintomas e escolha um diagnóstico hidráulico.\n\nConheça as ferramentas\nMonte seu kit para tubos, drenagem e aquecimento.\n\nSimule reparos hidráulicos\nEscolha um reparo e aprenda com o feedback.\n\nA assinatura opcional do PipeBoss Pro é renovada automaticamente todo mês ou ano até o cancelamento. Há pacotes avulsos com pagamento único. Apenas para treinamento. Consulte um profissional qualificado para serviços reais.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Experimente o desafio diário e reveja seus erros. Agora é mais fácil encontrar a opção de restaurar compras e ler o texto no modo escuro."
+    },
+    "pt-PT": {
+      "releaseReady": false,
+      "keywords": "canalizador,canalização,fuga,esgoto,aquecimento,ferramentas,reparação,formação",
+      "promotionalText": "Pratique fugas, esgotos entupidos e problemas de pressão. Simulação educativa. Interface da aplicação em inglês.",
+      "description": "PipeBoss AI — Jogo de formação em canalização\n\nSimulação educativa. Interface da aplicação em inglês.\n\nAprenda canalização\nPratique fugas, esgotos entupidos e problemas de pressão.\n\nPratique o diagnóstico\nLeia os sintomas e escolha um diagnóstico de canalização.\n\nConheça as ferramentas\nPrepare o kit para tubos, esgotos e aquecimento.\n\nSimule reparações\nEscolha uma reparação e aprenda com os comentários.\n\nA assinatura opcional do PipeBoss Pro renova-se automaticamente todos os meses ou anos até ser cancelada. Há pacotes com pagamento único. Apenas para treino. Para trabalhos reais, consulte um profissional qualificado.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Experimente o desafio diário e reveja os seus erros. É mais fácil encontrar a opção de restaurar compras e ler o texto no modo escuro."
+    },
+    "pa-IN": {
+      "releaseReady": false,
+      "keywords": "ਪਾਈਪ,ਪਾਣੀ,ਮੁਰੰਮਤ,ਰਿਸਾਅ,ਸਿਖਲਾਈ",
+      "promotionalText": "ਲੀਕ, ਬੰਦ ਨਾਲੀਆਂ ਅਤੇ ਪਾਣੀ ਦੇ ਦਬਾਅ ਦੀਆਂ ਖ਼ਰਾਬੀਆਂ ਦਾ ਅਭਿਆਸ ਕਰੋ। ਸਿੱਖਿਆ ਲਈ ਸਿਮੂਲੇਸ਼ਨ। ਐਪ ਦਾ ਇੰਟਰਫੇਸ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ।",
+      "description": "PipeBoss AI — ਪਲੰਬਿੰਗ ਸਿੱਖਣ ਦੀ ਖੇਡ\n\nਸਿੱਖਿਆ ਲਈ ਸਿਮੂਲੇਸ਼ਨ। ਐਪ ਦਾ ਇੰਟਰਫੇਸ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੈ।\n\nਖੇਡ ਕੇ ਪਲੰਬਿੰਗ ਸਿੱਖੋ\nਲੀਕ, ਬੰਦ ਨਾਲੀਆਂ ਅਤੇ ਪਾਣੀ ਦੇ ਦਬਾਅ ਦੀਆਂ ਖ਼ਰਾਬੀਆਂ ਦਾ ਅਭਿਆਸ ਕਰੋ।\n\nਖ਼ਰਾਬੀ ਪਛਾਣਨ ਦਾ ਅਭਿਆਸ\nਲੱਛਣ ਪੜ੍ਹੋ ਅਤੇ ਪਲੰਬਿੰਗ ਦੀ ਖ਼ਰਾਬੀ ਦਾ ਕਾਰਨ ਚੁਣੋ।\n\nਪਲੰਬਿੰਗ ਦੇ ਔਜ਼ਾਰ ਜਾਣੋ\nਪਾਈਪ, ਨਾਲੀ ਅਤੇ ਹੀਟਿੰਗ ਦੇ ਕੰਮ ਲਈ ਔਜ਼ਾਰ ਇਕੱਠੇ ਕਰੋ।\n\nਪਲੰਬਿੰਗ ਮੁਰੰਮਤ ਸਿਮੂਲੇਸ਼ਨ\nਮੁਰੰਮਤ ਚੁਣੋ ਅਤੇ ਕੰਮ ਦੇ ਫੀਡਬੈਕ ਤੋਂ ਸਿੱਖੋ।\n\nPipeBoss Pro ਚੋਣਵਾਂ ਹੈ। ਰੱਦ ਕਰਨ ਤੱਕ ਮਹੀਨਾਵਾਰ ਜਾਂ ਸਾਲਾਨਾ ਗਾਹਕੀ ਆਪਣੇ ਆਪ ਨਵੀਂ ਹੋ ਜਾਂਦੀ ਹੈ। ਵੱਖਰੇ ਪੈਕ ਇੱਕ ਵਾਰ ਭੁਗਤਾਨ ਕਰਕੇ ਖਰੀਦੇ ਜਾ ਸਕਦੇ ਹਨ। ਸਿਰਫ਼ ਸਿਖਲਾਈ ਲਈ। ਅਸਲ ਕੰਮ ਲਈ ਯੋਗ ਮਾਹਰ ਦੀ ਸਲਾਹ ਲਵੋ।\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "ਰੋਜ਼ਾਨਾ ਚੁਣੌਤੀ ਅਜ਼ਮਾਓ ਅਤੇ ਆਪਣੀਆਂ ਗ਼ਲਤੀਆਂ ਵੇਖੋ। ਖਰੀਦਾਂ ਬਹਾਲ ਕਰਨ ਦਾ ਵਿਕਲਪ ਹੁਣ ਆਸਾਨੀ ਨਾਲ ਮਿਲਦਾ ਹੈ ਅਤੇ ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਲਿਖਤ ਵਧੇਰੇ ਸਪਸ਼ਟ ਹੈ।"
+    },
+    "ro": {
+      "releaseReady": false,
+      "keywords": "instalator,țevi,scurgeri,canalizare,încălzire,unelte,reparații,ucenic",
+      "promotionalText": "Exersează scurgeri, canale înfundate și probleme de presiune. Simulare educativă. Interfața aplicației este în engleză.",
+      "description": "PipeBoss AI — Joc de instruire în instalații\n\nSimulare educativă. Interfața aplicației este în engleză.\n\nÎnvață lucrări de instalații\nExersează scurgeri, canale înfundate și probleme de presiune.\n\nExersează diagnosticarea\nCitește simptomele și alege diagnosticul defecțiunii.\n\nCunoaște uneltele\nPregătește trusa pentru țevi, scurgeri și încălzire.\n\nSimulează reparații\nAlege reparația și învață din feedback.\n\nAbonamentul opțional PipeBoss Pro se reînnoiește automat lunar sau anual până la anulare. Pachetele separate se cumpără o singură dată. Exclusiv pentru exercițiu. Pentru lucrări reale, consultați un specialist calificat.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Încearcă provocarea zilnică și verifică greșelile. Opțiunea de restaurare a achizițiilor este mai ușor de găsit, iar textul este mai clar în modul întunecat."
+    },
+    "ru": {
+      "releaseReady": false,
+      "keywords": "сантехник,трубы,утечка,слив,отопление,ремонт,обучение",
+      "promotionalText": "Тренируйтесь устранять протечки, засоры и проблемы давления. Учебная симуляция. Интерфейс приложения на английском.",
+      "description": "PipeBoss AI — Игра для обучения сантехнике\n\nУчебная симуляция. Интерфейс приложения на английском.\n\nИзучайте сантехнику в игре\nТренируйтесь устранять протечки, засоры и проблемы давления.\n\nПрактикуйте диагностику\nПрочитайте симптомы и выберите причину неисправности.\n\nИзучайте инструменты\nСоберите инструменты для труб, сливов и отопления.\n\nСимуляция ремонта\nВыберите ремонт и учитесь по результатам задания.\n\nПодписка PipeBoss Pro оформляется по желанию и автоматически продлевается каждый месяц или год до отмены. Отдельные наборы можно купить один раз. Только для обучения. Для реальных работ обратитесь к специалисту.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Выполняйте ежедневные задания и разбирайте ошибки. Теперь проще найти кнопку восстановления покупок и читать текст в тёмном режиме."
+    },
+    "sk": {
+      "releaseReady": false,
+      "keywords": "inštalatér,potrubie,únik,odtok,kúrenie,náradie,opravy,výučba",
+      "promotionalText": "Precvičujte úniky vody, upchaté odpady a poruchy tlaku. Vzdelávacia simulácia. Rozhranie aplikácie je v angličtine.",
+      "description": "PipeBoss AI — Inštalatérska vzdelávacia hra\n\nVzdelávacia simulácia. Rozhranie aplikácie je v angličtine.\n\nUčte sa inštalatérstvo\nPrecvičujte úniky vody, upchaté odpady a poruchy tlaku.\n\nPrecvičte diagnostiku\nPrečítajte príznaky a vyberte príčinu poruchy.\n\nSpoznajte inštalatérske náradie\nZostavte výbavu pre potrubia, odpady a kúrenie.\n\nSimulujte opravy\nVyberte opravu a učte sa zo spätnej väzby.\n\nVoliteľné predplatné PipeBoss Pro sa automaticky obnovuje mesačne alebo ročne až do zrušenia. Samostatné balíky sa dajú kúpiť jednorazovo. Len na precvičovanie. Pri skutočných opravách sa poraďte s odborníkom.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Vyskúšajte dennú výzvu a prejdite si chyby. Obnovenie nákupov sa dá ľahšie nájsť a text v tmavom režime je čitateľnejší."
+    },
+    "sl-SI": {
+      "releaseReady": false,
+      "keywords": "vodovodar,cevi,puščanje,odtok,ogrevanje,orodje,popravilo,vaje",
+      "promotionalText": "Vadite puščanje, zamašene odtoke in težave s tlakom vode. Izobraževalna simulacija. Vmesnik aplikacije je v angleščini.",
+      "description": "PipeBoss AI — Igra za učenje vodovodnih del\n\nIzobraževalna simulacija. Vmesnik aplikacije je v angleščini.\n\nUčite se vodovodnih del\nVadite puščanje, zamašene odtoke in težave s tlakom vode.\n\nVadite diagnozo napak\nPreberite simptome in izberite vzrok napake.\n\nSpoznajte vodovodna orodja\nPripravite orodje za cevi, odtoke in ogrevanje.\n\nSimulirajte popravila\nIzberite popravilo in se učite iz povratnih informacij.\n\nIzbirna naročnina PipeBoss Pro se samodejno obnavlja mesečno ali letno do preklica. Posamezni paketi so na voljo z enkratnim nakupom. Samo za vajo. Za dejanska popravila se posvetujte s strokovnjakom.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Preizkusite dnevni izziv in preglejte napake. Obnovitev nakupov je lažje najti, besedilo v temnem načinu pa je bolj berljivo."
+    },
+    "es-MX": {
+      "releaseReady": false,
+      "keywords": "plomero,plomería,fugas,tuberías,drenaje,calefacción,herramientas,aprendiz",
+      "promotionalText": "Practica fugas, desagües tapados y problemas de presión. Simulación educativa. Interfaz de la app en inglés.",
+      "description": "PipeBoss AI — Juego de capacitación en plomería\n\nSimulación educativa. Interfaz de la app en inglés.\n\nAprende plomería jugando\nPractica fugas, desagües tapados y problemas de presión.\n\nPractica el diagnóstico\nLee los síntomas y elige un diagnóstico de plomería.\n\nElige herramientas de plomería\nPrepara tu equipo para tuberías, desagües y calefacción.\n\nSimula reparaciones\nElige una reparación y aprende con los comentarios.\n\nLa suscripción opcional a PipeBoss Pro se renueva automáticamente cada mes o cada año hasta que la canceles. Hay paquetes de pago único. Solo para practicar. Consulta a un profesional calificado para trabajos reales.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Prueba el reto diario y repasa tus errores. Ahora es más fácil encontrar la opción para restaurar compras y leer el texto en modo oscuro."
+    },
+    "es-ES": {
+      "releaseReady": false,
+      "keywords": "fontanero,fontanería,fugas,tuberías,desagüe,calefacción,herramientas,aprendiz",
+      "promotionalText": "Practica fugas, desagües atascados y problemas de presión. Simulación educativa. Interfaz de la aplicación en inglés.",
+      "description": "PipeBoss AI — Juego de formación en fontanería\n\nSimulación educativa. Interfaz de la aplicación en inglés.\n\nAprende fontanería jugando\nPractica fugas, desagües atascados y problemas de presión.\n\nPractica el diagnóstico\nLee los síntomas y elige un diagnóstico de fontanería.\n\nElige herramientas de fontanería\nPrepara tu equipo para tuberías, desagües y calefacción.\n\nSimula reparaciones\nElige una reparación y aprende con los comentarios.\n\nLa suscripción opcional a PipeBoss Pro se renueva automáticamente cada mes o cada año hasta que la canceles. Hay paquetes de pago único. Solo para practicar. Para trabajos reales, consulta a un profesional cualificado.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Prueba el desafío diario y repasa tus errores. Ahora es más fácil encontrar la opción para restaurar las compras y leer el texto en modo oscuro."
+    },
+    "sv": {
+      "releaseReady": false,
+      "keywords": "rörmokare,vvs,rör,läckage,avlopp,värme,verktyg,lärling,felsökning",
+      "promotionalText": "Öva på läckor, igensatta avlopp och problem med vattentryck. Utbildningssimulering. Appens gränssnitt är på engelska.",
+      "description": "PipeBoss AI — Träningsspel för VVS\n\nUtbildningssimulering. Appens gränssnitt är på engelska.\n\nLär dig VVS genom spel\nÖva på läckor, igensatta avlopp och problem med vattentryck.\n\nÖva på feldiagnos\nLäs symtomen och välj en VVS-diagnos.\n\nLär känna VVS-verktygen\nSamla verktyg för rör, avlopp och värmeuppgifter.\n\nSimulera reparationer\nVälj en reparation och lär av återkopplingen.\n\nDen valfria prenumerationen på PipeBoss Pro förnyas automatiskt varje månad eller år tills den sägs upp. Separata paket kan köpas med engångsbetalning. Endast för övning. Anlita en fackperson för verkliga arbeten.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Prova dagens utmaning och gå igenom dina misstag. Det är lättare att hitta alternativet för att återställa köp och läsa texten i mörkt läge."
+    },
+    "ta-IN": {
+      "releaseReady": false,
+      "keywords": "குழாய்,நீர்,கசிவு,பழுது,பயிற்சி",
+      "promotionalText": "கசிவுகள், அடைத்த வடிகால்கள், நீர் அழுத்தக் கோளாறுகளைப் பயிற்சி செய்யவும். கல்விக்கான சிமுலேஷன். செயலியின் இடைமுகம் ஆங்கிலத்தில் உள்ளது.",
+      "description": "PipeBoss AI — பிளம்பிங் பயிற்சி விளையாட்டு\n\nகல்விக்கான சிமுலேஷன். செயலியின் இடைமுகம் ஆங்கிலத்தில் உள்ளது.\n\nவிளையாடி பிளம்பிங் கற்கவும்\nகசிவுகள், அடைத்த வடிகால்கள், நீர் அழுத்தக் கோளாறுகளைப் பயிற்சி செய்யவும்.\n\nகோளாறு கண்டறியும் பயிற்சி\nஅறிகுறிகளைப் படித்து பிளம்பிங் கோளாறின் காரணத்தைத் தேர்வுசெய்யவும்.\n\nபிளம்பிங் கருவிகளை அறியவும்\nகுழாய், வடிகால், வெப்பமூட்டும் பணிகளுக்குக் கருவிகளைச் சேகரிக்கவும்.\n\nபிளம்பிங் பழுது சிமுலேஷன்\nபழுதுபார்ப்பைத் தேர்வுசெய்து கருத்துகளிலிருந்து கற்கவும்.\n\nPipeBoss Pro விருப்பத்தேர்வு. ரத்துசெய்யும் வரை சந்தா மாதந்தோறும் அல்லது ஆண்டுதோறும் தானாகப் புதுப்பிக்கப்படும். தனிப் பொதிகளை ஒருமுறை பணம் செலுத்தி வாங்கலாம். பயிற்சிக்கு மட்டும். உண்மையான பணிக்கு தகுதியுள்ள நிபுணரை அணுகவும்.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "தினசரி சவாலை முயன்று உங்கள் தவறுகளைப் பாருங்கள். வாங்கியவற்றை மீட்டெடுக்கும் வசதியை இப்போது எளிதாகக் கண்டறியலாம். இருண்ட பயன்முறையில் எழுத்துகள் தெளிவாகத் தெரியும்."
+    },
+    "te-IN": {
+      "releaseReady": false,
+      "keywords": "పైపు,నీరు,లీకేజీ,మరమ్మతు,శిక్షణ",
+      "promotionalText": "లీకులు, మూసుకుపోయిన డ్రెయిన్‌లు, నీటి ఒత్తిడి లోపాలను సాధన చేయండి. విద్యా సిమ్యులేషన్. యాప్ ఇంటర్‌ఫేస్ ఆంగ్లంలో ఉంది.",
+      "description": "PipeBoss AI — ప్లంబింగ్ శిక్షణ ఆట\n\nవిద్యా సిమ్యులేషన్. యాప్ ఇంటర్‌ఫేస్ ఆంగ్లంలో ఉంది.\n\nఆడుతూ ప్లంబింగ్ నేర్చుకోండి\nలీకులు, మూసుకుపోయిన డ్రెయిన్‌లు, నీటి ఒత్తిడి లోపాలను సాధన చేయండి.\n\nలోప నిర్ధారణ సాధన\nలక్షణాలను చదివి ప్లంబింగ్ లోపానికి కారణం ఎంచుకోండి.\n\nప్లంబింగ్ పనిముట్లు తెలుసుకోండి\nపైపు, డ్రెయిన్, హీటింగ్ పనులకు పనిముట్లు సేకరించండి.\n\nప్లంబింగ్ మరమ్మతు సిమ్యులేషన్\nమరమ్మతు ఎంచుకుని పని అభిప్రాయం నుంచి నేర్చుకోండి.\n\nPipeBoss Pro ఐచ్ఛికం. రద్దు చేసే వరకు నెలవారీ లేదా వార్షిక చందా స్వయంచాలకంగా పునరుద్ధరించబడుతుంది. విడి ప్యాక్‌లను ఒక్కసారి చెల్లించి కొనవచ్చు. శిక్షణకు మాత్రమే. నిజమైన పనులకు అర్హత కలిగిన నిపుణుడిని సంప్రదించండి.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "రోజువారీ సవాలును ప్రయత్నించి మీ తప్పులను సమీక్షించండి. కొనుగోళ్లను పునరుద్ధరించే ఎంపికను ఇప్పుడు సులభంగా కనుగొనవచ్చు. డార్క్ మోడ్‌లో అక్షరాలు మరింత స్పష్టంగా కనిపిస్తాయి."
+    },
+    "th": {
+      "releaseReady": false,
+      "keywords": "ช่างประปา,ท่อ,น้ำรั่ว,ซ่อม,ฝึกงาน",
+      "promotionalText": "ฝึกแก้ปัญหาน้ำรั่ว ท่อระบายน้ำอุดตัน และแรงดันน้ำผิดปกติ การจำลองเพื่อการศึกษา อินเทอร์เฟซแอปเป็นภาษาอังกฤษ",
+      "description": "PipeBoss AI — เกมฝึกทักษะงานประปา\n\nการจำลองเพื่อการศึกษา อินเทอร์เฟซแอปเป็นภาษาอังกฤษ\n\nเรียนรู้งานประปาผ่านเกม\nฝึกแก้ปัญหาน้ำรั่ว ท่อระบายน้ำอุดตัน และแรงดันน้ำผิดปกติ\n\nฝึกวินิจฉัยปัญหา\nอ่านอาการและเลือกสาเหตุของปัญหางานประปา\n\nเรียนรู้เครื่องมืองานประปา\nรวบรวมเครื่องมือสำหรับท่อ ระบบระบายน้ำ และระบบทำความร้อน\n\nจำลองการซ่อมประปา\nเลือกวิธีซ่อมและเรียนรู้จากผลตอบรับของงาน\n\nเลือกสมัคร PipeBoss Pro ได้ตามต้องการ ระบบจะต่ออายุรายเดือนหรือรายปีโดยอัตโนมัติจนกว่าจะยกเลิก มีแพ็กแยกแบบซื้อครั้งเดียว ใช้ฝึกเท่านั้น งานจริงควรปรึกษาช่างผู้เชี่ยวชาญที่มีคุณสมบัติเหมาะสม\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "ลองทำภารกิจประจำวันและทบทวนข้อผิดพลาด ค้นหาปุ่มกู้คืนการซื้อได้ง่ายขึ้นและอ่านข้อความในโหมดมืดได้ชัดขึ้น"
+    },
+    "tr": {
+      "releaseReady": false,
+      "keywords": "tesisatçı,boru,sızıntı,gider,ısıtma,aletler,onarım,çırak,eğitim",
+      "promotionalText": "Sızıntı, tıkalı gider ve su basıncı sorunları üzerinde çalışın. Eğitim simülasyonu. Uygulama arayüzü İngilizcedir.",
+      "description": "PipeBoss AI — Tesisat eğitimi oyunu\n\nEğitim simülasyonu. Uygulama arayüzü İngilizcedir.\n\nOyunla tesisat öğrenin\nSızıntı, tıkalı gider ve su basıncı sorunları üzerinde çalışın.\n\nArıza teşhisini çalışın\nBelirtileri okuyun ve bir tesisat teşhisi seçin.\n\nTesisat aletlerini tanıyın\nBoru, gider ve ısıtma işleri için aletlerinizi toplayın.\n\nOnarımları simüle edin\nOnarım seçin ve iş geri bildiriminden öğrenin.\n\nİsteğe bağlı PipeBoss Pro aboneliği iptal edilene kadar aylık veya yıllık olarak otomatik yenilenir. Ayrı paketler tek seferlik ödemeyle alınabilir. Yalnızca eğitim amaçlıdır. Gerçek işler için yetkili bir uzmana danışın.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Günlük görevi dene ve hatalarını gözden geçir. Satın alımları geri yükleme seçeneğini bulmak ve koyu modda metinleri okumak artık daha kolay."
+    },
+    "uk": {
+      "releaseReady": false,
+      "keywords": "сантехнік,труби,витік,злив,опалення,ремонт,навчання",
+      "promotionalText": "Тренуйтеся на протіканнях, засміченнях і проблемах тиску. Навчальна симуляція. Інтерфейс застосунку англійською.",
+      "description": "PipeBoss AI — Гра для навчання сантехніки\n\nНавчальна симуляція. Інтерфейс застосунку англійською.\n\nВивчайте сантехніку у грі\nТренуйтеся на протіканнях, засміченнях і проблемах тиску.\n\nПрактикуйте діагностику\nПрочитайте симптоми й оберіть причину несправності.\n\nВивчайте інструменти\nЗберіть інструменти для труб, зливів і опалення.\n\nСимуляція ремонту\nОберіть ремонт і навчайтеся за відгуками про завдання.\n\nПідписка PipeBoss Pro необов’язкова й автоматично поновлюється щомісяця або щороку до скасування. Окремі набори можна придбати разово. Лише для навчання. Для реальних робіт зверніться до фахівця.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Виконуйте щоденні завдання та розбирайте помилки. Тепер легше знайти кнопку відновлення покупок і читати текст у темному режимі."
+    },
+    "ur-PK": {
+      "releaseReady": false,
+      "keywords": "پلمبر,پائپ,پانی,رساو,مرمت,اوزار,تربیت",
+      "promotionalText": "رساؤ، بند نالیوں اور پانی کے دباؤ کی خرابیوں کی مشق کریں۔ تعلیمی سیمولیشن۔ ایپ کا انٹرفیس انگریزی میں ہے۔",
+      "description": "PipeBoss AI — پلمبنگ سیکھنے کا کھیل\n\nتعلیمی سیمولیشن۔ ایپ کا انٹرفیس انگریزی میں ہے۔\n\nکھیل کر پلمبنگ سیکھیں\nرساؤ، بند نالیوں اور پانی کے دباؤ کی خرابیوں کی مشق کریں۔\n\nخرابی کی تشخیص کی مشق\nعلامات پڑھیں اور پلمبنگ کی خرابی کی وجہ منتخب کریں۔\n\nپلمبنگ کے اوزار جانیں\nپائپ، نکاسی اور ہیٹنگ کے کام کے لیے اوزار جمع کریں۔\n\nپلمبنگ مرمت کی سیمولیشن\nمرمت منتخب کریں اور کام کے نتائج سے سیکھیں۔\n\nPipeBoss Pro اختیاری ہے۔ منسوخی تک ماہانہ یا سالانہ رکنیت خود بخود تجدید ہوتی ہے۔ الگ پیک ایک بار ادائیگی کرکے خرید سکتے ہیں۔ صرف تربیت کے لیے۔ اصل کام کے لیے اہل ماہر سے مشورہ کریں۔\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "روزانہ کا چیلنج آزمائیں اور اپنی غلطیوں کا جائزہ لیں۔ خریداری بحال کرنے کا اختیار اب آسانی سے ملتا ہے اور ڈارک موڈ میں متن زیادہ واضح ہے۔"
+    },
+    "vi": {
+      "releaseReady": false,
+      "keywords": "thợ nước,đường ống,rò rỉ,thoát nước,dụng cụ,sửa chữa,học nghề",
+      "promotionalText": "Luyện xử lý rò rỉ, tắc đường thoát nước và lỗi áp lực nước. Mô phỏng giáo dục. Giao diện ứng dụng bằng tiếng Anh.",
+      "description": "PipeBoss AI — Trò chơi học nghề sửa ống nước\n\nMô phỏng giáo dục. Giao diện ứng dụng bằng tiếng Anh.\n\nHọc sửa ống nước qua trò chơi\nLuyện xử lý rò rỉ, tắc đường thoát nước và lỗi áp lực nước.\n\nLuyện chẩn đoán sự cố\nĐọc triệu chứng và chọn nguyên nhân sự cố đường ống.\n\nTìm hiểu dụng cụ\nChuẩn bị bộ dụng cụ cho ống, thoát nước và sưởi.\n\nMô phỏng sửa ống nước\nChọn cách sửa và học từ phản hồi công việc.\n\nGói PipeBoss Pro là tùy chọn và tự động gia hạn hằng tháng hoặc hằng năm cho đến khi hủy. Các gói riêng chỉ cần mua một lần. Chỉ dùng để luyện tập. Hãy hỏi chuyên gia có chuyên môn khi làm việc thực tế.\n\nPrivacy Policy: https://gist.github.com/lanray07/64ca0d681a517c35b42bb0a5819e58a3\nTerms of Use: https://gist.github.com/lanray07/c1cd47ad4c7b598b9067b2c3f37091c9\nApple EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+      "whatsNew": "Thử thách mỗi ngày và xem lại các lỗi đã mắc. Giờ đây bạn dễ tìm nút khôi phục giao dịch mua hơn và dễ đọc chữ hơn ở chế độ tối."
+    }
+  }
+}

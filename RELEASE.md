@@ -1,12 +1,20 @@
 # PipeBoss AI 1.0.2 Release
 
-The live version is 1.0.1 (14). This update uses 1.0.2 (16), replacing build 15 after the owner's Restore Purchases failure; verify App Store Connect before any upload. Existing product IDs, Apple price schedules and local StoreKit price fixtures remain unchanged.
+## Candidate 18 on 21 December 2026
+
+The live version is 1.0.1 (14). Apple processed 1.0.2 (18) for internal TestFlight testing. The editable App Store version still points to build 16. Do not submit that older build. Attach the tested candidate only after signed-device verification. Review the automatic release setting before submitting.
+
+- [iOS CI](https://github.com/lanray07/PipeBoss-AI/actions/runs/50862384712) at a15911d passed simulator and Release builds, native captures and 20 XCTest cases per device family. Each simulator ran 14 StoreKit tests, four narration tests, one local persistence test and one contrast test.
+- [Appearance captures](https://github.com/lanray07/PipeBoss-AI/actions/runs/50862961356) at 15150c9 add Debug-only fixtures for the real pack rows. Inspect light, dark and accessibility text. The fixtures simulate two owned packs and show the missing-price state. Live prices still require TestFlight.
+- [Signed upload](https://github.com/lanray07/PipeBoss-AI/actions/runs/50864546478) used 15150c9. Only the Debug screenshot fixture and capture script changed after the full CI commit. TestFlight instructions are in AppStoreAssets/Metadata/release-1.0.2.json.
+- The build 17 iPad refresh error remains under investigation. On build 18, verify Restore purchases from the store and Business on both devices. Record the exact alert and UTC time. Retained ownership alone does not establish that synchronization completed.
+- Confirm pack titles, scenario counts, actual local prices and VoiceOver labels on the signed build. Test Read Aloud and Stop, including a missing voice. Complete a job and verify XP, progress and training history after an offline relaunch. Do not reset the tester's career.
+- English is complete. Spanish is a partial pilot with English fallback. The separate 50-locale store copy file is for review only. Do not promote unreviewed UI language or safety drafts. The full multilingual release check remains open. Duo derivatives do not verify native Duo support.
 
 ## Release Gates
 
 - Pass current-commit iOS CI: content checks, Debug Simulator and Release device compilation, nonblank iPhone/iPad screenshots and StoreKit integration tests on both device families.
 - Inspect the native screens, including the result view. Simulator fixtures are Debug-only and must not be enabled in a signed Release build.
-- Restore-fix PR #2 merged after those checks passed, and `ios-testflight.yml` uploaded signed build `16` from commit `1ad7d21084b2e251e737a0c83f981d2570977de5`. Any subsequent upload requires a new unused build number and validation of its app-code changes.
 - Install the processed signed build through TestFlight. Confirm both subscriptions, four packs, cancellation, restore, relaunch access, Pro expiry and offline progress where applicable. StoreKitTest uses local fixture products and cannot verify Apple's real product catalogue, agreements or sandbox accounts.
 - Keep machine-generated in-app translations and non-English listing metadata drafts unpublished until language and plumbing-safety review. The Spanish starter is a partial pilot, not a complete new market release. The owner separately requested App Store screenshot marketing captions for all 50 locales; those caption sets are saved in the draft version, with English app-interface disclosure. This does not establish native-language editorial review or in-app localization.
 - Apply the reviewed English metadata from `AppStoreAssets/Metadata/localizations.json` only to the editable new version. Release and beta copy are in `AppStoreAssets/Metadata/release-1.0.2.json`; `releaseReady` stays false until all gates are evidenced.
@@ -14,7 +22,6 @@ The live version is 1.0.1 (14). This update uses 1.0.2 (16), replacing build 15 
 
 ## Testing
 
-The revoked PipeBoss signing identity and invalid profile were replaced on 6 October 2026. The new signed 1.0.2 (15) archive, export and upload succeeded in run 37486546739, and Apple processed the build successfully. Build 15 is attached to the draft and available in the owner's existing internal TestFlight group. See RELEASE_STATUS.md for evidence and the outstanding real-device checks. The release remains a draft pending those checks and final submission validation.
 
 `PipeBossAITests/PurchaseIntegrationTests.swift` exercises real StoreKit APIs against the local test configuration. It covers loading all six products, fixture price stability, monthly/yearly purchases and expiry, all four pack unlocks and refunds, restored access after recreating the purchase manager, and failed purchases leaving neither entitlement nor a busy state.
 
