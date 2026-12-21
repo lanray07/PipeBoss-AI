@@ -17,7 +17,7 @@ struct PackStoreRow: View {
             HStack(alignment: .top, spacing: 12) {
                 IconBadge(icon: "shippingbox.fill", tint: AppTheme.orange)
                 VStack(alignment: .leading, spacing: 4) {
-                    LText(product.displayName).font(.headline)
+                    LText(product.displayName).font(.headline).fixedSize(horizontal: false, vertical: true)
                     LText(product.subtitle).font(.subheadline).foregroundStyle(AppTheme.muted)
                 }
             }
@@ -44,7 +44,7 @@ struct PackStoreRow: View {
                         Task { await purchaseManager.purchase(storeProduct) }
                     } label: {
                         LLabel(storeProduct.displayPrice, systemImage: "cart.fill")
-                    }.buttonStyle(SecondaryActionButtonStyle()).disabled(purchaseManager.isPurchasing)
+                    }.buttonStyle(SecondaryActionButtonStyle()).disabled(purchaseManager.isPurchasing || purchaseManager.isRestoring)
                 } else {
                     LText(purchaseManager.isLoading ? AppContent.copy.paywall.loadingProducts : AppContent.copy.paywall.priceUnavailable)
                         .font(.footnote).foregroundStyle(AppTheme.muted)
@@ -57,6 +57,26 @@ struct PackStoreRow: View {
             }
             LText(AppContent.copy.packs.permanent).font(.caption).foregroundStyle(AppTheme.muted)
         }.pipeCard()
+    }
+}
+
+struct RestorePurchasesButton: View {
+    @ObservedObject var purchaseManager: PurchaseManager
+
+    var body: some View {
+        Button {
+            Task { await purchaseManager.restorePurchases() }
+        } label: {
+            HStack {
+                if purchaseManager.isRestoring {
+                    ProgressView().accessibilityHidden(true)
+                }
+                LLabel(AppContent.copy.paywall.restore, systemImage: "arrow.clockwise.circle.fill")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .buttonStyle(SecondaryActionButtonStyle())
+        .disabled(purchaseManager.isRestoring || purchaseManager.isPurchasing)
     }
 }
 

@@ -42,7 +42,7 @@ struct HeroHeader: View {
                         .fixedSize(horizontal: false, vertical: true)
                     LText(subtitle)
                         .font(.callout)
-                        .foregroundStyle(.white.opacity(0.78))
+                        .foregroundStyle(.white)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 16)
@@ -164,9 +164,9 @@ struct DifficultyBadge: View {
         case .advanced:
             return AppTheme.orange
         case .heating:
-            return .red
+            return AppTheme.danger
         case .commercial:
-            return AppTheme.navy
+            return AppTheme.ink
         case .emergency:
             return AppTheme.danger
         }

@@ -79,10 +79,10 @@ struct JobBoardView: View {
         } label: {
             LText(title)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(selectedDifficulty == difficulty ? .white : AppTheme.navy)
+                .foregroundStyle(selectedDifficulty == difficulty ? .white : AppTheme.ink)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 9)
-                .background(selectedDifficulty == difficulty ? AppTheme.blue : AppTheme.surface)
+                .background(selectedDifficulty == difficulty ? AppTheme.filledBlue : AppTheme.surface)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)

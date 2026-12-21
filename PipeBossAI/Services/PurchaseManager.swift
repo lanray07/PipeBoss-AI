@@ -88,6 +88,11 @@ final class PurchaseManager: ObservableObject {
         productLoadTimeoutTask?.cancel()
     }
 
+    func clearStoreAlert() {
+        errorMessage = nil
+        restoreNotice = nil
+    }
+
     func loadProducts() async {
         guard !isLoading else { return }
 
@@ -99,8 +104,6 @@ final class PurchaseManager: ObservableObject {
         isLoading = true
         hasAttemptedProductLoad = true
         productLoadMessage = nil
-        errorMessage = nil
-        restoreNotice = nil
 
         let requestedProductIDs = expectedProductIDs
         let timeoutNanoseconds = productLoadTimeoutNanoseconds
@@ -285,6 +288,7 @@ final class PurchaseManager: ObservableObject {
     }
 
     func manageSubscriptions() async {
+        guard !isPurchasing, !isRestoring else { return }
         #if canImport(UIKit)
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else {
             errorMessage = AppContent.copy.paywall.manageUnavailableMessage

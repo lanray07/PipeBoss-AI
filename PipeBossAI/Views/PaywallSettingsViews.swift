@@ -29,6 +29,7 @@ struct PaywallView: View {
                             icon: "crown.fill"
                         )
 
+                        RestorePurchasesButton(purchaseManager: purchaseManager)
                         storeStatusCard
 
                         VStack(alignment: .leading, spacing: 12) {
@@ -68,19 +69,12 @@ struct PaywallView: View {
 
                         VStack(spacing: 10) {
                             Button {
-                                Task { @MainActor in await purchaseManager.restorePurchases() }
-                            } label: {
-                                LLabel(AppContent.copy.paywall.restore, systemImage: "arrow.clockwise.circle.fill")
-                            }
-                            .buttonStyle(SecondaryActionButtonStyle())
-                            .disabled(purchaseManager.isRestoring || purchaseManager.isPurchasing)
-
-                            Button {
                                 Task { @MainActor in await purchaseManager.manageSubscriptions() }
                             } label: {
                                 LLabel(AppContent.copy.paywall.manage, systemImage: "person.crop.circle.badge.gearshape")
                             }
                             .buttonStyle(SecondaryActionButtonStyle())
+                            .disabled(purchaseManager.isPurchasing || purchaseManager.isRestoring)
                         }
                     }
                     .sectionSpacing()
@@ -98,8 +92,7 @@ struct PaywallView: View {
             }
             .alert(LocalizedStringKey(AppContent.copy.appName), isPresented: purchaseAlertBinding) {
                 Button(LocalizedStringKey(AppContent.copy.ok), role: .cancel) {
-                    purchaseManager.errorMessage = nil
-                    purchaseManager.restoreNotice = nil
+                    purchaseManager.clearStoreAlert()
                 }
             } message: {
                 LText(purchaseManager.errorMessage ?? purchaseManager.restoreNotice ?? "")
@@ -117,8 +110,7 @@ struct PaywallView: View {
             get: { purchaseManager.errorMessage != nil || purchaseManager.restoreNotice != nil },
             set: { isPresented in
                 if !isPresented {
-                    purchaseManager.errorMessage = nil
-                    purchaseManager.restoreNotice = nil
+                    purchaseManager.clearStoreAlert()
                 }
             }
         )
@@ -252,6 +244,7 @@ private struct PaywallProductRow: View {
                     LLabel(AppContent.copy.paywall.switchPlan, systemImage: "arrow.triangle.2.circlepath")
                 }
                 .buttonStyle(SecondaryActionButtonStyle())
+                .disabled(purchaseManager.isPurchasing || purchaseManager.isRestoring)
             } else if let storeProduct {
                 if let trial = eligibleTrial {
                     LText(AppContent.copy.packs.trial, values: ["count": "\(trial.period.value)", "unit": L10n.text(trialUnit(trial.period.unit)), "price": storeProduct.displayPrice])
@@ -265,7 +258,7 @@ private struct PaywallProductRow: View {
                     LLabel(storeProduct.displayPrice, systemImage: "crown.fill")
                 }
                 .buttonStyle(PrimaryActionButtonStyle())
-                .disabled(purchaseManager.isPurchasing)
+                .disabled(purchaseManager.isPurchasing || purchaseManager.isRestoring)
             } else {
                 unavailableProductState
             }

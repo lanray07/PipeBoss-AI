@@ -63,7 +63,7 @@ struct JobSimulationView: View {
                 Spacer()
                 LLabel(viewModel.formattedTime, systemImage: "timer")
                     .font(.subheadline.bold())
-                    .foregroundStyle(viewModel.remainingSeconds < 60 ? AppTheme.danger : AppTheme.navy)
+                    .foregroundStyle(viewModel.remainingSeconds < 60 ? AppTheme.danger : AppTheme.ink)
             }
 
             ProgressView(value: viewModel.progress)

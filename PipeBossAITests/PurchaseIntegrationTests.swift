@@ -1,6 +1,8 @@
 import StoreKit
 import StoreKitTest
 import XCTest
+import UIKit
+import SwiftUI
 @testable import PipeBossAI
 
 final class NarrationTests: XCTestCase {
@@ -331,5 +333,92 @@ final class PurchaseIntegrationTests: XCTestCase {
         XCTAssertTrue(manager.purchasedProductIDs.contains(previousID))
         XCTAssertNil(manager.completedPurchaseID)
         XCTAssertNotNil(manager.errorMessage)
+    }
+
+    @MainActor
+    func testRestoreAfterUnknownFailureConfirmsOnlyAfterSuccessfulSync() async throws {
+        let session = try makeSession()
+        defer { session.clearTransactions() }
+        let id = AppContent.ProductIDs.businessOwnerMode
+        _ = try await session.buyProduct(identifier: id, options: [])
+        var calls = 0
+        let manager = PurchaseManager(synchronizePurchases: {
+            calls += 1
+            if calls == 1 { throw StoreKitError.unknown }
+        }, observeTransactions: false)
+        await manager.restorePurchases()
+        XCTAssertEqual(manager.restoreFailureCode, "StoreKit.unknown")
+        XCTAssertNil(manager.restoreNotice)
+        XCTAssertTrue(manager.purchasedProductIDs.contains(id))
+        await manager.restorePurchases()
+        XCTAssertEqual(calls, 2)
+        XCTAssertNil(manager.restoreFailureCode)
+        XCTAssertNil(manager.errorMessage)
+        XCTAssertEqual(manager.restoreCount, 1)
+        XCTAssertEqual(manager.restoreNotice, L10n.text(AppContent.copy.paywall.restoreCompletedMessage))
+        XCTAssertFalse(manager.isRestoring)
+    }
+
+    @MainActor
+    func testRestoreIgnoresReentrantRequests() async throws {
+        let session = try makeSession()
+        defer { session.clearTransactions() }
+        var calls = 0
+        var resume: CheckedContinuation<Void, Never>?
+        let manager = PurchaseManager(synchronizePurchases: {
+            calls += 1
+            if calls == 1 { await withCheckedContinuation { resume = $0 } }
+        }, observeTransactions: false)
+        let first = Task { await manager.restorePurchases() }
+        let deadline = Date().addingTimeInterval(5)
+        while resume == nil && Date() < deadline { await Task.yield() }
+        guard let resume else { first.cancel(); return XCTFail("Restore did not start") }
+        XCTAssertTrue(manager.isRestoring)
+        await manager.restorePurchases()
+        resume.resume()
+        XCTAssertEqual(calls, 1)
+        await first.value
+        XCTAssertEqual(manager.restoreCount, 1)
+        XCTAssertFalse(manager.isRestoring)
+    }
+}
+
+final class ReleaseReadinessTests: XCTestCase {
+    @MainActor
+    func testOfflineProgressSurvivesNewGameModel() throws {
+        let suite = "PipeBossTests." + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let game = GameViewModel(store: UserDefaultsProgressStore(defaults: defaults))
+        game.completeOnboarding(name: "Apprentice")
+        game.player.xp = 125
+        game.training.recordEvent("test.offline")
+        let reopened = GameViewModel(store: UserDefaultsProgressStore(defaults: try XCTUnwrap(UserDefaults(suiteName: suite))))
+        XCTAssertTrue(reopened.player.hasCompletedOnboarding)
+        XCTAssertEqual(reopened.player.name, "Apprentice")
+        XCTAssertEqual(reopened.player.xp, 125)
+        XCTAssertEqual(reopened.training.eventCounts["test.offline"], 1)
+    }
+
+    @MainActor
+    func testStoreTextContrastInBothAppearances() {
+        for appearance in [UIUserInterfaceStyle.light, .dark] {
+            let traits = UITraitCollection(userInterfaceStyle: appearance)
+            func luminance(_ color: UIColor) -> CGFloat {
+                var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+                XCTAssertTrue(color.resolvedColor(with: traits).getRed(&r, green: &g, blue: &b, alpha: &a))
+                func linear(_ x: CGFloat) -> CGFloat {
+                    x <= 0.04045 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4)
+                }
+                return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+            }
+            let background = luminance(UIColor(AppTheme.surface))
+            for color in [UIColor.label, UIColor(AppTheme.ink), UIColor(AppTheme.muted),
+                          UIColor(AppTheme.blue), UIColor(AppTheme.success), UIColor(AppTheme.danger)] {
+                let text = luminance(color)
+                let contrast = (max(text, background) + 0.05) / (min(text, background) + 0.05)
+                XCTAssertGreaterThanOrEqual(contrast, 4.5, "Store text: \(color) in \(appearance)")
+            }
+        }
     }
 }

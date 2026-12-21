@@ -25,7 +25,7 @@ struct OnboardingView: View {
                 VStack(spacing: 10) {
                     LText(AppContent.copy.appName)
                         .font(.system(size: 38, weight: .black))
-                        .foregroundStyle(AppTheme.navy)
+                        .foregroundStyle(AppTheme.ink)
                     LText(AppContent.copy.educationalDisclaimer)
                         .font(.footnote)
                         .foregroundStyle(AppTheme.muted)

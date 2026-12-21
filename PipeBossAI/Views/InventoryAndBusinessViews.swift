@@ -114,6 +114,7 @@ struct BusinessUpgradeView: View {
 
                     VStack(alignment: .leading, spacing: 12) {
                         SectionTitle(title: AppContent.copy.business.packs)
+                        RestorePurchasesButton(purchaseManager: purchaseManager)
                         ForEach(oneTimeProducts) { product in
                             PackStoreRow(
                                 product: product,

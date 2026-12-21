@@ -211,12 +211,12 @@ struct MainTabView: View {
             PaywallView(game: game, purchaseManager: purchaseManager)
         }
         .alert(LocalizedStringKey(AppContent.copy.appName), isPresented: Binding(
-            get: { !game.showPaywall && purchaseManager.errorMessage != nil },
-            set: { if !$0 { purchaseManager.errorMessage = nil } }
+            get: { !game.showPaywall && (purchaseManager.errorMessage != nil || purchaseManager.restoreNotice != nil) },
+            set: { if !$0 { purchaseManager.clearStoreAlert() } }
         )) {
-            Button(LocalizedStringKey(AppContent.copy.ok), role: .cancel) { purchaseManager.errorMessage = nil }
+            Button(LocalizedStringKey(AppContent.copy.ok), role: .cancel) { purchaseManager.clearStoreAlert() }
         } message: {
-            LText(purchaseManager.errorMessage ?? "")
+            LText(purchaseManager.errorMessage ?? purchaseManager.restoreNotice ?? "")
         }
     }
 }
