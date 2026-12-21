@@ -181,6 +181,27 @@ final class PurchaseIntegrationTests: XCTestCase {
     }
 
     @MainActor
+    func testLaunchReconcilesHistoryWithoutPromptingOrRestoringRefundedPack() async throws {
+        let session = try makeSession()
+        defer { session.clearTransactions() }
+        let retained = AppContent.ProductIDs.emergencyJobs
+        let refunded = AppContent.ProductIDs.businessOwnerMode
+        let first = try await session.buyProduct(identifier: retained, options: [])
+        await first.finish()
+        let second = try await session.buyProduct(identifier: refunded, options: [])
+        await second.finish()
+        let purchase = try XCTUnwrap(session.allTransactions().last { $0.productIdentifier == refunded })
+        try session.refundTransaction(identifier: purchase.identifier)
+        let manager = PurchaseManager(synchronizePurchases: { XCTFail("Launch must never request authentication") })
+        let launch = try XCTUnwrap(manager.launchReconciliation)
+        await launch.value
+        XCTAssertTrue(manager.hasRefreshedEntitlements)
+        XCTAssertEqual(manager.purchasedProductIDs, [retained])
+        XCTAssertFalse(manager.isRestoring)
+        XCTAssertEqual(manager.restoreCount, 0)
+    }
+
+    @MainActor
     func testRelaunchAndRestoreRetainOwnedPack() async throws {
         let session = try makeSession()
         defer { session.clearTransactions() }

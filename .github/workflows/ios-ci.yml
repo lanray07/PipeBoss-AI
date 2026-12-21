@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      storekit_only:
+        description: Run only the iPhone and iPad purchase integration tests
+        type: boolean
+        default: false
       translation_locale:
         description: Choose none for an iOS build, or a language for translation drafts only
         type: choice
@@ -26,7 +30,7 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.translation_locale == 'none' }}
+    if: ${{ github.event_name != 'workflow_dispatch' || (inputs.translation_locale == 'none' && !inputs.storekit_only) }}
     name: Build PipeBoss AI
     runs-on: macos-26
     timeout-minutes: 30

@@ -26,6 +26,7 @@ final class PurchaseManager: ObservableObject {
     @Published var errorMessage: String?
 
     private var transactionUpdates: Task<Void, Never>?
+    private(set) var launchReconciliation: Task<Void, Never>?
     private var productLoadTask: Task<Void, Never>?
     private var productLoadTimeoutTask: Task<Void, Never>?
     private var activeProductLoadID: UUID?
@@ -45,7 +46,24 @@ final class PurchaseManager: ObservableObject {
         self.synchronizePurchases = synchronizePurchases
         if observeTransactions {
             transactionUpdates = listenForTransactions()
-            Task { [weak self] in await self?.refreshPurchasedProducts() }
+            launchReconciliation = Task { [weak self] in
+                await self?.refreshPurchasedProducts()
+                // History can include expired subscriptions and refunded packs.
+                // Only currentEntitlements may grant access.
+                var historicalPacks = Set<String>()
+                for await result in Transaction.all {
+                    guard !Task.isCancelled else { return }
+                    guard case .verified(let transaction) = result,
+                          transaction.productType == .nonConsumable,
+                          transaction.revocationDate == nil else { continue }
+                    historicalPacks.insert(transaction.productID)
+                }
+                guard !Task.isCancelled, let self else { return }
+                let knownPacks = historicalPacks.intersection(self.expectedProductIDs)
+                if !knownPacks.isSubset(of: self.purchasedProductIDs) {
+                    await self.refreshPurchasedProducts()
+                }
+            }
         }
     }
 
@@ -64,6 +82,7 @@ final class PurchaseManager: ObservableObject {
     }
 
     deinit {
+        launchReconciliation?.cancel()
         transactionUpdates?.cancel()
         productLoadTask?.cancel()
         productLoadTimeoutTask?.cancel()
@@ -283,8 +302,9 @@ final class PurchaseManager: ObservableObject {
     }
 
     private func listenForTransactions() -> Task<Void, Never> {
-        Task {
+        Task { [weak self] in
             for await result in Transaction.updates {
+                guard let self, !Task.isCancelled else { return }
                 guard let transaction = try? checkVerified(result) else { continue }
                 await refreshPurchasedProducts()
                 await transaction.finish()
