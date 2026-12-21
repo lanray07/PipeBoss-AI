@@ -6,7 +6,7 @@ locales="$3"
 screens="${CAPTURE_SCREENS:-all}"
 if [ "$screens" = all ]; then screens='dashboard diagnosis result skills tools learning'; fi
 for screen in $screens; do
-  case "$screen" in dashboard|diagnosis|result|skills|tools|learning) ;; *) echo 'Unknown capture screen' >&2; exit 1;; esac
+  case "$screen" in dashboard|diagnosis|result|skills|tools|learning|pack-light|pack-dark|pack-large) ;; *) echo 'Unknown capture screen' >&2; exit 1;; esac
 done
 devices="$(python3 tools/select-simulators.py)"
 while read -r kind udid; do
@@ -19,6 +19,10 @@ while read -r kind udid; do
   for locale in $locales; do
     mkdir -p "$output/$locale/$kind"
     for screen in $screens; do
+      case "$screen" in
+        pack-dark|pack-large) xcrun simctl ui "$udid" appearance dark ;;
+        *) xcrun simctl ui "$udid" appearance light ;;
+      esac
       nonce="$(uuidgen)"
       # A fresh process reliably applies the requested fixture and locale.
       # URL delivery left the previous screen active on the CI simulator.
